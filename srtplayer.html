@@ -15,6 +15,8 @@
         html { scroll-behavior: smooth; }
         section { scroll-margin-top: 20px; }
         .toc { display: none; }
+        .toc .back { display: block; margin-bottom: 0.5rem; background: #fff; }
+        .back-inline { margin-bottom: 30px; }
         .toc-mobile { margin-bottom: 30px; }
         .toc-mobile ul { list-style: none; padding: 0; }
         section:target > strong { background: #000; color: #fff; }
@@ -22,12 +24,14 @@
             .toc { display: block; position: fixed; left: calc(50% - 500px); top: 40px; width: 170px; font-size: 0.8em; line-height: 1.7; }
             .toc ul { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
             .toc-mobile { display: none; }
+            .back-inline { display: none; }
         }
     </style>
 </head>
 <body>
 
     <nav class="toc">
+        <a class="back" href="/posts.html">← posts</a>
         <span class="dim">[toc]</span>
         <ul>
             <li>→ <a href="#why">[why]</a></li>
@@ -40,9 +44,9 @@
         </ul>
     </nav>
 
-    <section>
+    <div class="back-inline">
         <a href="/posts.html">← posts</a>
-    </section>
+    </div>
 
     <section>
         <strong>srtplayer — client-side subtitle sync</strong>

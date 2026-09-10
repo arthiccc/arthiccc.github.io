@@ -9,13 +9,23 @@
         a:hover { background: #000; color: #fff; text-decoration: none; }
         section { margin-bottom: 30px; }
         .dim { color: #666; }
+        .back-float { display: none; }
+        .back-inline { margin-bottom: 30px; }
+        @media (min-width: 1100px) {
+            .back-float { display: block; position: fixed; left: calc(50% - 500px); top: 40px; width: 170px; font-size: 0.8em; background: #fff; }
+            .back-inline { display: none; }
+        }
     </style>
 </head>
 <body>
 
-    <section>
+    <nav class="back-float">
         <a href="/">← back</a>
-    </section>
+    </nav>
+
+    <div class="back-inline">
+        <a href="/">← back</a>
+    </div>
 
     <section>
         <strong>[faq]</strong>
