@@ -57,6 +57,10 @@
       color: #666;
     }
 
+    #scramble .trail {
+      color: #666;
+    }
+
     ul {
       list-style: none;
     }
@@ -69,7 +73,7 @@
 <body>
 
   <header>
-    <h1><strong>arthiccc</strong></h1>
+    <h1 aria-label="arthiccc"><strong id="scramble">arthiccc</strong></h1>
     <p>Systems &amp; Automation Developer | Bekasi, ID</p>
   </header>
 
@@ -121,6 +125,36 @@
     <p class="dim">"Leave no dwarf behind. Rock and stone."</p>
     <p class="dim"><small>Last updated: September 2026</small></p>
   </footer>
+
+  <script>
+  // text-scramble ala nexxel.dev ScrambleText (speed .5, step 1, ASCII 65-125, overdrive "_")
+  (function () {
+    var el = document.getElementById('scramble');
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var text = el.textContent;
+    var MIN = 65, MAX = 125, TICK = 33, timer = null, revealed = 0, ticks = 0;
+    function rnd() { return String.fromCharCode(MIN + Math.floor(Math.random() * (MAX - MIN + 1))); }
+    function frame() {
+      ticks++;
+      if (ticks % 2 === 0 && revealed < text.length) revealed++;
+      if (revealed >= text.length) { el.textContent = text; clearInterval(timer); timer = null; return; }
+      var out = '';
+      for (var i = 0; i < text.length; i++) {
+        if (i < revealed) out += text[i];
+        else if (i === revealed) out += '<span class="trail">_</span>';
+        else out += rnd();
+      }
+      el.innerHTML = out;
+    }
+    function play() {
+      if (timer) return;
+      revealed = 0; ticks = 0; frame();
+      timer = setInterval(frame, TICK);
+    }
+    play();
+    el.parentNode.addEventListener('mouseenter', play);
+  })();
+  </script>
 
 </body>
 </html>
