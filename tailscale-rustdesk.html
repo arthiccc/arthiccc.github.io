@@ -12,9 +12,34 @@
         code { background: #f0f0f0; padding: 2px 5px; font-size: 0.9em; }
         pre { background: #f0f0f0; padding: 12px; overflow-x: auto; font-size: 0.85em; line-height: 1.4; }
         hr { border: none; border-top: 1px solid #ddd; margin: 30px 0; }
+        html { scroll-behavior: smooth; }
+        section { scroll-margin-top: 20px; }
+        .toc { display: none; }
+        .toc-mobile { margin-bottom: 30px; }
+        .toc-mobile ul { list-style: none; padding: 0; }
+        section:target > strong { background: #000; color: #fff; }
+        @media (min-width: 1100px) {
+            .toc { display: block; position: fixed; left: calc(50% - 500px); top: 40px; width: 170px; font-size: 0.8em; line-height: 1.7; }
+            .toc ul { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
+            .toc-mobile { display: none; }
+        }
     </style>
 </head>
 <body>
+
+    <nav class="toc">
+        <span class="dim">[toc]</span>
+        <ul>
+            <li>→ <a href="#why">[why]</a></li>
+            <li>→ <a href="#what-sucks-about-public-relay">[what sucks about public relay]</a></li>
+            <li>→ <a href="#the-trick">[the trick]</a></li>
+            <li>→ <a href="#setup-windows">[setup — windows]</a></li>
+            <li>→ <a href="#result">[result]</a></li>
+            <li>→ <a href="#why-no-vps-needed">[why no VPS needed]</a></li>
+            <li>→ <a href="#takeaway">[takeaway]</a></li>
+            <li>→ <a href="#tech-stack">[tech stack]</a></li>
+        </ul>
+    </nav>
 
     <section>
         <a href="/posts.html">← posts</a>
@@ -25,14 +50,28 @@
         <p class="dim">2026 — 200ms vs 2000ms at 4000km, no relay rental</p>
     </section>
 
-    <section>
+    <details class="toc-mobile">
+        <summary>[toc]</summary>
+        <ul>
+            <li>→ <a href="#why">[why]</a></li>
+            <li>→ <a href="#what-sucks-about-public-relay">[what sucks about public relay]</a></li>
+            <li>→ <a href="#the-trick">[the trick]</a></li>
+            <li>→ <a href="#setup-windows">[setup — windows]</a></li>
+            <li>→ <a href="#result">[result]</a></li>
+            <li>→ <a href="#why-no-vps-needed">[why no VPS needed]</a></li>
+            <li>→ <a href="#takeaway">[takeaway]</a></li>
+            <li>→ <a href="#tech-stack">[tech stack]</a></li>
+        </ul>
+    </details>
+
+    <section id="why">
         <strong>[why]</strong>
         <p>two windows machines, 4000km apart. needed remote desktop that doesn't feel like a slideshow.</p>
         <p>tried rustdesk public relay first — free, easy, but <strong>2000ms</strong> latency in my real test. unusable for anything beyond clicking.</p>
         <p>self-hosting relay (hbbs/hbbr) = rent VPS, open ports, maintain it. too expensive to build or rent for personal use.</p>
     </section>
 
-    <section>
+    <section id="what-sucks-about-public-relay">
         <strong>[what sucks about public relay]</strong>
         <ul>
             <li>→ shared relay = bandwidth cap + routed far from both ends</li>
@@ -42,14 +81,14 @@
         </ul>
     </section>
 
-    <section>
+    <section id="the-trick">
         <strong>[the trick]</strong>
         <p>tailscale = wireguard mesh + DERP fallback. creates a private tailnet — both machines get a stable <code>100.x.x.x</code> IP. wireguard tries direct UDP hole-punch first, falls back to DERP relay only if direct fails.</p>
         <p>rustdesk over tailscale IP = p2p when possible. no public relay in the path, no VPS to rent, no port forwarding, no CGNAT pain.</p>
         <p>i keep rustdesk public relay enabled as fallback — but in practice it never kicks in. tailnet has been stable.</p>
     </section>
 
-    <section>
+    <section id="setup-windows">
         <strong>[setup — windows]</strong>
         <p>4 steps, 5 minutes:</p>
         <pre>1. install tailscale on both machines
@@ -72,7 +111,7 @@
 # Windows Defender Firewall → Allow app → tailscale</pre>
     </section>
 
-    <section>
+    <section id="result">
         <strong>[result]</strong>
         <p>same two machines, same 4000km distance, same network:</p>
         <pre>rustdesk public relay: ~2000ms  // laggy, slideshow
@@ -81,7 +120,7 @@ tailscale + rustdesk:  ~200ms max // smooth, usable 1080p</pre>
         <p class="dim">YMMV — depends on ISP, distance, and whether wireguard gets direct UDP or falls back to DERP. even via DERP, still beats public relay in my case.</p>
     </section>
 
-    <section>
+    <section id="why-no-vps-needed">
         <strong>[why no VPS needed]</strong>
         <ul>
             <li>→ $0 — tailscale free tier covers personal tailnet (100 devices)</li>
@@ -91,14 +130,14 @@ tailscale + rustdesk:  ~200ms max // smooth, usable 1080p</pre>
         </ul>
     </section>
 
-    <section>
+    <section id="takeaway">
         <strong>[takeaway]</strong>
         <p>you don't need to rent a relay server for personal remote desktop.</p>
         <p>rustdesk is great — but pair it with tailscale and it becomes p2p. direct wireguard path, no public relay bottleneck, no monthly bill.</p>
         <p>install tailscale, use its IP in rustdesk, keep relay as backup. that's it.</p>
     </section>
 
-    <section>
+    <section id="tech-stack">
         <strong>[tech stack]</strong>
         <ul>
             <li>→ <a href="https://tailscale.com">tailscale</a> — wireguard mesh, DERP fallback</li>

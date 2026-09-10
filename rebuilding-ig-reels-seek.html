@@ -12,9 +12,32 @@
         code { background: #f0f0f0; padding: 2px 5px; font-size: 0.9em; }
         pre { background: #f0f0f0; padding: 12px; overflow-x: auto; font-size: 0.85em; line-height: 1.4; }
         hr { border: none; border-top: 1px solid #ddd; margin: 30px 0; }
+        html { scroll-behavior: smooth; }
+        section { scroll-margin-top: 20px; }
+        .toc { display: none; }
+        .toc-mobile { margin-bottom: 30px; }
+        .toc-mobile ul { list-style: none; padding: 0; }
+        section:target > strong { background: #000; color: #fff; }
+        @media (min-width: 1100px) {
+            .toc { display: block; position: fixed; left: calc(50% - 500px); top: 40px; width: 170px; font-size: 0.8em; line-height: 1.7; }
+            .toc ul { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
+            .toc-mobile { display: none; }
+        }
     </style>
 </head>
 <body>
+
+    <nav class="toc">
+        <span class="dim">[toc]</span>
+        <ul>
+            <li>→ <a href="#why">[why]</a></li>
+            <li>→ <a href="#what-broke">[what broke]</a></li>
+            <li>→ <a href="#what-i-fixed">[what i fixed]</a></li>
+            <li>→ <a href="#nasa-power-of-10">[nasa power of 10]</a></li>
+            <li>→ <a href="#the-point">[the point]</a></li>
+            <li>→ <a href="#credits">[credits]</a></li>
+        </ul>
+    </nav>
 
     <section>
         <a href="/posts.html">← posts</a>
@@ -25,14 +48,26 @@
         <p class="dim">2026</p>
     </section>
 
-    <section>
+    <details class="toc-mobile">
+        <summary>[toc]</summary>
+        <ul>
+            <li>→ <a href="#why">[why]</a></li>
+            <li>→ <a href="#what-broke">[what broke]</a></li>
+            <li>→ <a href="#what-i-fixed">[what i fixed]</a></li>
+            <li>→ <a href="#nasa-power-of-10">[nasa power of 10]</a></li>
+            <li>→ <a href="#the-point">[the point]</a></li>
+            <li>→ <a href="#credits">[credits]</a></li>
+        </ul>
+    </details>
+
+    <section id="why">
         <strong>[why]</strong>
         <p>ig changed their DOM. old selectors broke. the seek bar stopped working.</p>
         <p>so i looked at what else was out there. found 10+ related repos. one of them — the one i learned the most from — was <strong>404</strong>. gone.</p>
         <p>point is: you can rebuild anything better than what's already on github. code disappears. knowledge doesn't.</p>
     </section>
 
-    <section>
+    <section id="what-broke">
         <strong>[what broke]</strong>
         <p>the old script (v1.0) had 4 fatal assumptions about ig's DOM:</p>
         <pre>
@@ -42,7 +77,7 @@ no SPA navigation handling        // pushState/replaceState not intercepted
 keydown listener per video        // memory leak — new listener every scan</pre>
     </section>
 
-    <section>
+    <section id="what-i-fixed">
         <strong>[what i fixed]</strong>
         <p>v3.2.0 — rebuilt from scratch:</p>
         <ul>
@@ -58,7 +93,7 @@ keydown listener per video        // memory leak — new listener every scan</pr
         </ul>
     </section>
 
-    <section>
+    <section id="nasa-power-of-10">
         <strong>[nasa power of 10 — applied to JS]</strong>
         <p>nasa's jet propulsion lab wrote 10 rules for safety-critical code. I applied them to a userscript:</p>
         <ul>
@@ -75,7 +110,7 @@ keydown listener per video        // memory leak — new listener every scan</pr
         </ul>
     </section>
 
-    <section>
+    <section id="the-point">
         <strong>[the point]</strong>
         <p>github is full of broken repos. 404s. abandoned projects. scripts that worked 6 months ago and don't anymore.</p>
         <p>but the knowledge in those repos? still there. if you read the code, understand the patterns, and rebuild — you can make something better.</p>
@@ -83,7 +118,7 @@ keydown listener per video        // memory leak — new listener every scan</pr
         <p>code is temporary. understanding is permanent.</p>
     </section>
 
-    <section>
+    <section id="credits">
         <strong>[credits]</strong>
         <p>10 repos that informed this rebuild:</p>
         <ul>

@@ -12,9 +12,32 @@
         code { background: #f0f0f0; padding: 2px 5px; font-size: 0.9em; }
         pre { background: #f0f0f0; padding: 12px; overflow-x: auto; font-size: 0.85em; line-height: 1.4; }
         hr { border: none; border-top: 1px solid #ddd; margin: 30px 0; }
+        html { scroll-behavior: smooth; }
+        section { scroll-margin-top: 20px; }
+        .toc { display: none; }
+        .toc-mobile { margin-bottom: 30px; }
+        .toc-mobile ul { list-style: none; padding: 0; }
+        section:target > strong { background: #000; color: #fff; }
+        @media (min-width: 1100px) {
+            .toc { display: block; position: fixed; left: calc(50% - 500px); top: 40px; width: 170px; font-size: 0.8em; line-height: 1.7; }
+            .toc ul { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
+            .toc-mobile { display: none; }
+        }
     </style>
 </head>
 <body>
+
+    <nav class="toc">
+        <span class="dim">[toc]</span>
+        <ul>
+            <li>→ <a href="#why">[why]</a></li>
+            <li>→ <a href="#what-it-does">[what it does]</a></li>
+            <li>→ <a href="#the-pipeline">[the pipeline]</a></li>
+            <li>→ <a href="#how-it-works">[how it works]</a></li>
+            <li>→ <a href="#the-point">[the point]</a></li>
+            <li>→ <a href="#credits">[credits]</a></li>
+        </ul>
+    </nav>
 
     <section>
         <a href="/posts.html">← posts</a>
@@ -25,14 +48,26 @@
         <p class="dim">2026</p>
     </section>
 
-    <section>
+    <details class="toc-mobile">
+        <summary>[toc]</summary>
+        <ul>
+            <li>→ <a href="#why">[why]</a></li>
+            <li>→ <a href="#what-it-does">[what it does]</a></li>
+            <li>→ <a href="#the-pipeline">[the pipeline]</a></li>
+            <li>→ <a href="#how-it-works">[how it works]</a></li>
+            <li>→ <a href="#the-point">[the point]</a></li>
+            <li>→ <a href="#credits">[credits]</a></li>
+        </ul>
+    </details>
+
+    <section id="why">
         <strong>[why]</strong>
         <p>transcription tools are either expensive or require beefy hardware. whisper.cpp exists but setup is painful — cmake, CUDA paths, dependency hell.</p>
         <p>google colab gives you a free T4 GPU. faster-whisper gives you the fastest whisper implementation out there. why not combine them?</p>
         <p>wanted something dead simple: upload audio → run one cell → download .srt files.</p>
     </section>
 
-    <section>
+    <section id="what-it-does">
         <strong>[what it does]</strong>
         <ul>
             <li>→ runs faster-whisper large-v3-turbo on colab free tier T4 GPU</li>
@@ -43,7 +78,7 @@
         </ul>
     </section>
 
-    <section>
+    <section id="the-pipeline">
         <strong>[the pipeline]</strong>
         <p>two tools, one workflow:</p>
         <pre>gcolab-whisper → audio in, .srt out
@@ -51,7 +86,7 @@ srtplayer     → audio + .srt, synced playback</pre>
         <p>transcribe on colab. play back locally. no cloud uploads, no API keys, no subscriptions.</p>
     </section>
 
-    <section>
+    <section id="how-it-works">
         <strong>[how it works]</strong>
         <p>4 cells in a colab notebook:</p>
         <ul>
@@ -62,13 +97,13 @@ srtplayer     → audio + .srt, synced playback</pre>
         </ul>
     </section>
 
-    <section>
+    <section id="the-point">
         <strong>[the point]</strong>
         <p>you don't need a $3000 rig to do AI transcription. you don't need to pay for APIs. you don't need to compile whisper.cpp from source.</p>
         <p>you need a browser, a google account, and 5 minutes.</p>
     </section>
 
-    <section>
+    <section id="credits">
         <strong>[credits]</strong>
         <ul>
             <li>→ <a href="https://github.com/SYSTRAN/faster-whisper">SYSTRAN/faster-whisper</a> — CTranslate2 implementation of whisper</li>

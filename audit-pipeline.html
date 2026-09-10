@@ -12,9 +12,35 @@
         code { background: #f0f0f0; padding: 2px 5px; font-size: 0.9em; }
         pre { background: #f0f0f0; padding: 12px; overflow-x: auto; font-size: 0.85em; line-height: 1.4; }
         hr { border: none; border-top: 1px solid #ddd; margin: 30px 0; }
+        html { scroll-behavior: smooth; }
+        section { scroll-margin-top: 20px; }
+        .toc { display: none; }
+        .toc-mobile { margin-bottom: 30px; }
+        .toc-mobile ul { list-style: none; padding: 0; }
+        section:target > strong { background: #000; color: #fff; }
+        @media (min-width: 1100px) {
+            .toc { display: block; position: fixed; left: calc(50% - 500px); top: 40px; width: 170px; font-size: 0.8em; line-height: 1.7; }
+            .toc ul { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
+            .toc-mobile { display: none; }
+        }
     </style>
 </head>
 <body>
+
+    <nav class="toc">
+        <span class="dim">[toc]</span>
+        <ul>
+            <li>→ <a href="#why">[why]</a></li>
+            <li>→ <a href="#what-broke">[what broke]</a></li>
+            <li>→ <a href="#the-audit-approach">[the audit approach]</a></li>
+            <li>→ <a href="#the-code-pattern">[the code pattern]</a></li>
+            <li>→ <a href="#the-result">[the result]</a></li>
+            <li>→ <a href="#the-audit-trail">[the audit trail]</a></li>
+            <li>→ <a href="#takeaway">[takeaway]</a></li>
+            <li>→ <a href="#tech-stack">[tech stack]</a></li>
+            <li>→ <a href="#credits">[credits]</a></li>
+        </ul>
+    </nav>
 
     <section>
         <a href="/posts.html">← posts</a>
@@ -25,14 +51,29 @@
         <p class="dim">2026</p>
     </section>
 
-    <section>
+    <details class="toc-mobile">
+        <summary>[toc]</summary>
+        <ul>
+            <li>→ <a href="#why">[why]</a></li>
+            <li>→ <a href="#what-broke">[what broke]</a></li>
+            <li>→ <a href="#the-audit-approach">[the audit approach]</a></li>
+            <li>→ <a href="#the-code-pattern">[the code pattern]</a></li>
+            <li>→ <a href="#the-result">[the result]</a></li>
+            <li>→ <a href="#the-audit-trail">[the audit trail]</a></li>
+            <li>→ <a href="#takeaway">[takeaway]</a></li>
+            <li>→ <a href="#tech-stack">[tech stack]</a></li>
+            <li>→ <a href="#credits">[credits]</a></li>
+        </ul>
+    </details>
+
+    <section id="why">
         <strong>[why]</strong>
         <p>a multi-marketplace e-commerce dashboard was reporting <strong>100% margin</strong> on two of three sales channels. that's not a healthy business — that's a broken parser.</p>
         <p>the original dashboard was a single python script: read excel files, calculate numbers, spit out HTML. when the marketplace export format changed (or when certain files didn't have the right columns), the parser didn't crash. it just output zeros. silently.</p>
         <p>two channels showed zero cost of goods sold. zero COGS means 100% margin. the dashboard looked great. the numbers were wrong.</p>
     </section>
 
-    <section>
+    <section id="what-broke">
         <strong>[what broke]</strong>
         <p>the core problem: <strong>missing SKU cross-referencing</strong>.</p>
         <ul>
@@ -44,7 +85,7 @@
         <p>the monolith had no validation layer. no intermediate state to inspect. the raw file went in, HTML came out, and nobody checked the middle.</p>
     </section>
 
-    <section>
+    <section id="the-audit-approach">
         <strong>[the audit approach]</strong>
         <p>instead of patching the monolith, i rebuilt the entire pipeline as a <strong>6-agent system</strong> with inspectable intermediate JSON at every stage.</p>
         <pre>[1] Collect  → download files from cloud storage
@@ -57,7 +98,7 @@
         <p>but the real fix was in <strong>agent 3 (Clean)</strong>: cross-referencing the Completed Order CSV (which HAS Seller SKU) against the COGS lookup table, then filtering to only orders that appeared in the income file.</p>
     </section>
 
-    <section>
+    <section id="the-code-pattern">
         <strong>[the code pattern]</strong>
         <p>the function that caught the discrepancy:</p>
         <pre>def build_completed_order_sku_map(csv_path):
@@ -83,7 +124,7 @@
         <p>three data sources, one join. the discrepancy became visible.</p>
     </section>
 
-    <section>
+    <section id="the-result">
         <strong>[the result]</strong>
         <p>after the fix:</p>
         <ul>
@@ -95,7 +136,7 @@
         <p>the pipeline runs on GitHub Actions. operator uploads files to Google Drive, triggers workflow, deploys to Cloudflare Pages. total cost per run: <strong>under $0.03</strong> (LLM calls for schema detection + QC anomaly detection).</p>
     </section>
 
-    <section>
+    <section id="the-audit-trail">
         <strong>[the audit trail]</strong>
         <p>the real value isn't just the fix — it's the <strong>inspectable intermediate state</strong>:</p>
         <ul>
@@ -107,7 +148,7 @@
         <p>when something looks wrong, you don't debug a 800-line monolith. you inspect the specific JSON layer where the problem lives.</p>
     </section>
 
-    <section>
+    <section id="takeaway">
         <strong>[takeaway]</strong>
         <p><strong>data pipelines need validation at every layer, not just at the end.</strong></p>
         <p>the v1 monolith was a black box: excel in, html out. when the numbers were wrong, there was nothing to inspect. no intermediate state. no audit trail.</p>
@@ -115,7 +156,7 @@
         <p>the lesson: <strong>silent failures are worse than crashes</strong>. a parser that outputs zeros instead of raising an error will let bad data deploy to production.</p>
     </section>
 
-    <section>
+    <section id="tech-stack">
         <strong>[tech stack]</strong>
         <ul>
             <li>→ Python 3.11 + pandas — data processing</li>
@@ -126,7 +167,7 @@
         </ul>
     </section>
 
-    <section>
+    <section id="credits">
         <strong>[credits]</strong>
         <ul>
             <li>→ [REDACTED] — private portfolio project</li>
