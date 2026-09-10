@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sistem informasi gunadarma — lulus 2026, ipk 3.7 — arthiccc</title>
+    <meta name="description" content="S1 Sistem Informasi Universitas Gunadarma Depok, lulus 2026 IPK 3.7. Matkul yang kepake, yang kurang, dan skripsi Faster-Whisper untuk subtitle otomatis.">
+    <style>
+        body { font-family: monospace; max-width: 600px; margin: 40px auto; padding: 20px; line-height: 1.5; background: #fff; color: #000; }
+        a { color: #000; text-decoration: underline; }
+        a:hover { background: #000; color: #fff; text-decoration: none; }
+        section { margin-bottom: 30px; }
+        .dim { color: #666; }
+        code { background: #f0f0f0; padding: 2px 5px; font-size: 0.9em; }
+        pre { background: #f0f0f0; padding: 12px; overflow-x: auto; font-size: 0.85em; line-height: 1.4; }
+        hr { border: none; border-top: 1px solid #ddd; margin: 30px 0; }
+        ul { list-style: none; padding: 0; }
+    </style>
+</head>
+<body>
+
+    <section>
+        <a href="/posts.html">← posts</a>
+    </section>
+
+    <section>
+        <strong>sistem informasi gunadarma — lulus 2026, ipk 3.7</strong>
+        <p class="dim">2026 // depok, id // bahasa indonesia</p>
+    </section>
+
+    <section>
+        <strong>[tentang]</strong>
+        <p>s1 sistem informasi, universitas gunadarma depok. lulus 2026, ipk 3.7.</p>
+        <p>npm 17119440. skripsi tentang automatic speech recognition untuk subtitle otomatis. sekarang kerja sebagai data engineering intern, bangun pipeline dan AI automation.</p>
+    </section>
+
+    <section>
+        <strong>[kenapa SI, bukan informatika]</strong>
+        <p>alasan simpel: gue mau yang di tengah. ngerti coding, tapi juga ngerti kenapa sistem itu dibangun.</p>
+        <p>di SI gunadarma lo dapat dua sisi: akuntansi 1-2 + manajemen & SIM 1-2 di satu sisi, algoritma + struktur data + basis data di sisi lain. buat kerjaan sekarang (dashboard keuangan, audit COGS, pipeline marketplace) kombinasi itu kepake banget.</p>
+        <p>kalau mau murni teori komputer dalam, informatika lebih cocok. kalau mau bangun sistem yang dipakai orang bisnis, SI cukup.</p>
+    </section>
+
+    <section>
+        <strong>[matkul yang kepake]</strong>
+        <p>dari puluhan matkul 8 semester, yang beneran nyambung ke kerjaan:</p>
+        <ul>
+            <li>→ sistem basis data 1-2 // fondasi semua kerjaan gue sekarang. supabase, postgres, schema marketplace di epoxy-dashboard. normalisasi dan SQL dari sini.</li>
+            <li>→ analisis & perancangan SI + pengembangan SI // cara mikir sebelum coding. audit-pipeline 6-agent itu pada dasarnya DFD + validasi yang digambar dulu.</li>
+            <li>→ interaksi manusia & komputer // alasan srtplayer dibikin 1 file, offline, tanpa upload. jangan nyusahin user.</li>
+            <li>→ statistika 1-2 + konsep data mining // bekal buat evaluasi skripsi: bandingin CER wav2vec 2.0 (22-67%) vs whisper (6-17%), ngerti RTF.</li>
+            <li>→ pemrograman berorientasi objek + pemrograman berbasis web // modal nekat ke react + netlify (johari report, epoxy-dashboard).</li>
+            <li>→ struktur & organisasi data 1-2 + graf & analisis algoritma // kepake pas optimasi, walau di kampus cuma di atas kertas.</li>
+            <li>→ keamanan komputer + jaringan komputer // bekal setup tailscale + rustdesk p2p, ngerti kenapa relay publik lemot.</li>
+        </ul>
+        <p class="dim">// lengkapnya: pengantar teknologi SI, konsep SI, algoritma 1-2, matematika dasar/lanjut, matematika SI 1-2, sistem operasi, SIA, SPK, sistem terdistribusi, testing & implementasi sistem, pengelolaan proyek SI, etika & profesi.</p>
+    </section>
+
+    <section>
+        <strong>[yang kampus kurang ajarin]</strong>
+        <p>jujur aja, ini yang harus gue tutup sendiri di luar kampus:</p>
+        <ul>
+            <li>→ git yang bener, bukan cuma save-as-final.zip</li>
+            <li>→ docker, linux server, nginx, github actions</li>
+            <li>→ cloud gratisan: colab T4, supabase, netlify/cloudflare</li>
+            <li>→ cara baca dokumentasi + API (claude api, lynk.id, dsb)</li>
+            <li>→ debugging pipeline yang datanya kotor</li>
+        </ul>
+        <p>kampus ngasih fondasi. produksi diajarin magang + proyek sendiri.</p>
+    </section>
+
+    <section>
+        <strong>[skripsi]</strong>
+        <p>judul: implementasi automatic speech recognition (ASR) menggunakan model faster-whisper untuk pembuatan subtitle otomatis.</p>
+        <p>masalahnya nyata: transkripsi manual 1 jam audio bisa makan 4-6 jam. jasa profesional 50-150rb per jam audio. capek + mahal + gak konsisten.</p>
+        <pre>model   → large-v3-turbo (faster-whisper)
+compute → google colab, Tesla T4 gratis, float16
+input   → .mp3 .m4a .wav .flac .aac
+output  → .srt + timestamp
+hasil   → RTF ~0.23 (3 menit audio, kelar < 1 menit)
+uji     → pidato bahasa indonesia (nadiem makarim)</pre>
+        <p>kenapa faster-whisper, bukan whisper biasa: 4x lebih cepat, hemat memori ~50%, hasil setara. beam_size=5 buat akurasi.</p>
+        <p>skripsi ini yang jadi <a href="/gcolab-whisper.html">gcolab-whisper</a> + <a href="/srtplayer.html">srtplayer</a>. transcribe di colab, playback lokal. tanpa bayar GPU, tanpa upload ke server orang.</p>
+    </section>
+
+    <section>
+        <strong>[angka]</strong>
+        <ul>
+            <li>→ 8 semester, gunadarma depok</li>
+            <li>→ ipk 3.7</li>
+            <li>→ 1 skripsi, 1 model (large-v3-turbo)</li>
+            <li>→ RTF 0.23 di GPU gratisan</li>
+            <li>→ $0 biaya compute</li>
+        </ul>
+    </section>
+
+    <section>
+        <strong>[buat yang mau masuk SI gunadarma]</strong>
+        <ul>
+            <li>1. jangan cuma kejar nilai. simpan semua tugas basis data + PBO di github dari semester 3.</li>
+            <li>2. ambil konsep data mining + basis data lanjut kalau ada pilihan. itu jembatan ke kerjaan data/AI.</li>
+            <li>3. kerjain 1 proyek end-to-end sebelum skripsi. misal: transcribe → simpan DB → tampilkan di web. skripsi lo jadi gampang.</li>
+        </ul>
+    </section>
+
+    <hr>
+
+    <section>
+        <p><a href="/gcolab-whisper.html">gcolab-whisper →</a> // skripsi versi hidupnya</p>
+        <p><a href="/srtplayer.html">srtplayer →</a> // player buat hasil transkripsi</p>
+        <p><a href="/audit-pipeline.html">audit-pipeline →</a> // yang diajarin MIS + APSI, dipakai di dunia nyata</p>
+        <p><a href="https://github.com/arthiccc/gcolab-whisper">github repo skripsi →</a></p>
+    </section>
+
+    <section class="dim">
+        <small>Last updated: september 2026</small>
+    </section>
+
+</body>
+</html>
