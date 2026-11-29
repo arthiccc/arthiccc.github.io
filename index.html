@@ -42,7 +42,8 @@
       color: #fff;
       min-height: 7.2em;
     }
-    .srt .meta { color: #888; }
+    .srt .meta { color: #888; white-space: nowrap; overflow: hidden; }
+    @media (max-width: 480px) { .srt { font-size: 0.82em; padding: 0.9rem 1rem; } }
     .srt .line::after {
       content: '\2588';
       animation: blink 1s steps(1) infinite;
