@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>free subtitles on a colab t4: what actually fixed my whisper output — arthiccc</title>
+    <title>26 minutes of audio, 45 seconds, $0: fixing whisper on a colab t4 — arthiccc</title>
     <style>
         @font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
         body { font-family: 'Geist Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace; max-width: 640px; margin: 0 auto; padding: 2rem; line-height: 1.6; background: #fff; color: #000; }
@@ -34,6 +34,12 @@
             .toc-mobile { display: none; }
             .back-inline { display: none; }
         }
+        .hero { background: #000; color: #fff; padding: 1rem 1.25rem; margin-bottom: 30px; }
+        .hero pre { background: none; color: #fff; padding: 0.5rem 0; margin: 0; font-size: 0.9em; line-height: 1.5; }
+        .hero .dim2 { color: #999; font-size: 0.85em; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.9em; }
+        th, td { border-bottom: 1px solid #ddd; padding: 0.4rem 0.75rem 0.4rem 0; text-align: left; vertical-align: top; }
+        th { font-weight: 400; color: #666; }
     </style>
 </head>
 <body>
@@ -42,15 +48,13 @@
         <a class="back" href="/posts.html">← posts</a>
         <span class="dim">[toc]</span>
         <ul>
-            <li>→ <a href="#tldr">[tl;dr]</a></li>
-            <li>→ <a href="#setup">[the setup]</a></li>
-            <li>→ <a href="#problem">[the problem]</a></li>
-            <li>→ <a href="#what-fixed-it">[what fixed it]</a></li>
-            <li>→ <a href="#what-didnt-help">[what didn't help]</a></li>
+            <li>→ <a href="#symptoms">[symptom → fix]</a></li>
+            <li>→ <a href="#what-fixed-it">[the fixes]</a></li>
+            <li>→ <a href="#final-config">[final config]</a></li>
+            <li>→ <a href="#what-didnt-help">[what lost]</a></li>
             <li>→ <a href="#how-i-compared-runs">[how i compared runs]</a></li>
             <li>→ <a href="#numbers">[numbers]</a></li>
             <li>→ <a href="#colab-limits">[colab limits]</a></li>
-            <li>→ <a href="#takeaways">[takeaways]</a></li>
         </ul>
     </nav>
 
@@ -59,90 +63,80 @@
     </div>
 
     <section>
-        <strong>free subtitles on a colab t4: what actually fixed my whisper output</strong>
-        <p class="dim">2026-11-20</p>
+        <strong>26 minutes of audio, 45 seconds, $0: fixing whisper on a colab t4</strong>
+        <p class="dim">2026-11-20 · faster-whisper large-v3-turbo</p>
     </section>
+
+    <div class="hero">
+        <div class="dim2">same 24 min file, same model. only the settings changed.</div>
+        <pre class="bars">
+before   51 segs · ~1,265 words
+█████████████
+after   175 segs · ~1,924 words
+████████████████████</pre>
+        <div class="dim2">and a 26:22 file transcribes in ~45 s on a free t4 (rtf ≈ 0.03).</div>
+    </div>
 
     <details class="toc-mobile">
         <summary>[toc]</summary>
         <ul>
-            <li>→ <a href="#tldr">[tl;dr]</a></li>
-            <li>→ <a href="#setup">[the setup]</a></li>
-            <li>→ <a href="#problem">[the problem]</a></li>
-            <li>→ <a href="#what-fixed-it">[what fixed it]</a></li>
-            <li>→ <a href="#what-didnt-help">[what didn't help]</a></li>
+            <li>→ <a href="#symptoms">[symptom → fix]</a></li>
+            <li>→ <a href="#what-fixed-it">[the fixes]</a></li>
+            <li>→ <a href="#final-config">[final config]</a></li>
+            <li>→ <a href="#what-didnt-help">[what lost]</a></li>
             <li>→ <a href="#how-i-compared-runs">[how i compared runs]</a></li>
             <li>→ <a href="#numbers">[numbers]</a></li>
             <li>→ <a href="#colab-limits">[colab limits]</a></li>
-            <li>→ <a href="#takeaways">[takeaways]</a></li>
         </ul>
     </details>
 
     <section>
-        <p>I wanted one thing: paste an audio link, wait about a minute, get a clean <code>.srt</code> file. For free, on a Colab T4.</p>
-        <p>faster-whisper <code>large-v3-turbo</code> was already fast enough. The part that took real work was <strong>accuracy</strong>: missing words, garbage text, and hallucinations. This post covers what broke, what fixed it, and what didn't help.</p>
+        <p>I wanted one thing: paste an audio link, wait about a minute, get a clean <code>.srt</code>. For free, on a Colab T4.</p>
+        <p>Speed was never the problem. My first run on a 24 minute voice recording opened with 30 seconds of <strong>one repeated character from the wrong writing system</strong>, then mixed in random Korean, Cyrillic and Chinese, then looped "this this this this…". About a third of the speech was simply gone.</p>
     </section>
 
-    <section id="tldr">
-        <strong>[tl;dr]</strong>
-        <ul>
-            <li>→ A ~26 minute file transcribes in <strong>about 45 seconds</strong> on a free T4 (RTF ≈ 0.03), plus ~10 seconds of audio prep.</li>
-            <li>→ The default settings dropped quiet speech and sometimes produced text in random languages. Five small changes fixed it.</li>
-            <li>→ Batched inference, Qwen3-ASR and Cohere Transcribe all looked good on paper and <strong>lost to the plain setup</strong> on my audio.</li>
-            <li>→ Leaderboard rankings did not predict what worked on my files. Diffing the subtitle outputs did.</li>
-        </ul>
-    </section>
-
-    <section id="setup">
-        <strong>[the setup]</strong>
-        <ul>
-            <li>→ <strong>Model:</strong> faster-whisper <code>large-v3-turbo</code>, <code>float16</code></li>
-            <li>→ <strong>Hardware:</strong> Colab free tier, T4</li>
-            <li>→ <strong>Downloads:</strong> <code>aria2c</code> with 16 connections. I keep the converted model in a GitHub release (<a href="https://github.com/arthiccc/whisper-models">my model repo</a>), so each session pulls it fast instead of depending on slower downloads.</li>
-            <li>→ <strong>Output:</strong> <code>.srt</code>, segment-level timestamps (I want longer subtitles so I can read them on a player with no fancy features)</li>
-        </ul>
-    </section>
-
-    <section id="problem">
-        <strong>[the problem]</strong>
-        <p>My test files were long voice recordings: quiet passages, sound effects, and non-speech sounds mixed in with the dialogue. On one 24 minute file, the first version of my notebook produced this:</p>
-        <ul>
-            <li>→ the opening 30 seconds was <strong>one repeated character</strong> from the wrong writing system</li>
-            <li>→ the rest mixed English with random Korean, Cyrillic and Chinese text</li>
-            <li>→ a loop of "this this this this…"</li>
-            <li>→ 51 segments in total, and roughly a third of the speech was gone</li>
-        </ul>
-        <p>That pattern (text in languages that aren't in the audio) usually means language detection went wrong in the first 30 seconds, and the garbage then carried forward into every following segment.</p>
+    <section id="symptoms">
+        <strong>[symptom → fix]</strong>
+        <table>
+            <tbody>
+                <tr><td>text in languages that aren't in the audio</td><td>set the language</td></tr>
+                <tr><td>one bad segment ruins every one after it</td><td>stop carrying text between segments</td></tr>
+                <tr><td>quiet speech cut out</td><td>loosen the VAD</td></tr>
+                <tr><td>quiet segments marked "no speech"</td><td>don't let whisper skip them</td></tr>
+                <tr><td>whole sentences missing</td><td>level the audio first</td></tr>
+                <tr><td>"thank you" after the audio ends, loops</td><td>filter hallucinations yourself</td></tr>
+            </tbody>
+        </table>
     </section>
 
     <section id="what-fixed-it">
-        <strong>[what fixed it]</strong>
+        <strong>[the fixes]</strong>
 
         <p><strong>1. Set the language</strong></p>
         <pre><code>language="en"</code></pre>
-        <p>Auto-detect looks at the first 30 seconds. If that part is quiet or noisy, it can guess wrong, and everything after is decoded in the wrong language.</p>
+        <p>Auto-detect only looks at the first 30 seconds. If that part is quiet or noisy, it guesses wrong, and everything after is decoded in the wrong language.</p>
 
         <p><strong>2. Stop carrying text between segments</strong></p>
         <pre><code>condition_on_previous_text=False</code></pre>
         <p>With this on, one bad segment poisons the next ones. Turning it off stopped the cascade.</p>
 
-        <p><strong>3. Loosen the VAD</strong></p>
+        <p><strong>3. Loosen the VAD (don't remove it)</strong></p>
         <pre><code>vad_filter=True,
 vad_parameters=dict(threshold=0.25, speech_pad_ms=500, min_speech_duration_ms=100),</code></pre>
-        <p>The default voice-activity detector treats quiet speech as silence and cuts it out. A lower threshold and more padding around each speech chunk kept those words. I kept VAD on rather than turning it off, because without it Whisper invents text over silence.</p>
+        <p>The default detector treats quiet speech as silence. A lower threshold and more padding kept those words. Without VAD at all, Whisper invents text over silence.</p>
 
         <p><strong>4. Don't let Whisper skip "no speech" segments</strong></p>
         <pre><code>beam_size=5,
 no_speech_threshold=None,</code></pre>
-        <p>Whisper discards segments it thinks contain no speech, and that guess is wrong for quiet speech. Beam size 5 costs a little speed and gains a little accuracy.</p>
+        <p>Whisper's "no speech" guess is wrong for quiet speech. Beam size 5 costs a little speed, gains a little accuracy.</p>
 
-        <p><strong>5. Level the audio first</strong></p>
+        <p><strong>5. Level the audio first</strong> <span class="dim">← the surprise</span></p>
         <pre><code>ffmpeg -i in.m4a -vn -ac 1 -ar 16000 \
   -af "highpass=f=70,dynaudnorm=f=150:g=15:p=0.9:m=20" out.wav</code></pre>
-        <p>This was the surprise. I had assumed leveling would also boost noise and effects and make things worse. Comparing subtitle files showed the opposite: with leveling on, whole sentences that had been dropped came back, and the output matched my previous best run at the word level 97.5% of the time, without its junk. It costs about 10 seconds on a 26 minute file.</p>
+        <p>I assumed leveling would boost noise and make things worse. The diffs said the opposite: dropped sentences came back, and the output matched my previous best run at the word level 97.5% of the time, without its junk. Cost: about 10 seconds on a 26 minute file.</p>
 
         <p><strong>6. A safety net for hallucinations</strong></p>
-        <p>Since I turned off Whisper's own silence skipping (step 4), I filter the results myself:</p>
+        <p>Since step 4 turns off Whisper's own silence skipping, I filter the results myself:</p>
         <pre><code># simplified pseudo-code of the real loop
 for seg in segments:
     if seg.start >= info.duration:
@@ -153,20 +147,40 @@ for seg in segments:
         skip                      # repetition loop
     elif seg.no_speech_prob > 0.6 and seg.avg_logprob < -1.0:
         skip                      # no speech and low confidence</code></pre>
-        <p>The script prints every segment it drops, so I can check that it never removes real speech. The thresholds are Whisper's own defaults. I haven't tuned them.</p>
+        <p>It prints every segment it drops, so I can check it never removes real speech. The thresholds are Whisper's own defaults, untuned.</p>
+    </section>
+
+    <section id="final-config">
+        <strong>[final config]</strong>
+        <p>All of it in one call. Copy this:</p>
+        <pre><code>segments, info = model.transcribe(
+    "out.wav",                    # leveled with the ffmpeg line above
+    language="en",
+    condition_on_previous_text=False,
+    vad_filter=True,
+    vad_parameters=dict(threshold=0.25, speech_pad_ms=500, min_speech_duration_ms=100),
+    beam_size=5,
+    no_speech_threshold=None,
+)</code></pre>
+        <p class="dim">model: faster-whisper <code>large-v3-turbo</code>, <code>float16</code>, T4. weights pulled with <code>aria2c</code> (16 connections) from <a href="https://github.com/arthiccc/whisper-models">my model repo</a> so each session starts fast. segment-level timestamps, so subtitles are long enough to read on a basic player.</p>
     </section>
 
     <section id="what-didnt-help">
-        <strong>[what didn't help]</strong>
-        <p><strong>Batched inference</strong> (<code>BatchedInferencePipeline</code>). Same speed or slower on a T4 (54 s vs 47 s transcribe time), and the output was worse: six segments that were just one sound repeated over 100 times, and fewer real words overall. I switched it off.</p>
-        <p><strong>Qwen3-ASR 1.7B + ForcedAligner.</strong> It ranks higher than Whisper large-v3 on the Open ASR Leaderboard. On my files it was slower and not more accurate than the tuned Whisper turbo.</p>
-        <p><strong>Cohere Transcribe.</strong> It has no timestamps, so I had to cut the audio into VAD chunks myself and use the chunk boundaries as subtitle times. The result was worse.</p>
-        <p>The lesson: leaderboards are mostly clean speech. My audio isn't, and the ranking didn't carry over.</p>
+        <strong>[what lost]</strong>
+        <table>
+            <tbody>
+                <tr><td><strong>tuned whisper turbo</strong></td><td><strong>✓ winner</strong></td></tr>
+                <tr><td>batched inference</td><td>✗ 54 s vs 47 s, six segments of one sound repeated 100+ times</td></tr>
+                <tr><td>qwen3-asr 1.7b + aligner</td><td>✗ beats whisper on the leaderboard, slower and not more accurate here</td></tr>
+                <tr><td>cohere transcribe</td><td>✗ no timestamps, had to fake them from VAD chunks, worse</td></tr>
+            </tbody>
+        </table>
+        <p>Leaderboards are mostly clean speech. My audio isn't, and the ranking didn't carry over.</p>
     </section>
 
     <section id="how-i-compared-runs">
         <strong>[how i compared runs]</strong>
-        <p>I had no hand-corrected reference transcript, so I couldn't measure WER. Instead I diffed the SRT files word by word:</p>
+        <p>No hand-corrected transcript, so no WER. Instead I diffed the SRT files word by word:</p>
         <pre><code>import re, difflib
 def words(path):
     t = open(path, encoding="utf-8").read()
@@ -177,58 +191,28 @@ a, b = words("run_a.srt"), words("run_b.srt")
 for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
     if tag != "equal":
         print(tag, "| A:", " ".join(a[i1:i2]), "| B:", " ".join(b[j1:j2]))</code></pre>
-        <p>This shows exactly where two configurations disagree, and the big gaps jump out: a whole sentence in one file and a single word in the other. I also counted segments, long segments, repeated-word loops and any text that starts after the audio ends. Those counts are rough (they don't tell you which transcript is <em>right</em>), but they caught every serious failure.</p>
-        <p>One more thing I learned: <strong>identical settings still differ run to run</strong>, by about 2% of words in my tests (Whisper samples randomly when it falls back on hard segments). One run is not a result.</p>
+        <p>The big gaps jump out: a whole sentence in one file, a single word in the other. I also counted segments, loops and text after the audio ends. Rough, but it caught every serious failure.</p>
+        <p><strong>Identical settings still differ run to run</strong>, by about 2% of words (Whisper samples randomly on hard segments). One run is not a result.</p>
     </section>
 
     <section id="numbers">
         <strong>[numbers]</strong>
         <table>
             <thead>
-                <tr>
-                    <th>File</th>
-                    <th>Audio</th>
-                    <th>Transcribe</th>
-                    <th>Prep</th>
-                    <th>RTF</th>
-                </tr>
+                <tr><th>file</th><th>audio</th><th>transcribe</th><th>prep</th><th>rtf</th></tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>File A</td>
-                    <td>26:22</td>
-                    <td>43.8–46.9 s</td>
-                    <td>~10 s</td>
-                    <td>0.028–0.030</td>
-                </tr>
-                <tr>
-                    <td>File B</td>
-                    <td>24:05</td>
-                    <td>30.6 s</td>
-                    <td>8.2 s</td>
-                    <td>0.021</td>
-                </tr>
+                <tr><td>A</td><td>26:22</td><td>43.8–46.9 s</td><td>~10 s</td><td>0.028–0.030</td></tr>
+                <tr><td>B</td><td>24:05</td><td>30.6 s</td><td>8.2 s</td><td>0.021</td></tr>
             </tbody>
         </table>
-        <p>On the problem file, the original setup gave 51 segments and about 1,265 real words (rough count, not counting sounds like "oh" and "uh"); the final setup gave 175 segments and about 1,924. For my thesis I also compared Faster-Whisper against Wav2Vec 2.0 on a 174 second clip, and it was close on speed (RTF 0.040 vs 0.037).</p>
+        <p class="dim">For my thesis I also compared Faster-Whisper against Wav2Vec 2.0 on a 174 second clip: close on speed (RTF 0.040 vs 0.037).</p>
     </section>
 
     <section id="colab-limits">
         <strong>[colab limits]</strong>
-        <p>Free Colab does not publish a reset time for the GPU quota. Plan for hours to about a day, disconnect the runtime when you're done, and test on a short clip first. Kaggle is the backup: its GPU quota is weekly and shown in your account.</p>
-    </section>
-
-    <section id="takeaways">
-        <strong>[takeaways]</strong>
-        <ol>
-            <li>1. <strong>Set the language.</strong> It's free and prevents the worst failures.</li>
-            <li>2. <strong>Turn off <code>condition_on_previous_text</code></strong> for noisy or quiet audio.</li>
-            <li>3. <strong>Loosen the VAD instead of removing it.</strong></li>
-            <li>4. <strong>Test audio leveling.</strong> It's cheap and might surprise you either way.</li>
-            <li>5. <strong>Filter hallucinations yourself and print what you drop.</strong></li>
-            <li>6. <strong>Trust your own audio over a leaderboard.</strong> Diff outputs and look.</li>
-        </ol>
-        <p style="margin-top: 15px;">If you have a file where this still breaks, I'd like to see it.</p>
+        <p>Free Colab doesn't publish when the GPU quota resets. Plan for hours to about a day, disconnect when done, test on a short clip first. Backup: Kaggle, whose GPU quota is weekly and shown in your account.</p>
+        <p style="margin-top: 15px;">Got a file where this still breaks? I'd like to see it.</p>
     </section>
 
 </body>
