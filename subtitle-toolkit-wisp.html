@@ -31,19 +31,7 @@
 </head>
 <body>
 
-    <nav class="toc">
-        <a class="back" href="/posts.html">← posts</a>
-        <span class="dim">[toc]</span>
-        <ul>
-            <li>→ <a href="#why">[why]</a></li>
-            <li>→ <a href="#the-stack">[the stack]</a></li>
-            <li>→ <a href="#the-pipeline">[the pipeline]</a></li>
-            <li>→ <a href="#gotchas">[gotchas]</a></li>
-            <li>→ <a href="#stats">[stats]</a></li>
-        </ul>
-    </nav>
-
-    <div class="back-inline">
+    <div class="back-inline" style="display:block">
         <a href="/posts.html">← posts</a>
     </div>
 
@@ -52,70 +40,22 @@
         <p class="dim">2026</p>
     </section>
 
-    <details class="toc-mobile">
-        <summary>[toc]</summary>
-        <ul>
-            <li>→ <a href="#why">[why]</a></li>
-            <li>→ <a href="#the-stack">[the stack]</a></li>
-            <li>→ <a href="#the-pipeline">[the pipeline]</a></li>
-            <li>→ <a href="#gotchas">[gotchas]</a></li>
-            <li>→ <a href="#stats">[stats]</a></li>
-        </ul>
-    </details>
-
-    <section id="why">
+    <section>
         <strong>[why]</strong>
-        <p>my subtitle stuff was spread over four repos: asr-subtitle, gcolab-whisper, srtplayer, quick-translate. no single page showed how they fit together.</p>
-        <p>then i found wyzie subs, a paid subtitle api with a transcribe feature. their terms say speech recognition runs on cloudflare workers ai. mine runs faster-whisper on a colab gpu i control. different trade-off, same problem. wanted one page that says that.</p>
-        <p>the same people make <a href="https://wispweb.dev/">wisp</a>, a pre-release rust web framework. good excuse to try it.</p>
+        <p>four subtitle repos, no page tying them together. tried <a href="https://wispweb.dev/">wisp</a>, a pre-release rust framework, to build one.</p>
     </section>
 
-    <section id="the-stack">
-        <strong>[the stack]</strong>
-        <ul>
-            <li>→ wisp v1.0.0-pre.3: file-based routing, templates compiled to rust</li>
-            <li>→ <code>+page.wisp</code>: rust front matter (project list as a static array) + markup with <code>{#each}</code></li>
-            <li>→ <code>ProjectCard.wisp</code>: one component, props in, <code>&lt;li&gt;</code> out</li>
-            <li>→ <code>wisp build --static</code>: plain html, no server</li>
-            <li>→ github pages via github actions</li>
-        </ul>
-    </section>
-
-    <section id="the-pipeline">
-        <strong>[the pipeline]</strong>
-        <p>home pc can't do much, so nothing runs locally. the repo only holds <code>src/</code> and one workflow. actions does the rest:</p>
+    <section>
+        <strong>[how]</strong>
+        <p>nothing runs on my pc. github actions does it all:</p>
         <pre>
-push to main
-  → install rust (stable)
-  → cargo install wisp-web      (cached after run 1)
-  → wisp new site -t minimal --no-git -y
-  → cp src/ over the scaffold
-  → WISP_BASE=/subtitle-site wisp build --static --out dist
-  → upload-pages-artifact → deploy-pages</pre>
-        <p><code>WISP_BASE</code> matters: a project site lives at <code>/subtitle-site/</code>, not <code>/</code>. without it every link and asset path breaks.</p>
-        <p>edit a file on github.com, commit, page rebuilds. no terminal.</p>
+push → install wisp → scaffold → copy src/
+     → wisp build --static → github pages</pre>
     </section>
 
-    <section id="gotchas">
-        <strong>[gotchas]</strong>
-        <ul>
-            <li>→ the minimal template ships a global dark theme (purple links, centered text). my styles lost.</li>
-            <li>→ wisp scopes css per file: every selector gets a <code>.w-xxxxxx</code> class. <code>body { }</code> in a page never reaches the real body.</li>
-            <li>→ fix: wrap the page in a fixed full-screen <code>.page</code> div with its own background, style everything inside it.</li>
-            <li>→ components are scoped separately, so <code>ProjectCard.wisp</code> needs its own link + text styles.</li>
-            <li>→ new projects default to typescript, so the header text-scramble got rewritten in ts.</li>
-            <li>→ two quick commits = the first build gets cancelled. normal, actions keeps only the newest.</li>
-        </ul>
-    </section>
-
-    <section id="stats">
-        <strong>[stats]</strong>
-        <ul>
-            <li>→ 2 .wisp files + 1 workflow</li>
-            <li>→ first deploy: 3m36s (mostly compiling wisp)</li>
-            <li>→ 0 tools installed locally</li>
-            <li>→ $0 hosting</li>
-        </ul>
+    <section>
+        <strong>[gotcha]</strong>
+        <p>wisp scopes css per file, so the template's dark theme won. fix: wrap the page in a full-screen div with its own styles.</p>
     </section>
 
     <hr>
@@ -123,7 +63,6 @@ push to main
     <section>
         <p><a href="https://arthiccc.github.io/subtitle-site/">see the page →</a></p>
         <p><a href="https://github.com/arthiccc/subtitle-site">github repo →</a></p>
-        <p><a href="https://wispweb.dev/">wisp →</a> // the framework</p>
     </section>
 
     <section class="dim">
