@@ -89,15 +89,18 @@ CUDA paths</pre>
         <strong>[speed]</strong>
         <pre>
 first version   rtf ~0.23
-tuned           rtf ~0.03   26 min audio → ~45 s</pre>
+tuned           rtf ~0.03
+                26 min → ~45 s</pre>
         <p>the tuned numbers, and the accuracy fixes that came with them (wrong-language text, loops, dropped quiet speech), are in <a href="/free-colab-subtitles-faster-whisper.html">fixing whisper on colab t4 →</a></p>
     </section>
 
     <section>
         <strong>[the pipeline]</strong>
         <pre>
-gcolab-whisper → audio in, .srt out
-srtplayer      → audio + .srt, synced playback</pre>
+gcolab-whisper
+  → audio in, .srt out
+srtplayer
+  → audio + .srt, synced playback</pre>
         <p>transcribe on colab, check it in <a href="https://arthiccc.github.io/srtplayer/">srtplayer</a>. no api keys, no subscriptions.</p>
     </section>
 
