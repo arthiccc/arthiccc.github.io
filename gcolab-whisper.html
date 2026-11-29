@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>gcolab-whisper — free AI transcription on budget hardware — arthiccc</title>
+    <title>gcolab-whisper — subtitles on a free gpu, no setup — arthiccc</title>
     <style>
         @font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
         body { font-family: 'Geist Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace; max-width: 640px; margin: 0 auto; padding: 2rem; line-height: 1.6; background: #fff; color: #000; }
@@ -31,95 +31,77 @@
             .toc-mobile { display: none; }
             .back-inline { display: none; }
         }
+        .hero { background: #000; color: #fff; padding: 1rem 1.25rem; margin-bottom: 30px; }
+        .hero pre { background: none; color: #fff; padding: 0; margin: 0; font-size: 0.9em; line-height: 1.6; }
+        .nb { border: 1px solid #000; margin: 0.5rem 0; }
+        .nb .cell { padding: 0.5rem 0.75rem; border-bottom: 1px solid #ddd; font-size: 0.9em; white-space: pre-wrap; }
+        .nb .cell:last-child { border-bottom: none; }
+        .nb .n { color: #666; }
+        .nb .k { font-weight: 700; }
+        @media (max-width: 480px) { .hero pre { font-size: 0.78em; } }
     </style>
 </head>
 <body>
 
-    <nav class="toc">
-        <a class="back" href="/posts.html">← posts</a>
-        <span class="dim">[toc]</span>
-        <ul>
-            <li>→ <a href="#why">[why]</a></li>
-            <li>→ <a href="#what-it-does">[what it does]</a></li>
-            <li>→ <a href="#the-pipeline">[the pipeline]</a></li>
-            <li>→ <a href="#how-it-works">[how it works]</a></li>
-            <li>→ <a href="#the-point">[the point]</a></li>
-            <li>→ <a href="#credits">[credits]</a></li>
-        </ul>
-    </nav>
-
-    <div class="back-inline">
+    <div class="back-inline" style="display:block">
         <a href="/posts.html">← posts</a>
     </div>
 
     <section>
-        <strong>gcolab-whisper — free AI transcription on budget hardware</strong>
-        <p class="dim">2026</p>
+        <strong>gcolab-whisper — subtitles on a free gpu, no setup</strong>
+        <p class="dim">2026 · faster-whisper large-v3-turbo · colab t4</p>
     </section>
 
     <section class="links">
+        <a href="https://colab.research.google.com/github/arthiccc/gcolab-whisper/blob/main/transcribe.ipynb"><strong>open in colab</strong></a>
         <a href="https://github.com/arthiccc/gcolab-whisper">github repo</a>
-        <a href="https://colab.research.google.com/github/arthiccc/gcolab-whisper/blob/main/transcribe.ipynb">open in colab</a>
-        <a href="https://github.com/arthiccc/srtplayer">srtplayer</a>
+        <a href="https://arthiccc.github.io/srtplayer/">srtplayer</a>
     </section>
 
+    <div class="hero">
+        <pre>
+you don't need          you need
+──────────────          ────────
+a $3000 rig             a browser
+a paid api              a google account
+whisper.cpp + cmake     5 minutes
+CUDA paths</pre>
+    </div>
 
-    <details class="toc-mobile">
-        <summary>[toc]</summary>
-        <ul>
-            <li>→ <a href="#why">[why]</a></li>
-            <li>→ <a href="#what-it-does">[what it does]</a></li>
-            <li>→ <a href="#the-pipeline">[the pipeline]</a></li>
-            <li>→ <a href="#how-it-works">[how it works]</a></li>
-            <li>→ <a href="#the-point">[the point]</a></li>
-            <li>→ <a href="#credits">[credits]</a></li>
-        </ul>
-    </details>
-
-    <section id="why">
+    <section>
         <strong>[why]</strong>
-        <p>transcription tools are either expensive or require beefy hardware. whisper.cpp exists but setup is painful — cmake, CUDA paths, dependency hell.</p>
-        <p>google colab gives you a free T4 GPU. faster-whisper gives you the fastest whisper implementation out there. why not combine them?</p>
-        <p>wanted something dead simple: upload audio → run one cell → download .srt files.</p>
+        <p>transcription tools are either expensive or need beefy hardware. whisper.cpp exists, but setup is cmake, CUDA paths and dependency hell. my pc can't run it anyway.</p>
+        <p>colab gives you a free T4. faster-whisper is the fastest whisper implementation around. so: upload audio → run the cells → download .srt.</p>
     </section>
 
-    <section id="what-it-does">
-        <strong>[what it does]</strong>
-        <ul>
-            <li>→ runs faster-whisper large-v3-turbo on colab free tier T4 GPU</li>
-            <li>→ batch processes .m4a, .mp3, .wav, .flac, .aac</li>
-            <li>→ auto-generates .srt subtitle files per audio</li>
-            <li>→ one-click zip download for all subtitles</li>
-            <li>→ RTF ~0.23 on free-tier hardware</li>
-        </ul>
+    <section>
+        <strong>[the notebook]</strong>
+        <div class="nb">
+            <div class="cell"><span class="n">[1]</span> <span class="k">get audio</span>   <code>wget</code> your file</div>
+            <div class="cell"><span class="n">[2]</span> <span class="k">install</span>     <code>pip install faster-whisper</code></div>
+            <div class="cell"><span class="n">[3]</span> <span class="k">transcribe</span>  load model, batch every file, save one .srt each</div>
+            <div class="cell"><span class="n">[4]</span> <span class="k">download</span>    zip all subtitles, one click</div>
+        </div>
+        <p class="dim">takes .m4a, .mp3, .wav, .flac, .aac.</p>
     </section>
 
-    <section id="the-pipeline">
+    <section>
+        <strong>[speed]</strong>
+        <pre>
+first version   rtf ~0.23
+tuned           rtf ~0.03   26 min audio → ~45 s</pre>
+        <p>the tuned numbers, and the accuracy fixes that came with them (wrong-language text, loops, dropped quiet speech), are in <a href="/free-colab-subtitles-faster-whisper.html">fixing whisper on colab t4 →</a></p>
+    </section>
+
+    <section>
         <strong>[the pipeline]</strong>
-        <p>two tools, one workflow:</p>
-        <pre>gcolab-whisper → audio in, .srt out
-srtplayer     → audio + .srt, synced playback</pre>
-        <p>transcribe on colab. play back locally. no cloud uploads, no API keys, no subscriptions.</p>
+        <pre>
+gcolab-whisper → audio in, .srt out
+srtplayer      → audio + .srt, synced playback</pre>
+        <p>transcribe on colab, check it in <a href="https://arthiccc.github.io/srtplayer/">srtplayer</a>. no api keys, no subscriptions.</p>
     </section>
 
-    <section id="how-it-works">
-        <strong>[how it works]</strong>
-        <p>4 cells in a colab notebook:</p>
-        <ul>
-            <li>1. wget — download your audio file</li>
-            <li>2. pip install — faster-whisper</li>
-            <li>3. transcribe — model load, batch process, save .srt</li>
-            <li>4. zip — bundle all subtitles for download</li>
-        </ul>
-    </section>
-
-    <section id="the-point">
-        <strong>[the point]</strong>
-        <p>you don't need a $3000 rig to do AI transcription. you don't need to pay for APIs. you don't need to compile whisper.cpp from source.</p>
-        <p>you need a browser, a google account, and 5 minutes.</p>
-    </section>
-
-    <section id="credits">
+    <section>
         <strong>[credits]</strong>
         <ul>
             <li>→ <a href="https://github.com/SYSTRAN/faster-whisper">SYSTRAN/faster-whisper</a> — CTranslate2 implementation of whisper</li>
@@ -129,7 +111,7 @@ srtplayer     → audio + .srt, synced playback</pre>
     </section>
 
     <section class="dim">
-        <small>Last updated: July 2026</small>
+        <small>Last updated: November 2026</small>
     </section>
 
 </body>
