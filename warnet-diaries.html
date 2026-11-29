@@ -33,106 +33,108 @@
             .toc-mobile { display: none; }
             .back-inline { display: none; }
         }
+        .billing { background: #000; color: #fff; padding: 0.9rem 1.1rem; margin-bottom: 30px; font-size: 0.9em; }
+        .billing .row { display: flex; justify-content: space-between; gap: 1rem; }
+        .billing .row:first-child { color: #999; border-bottom: 1px solid #333; padding-bottom: 0.4rem; margin-bottom: 0.4rem; }
+        .billing .big { font-size: 1.4em; margin-top: 0.3rem; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.85em; }
+        th, td { border-bottom: 1px solid #ddd; padding: 0.4rem 0.5rem 0.4rem 0; text-align: left; vertical-align: top; }
+        th { font-weight: 400; color: #666; }
+        td:first-child { color: #666; }
+        .chat { border-left: 3px solid #000; padding-left: 0.9rem; margin: 0.75rem 0; }
+        .chat p { margin: 0.2rem 0; }
+        .chat .who { color: #666; }
     </style>
 </head>
 <body>
 
-    <nav class="toc">
-        <a class="back" href="/posts.html">← posts</a>
-        <span class="dim">[toc]</span>
-        <ul>
-            <li>→ <a href="#context">[context]</a></li>
-            <li>→ <a href="#why-warnet">[why warnet]</a></li>
-            <li>→ <a href="#the-rigs">[the rigs]</a></li>
-            <li>→ <a href="#loadout">[loadout]</a></li>
-            <li>→ <a href="#the-loop">[the loop]</a></li>
-            <li>→ <a href="#takeaway">[takeaway]</a></li>
-        </ul>
-    </nav>
-
-    <div class="back-inline">
+    <div class="back-inline" style="display:block">
         <a href="/posts.html">← posts</a>
     </div>
 
     <section>
         <strong>warnet diaries</strong>
-        <p class="dim">2026 // id // two weekends, two warnets, one dead RAM stick</p>
+        <p class="dim">2026 // two weekends, two warnets, one dead RAM stick</p>
     </section>
 
-    <details class="toc-mobile">
-        <summary>[toc]</summary>
-        <ul>
-            <li>→ <a href="#context">[context]</a></li>
-            <li>→ <a href="#why-warnet">[why warnet]</a></li>
-            <li>→ <a href="#the-rigs">[the rigs]</a></li>
-            <li>→ <a href="#loadout">[loadout]</a></li>
-            <li>→ <a href="#the-loop">[the loop]</a></li>
-            <li>→ <a href="#takeaway">[takeaway]</a></li>
-        </ul>
-    </details>
+    <div class="billing" aria-label="warnet billing: 5 hour package">
+        <div class="row"><span>WARNET BILLING</span><span>PC ready</span></div>
+        <div class="row"><span>paket</span><span>5 jam</span></div>
+        <div class="row big"><span>sisa waktu</span><span id="sisa">05:00:00</span></div>
+    </div>
 
-    <section id="context">
+    <section>
         <strong>[context]</strong>
-        <p>told my family i'm going out to meet friends. they pictured me at a cafe, talking, hanging out. i went to the internet cafe (warnet) instead. two weekends in a row now.</p>
-        <p>short career context: job applications = reads, no replies. one interview landed on the same day as my <em>sidang kompre</em> (comprehensive exam) — 29 august. couldn't do both.</p>
+        <p>told my family i'm going out to meet friends. they pictured a cafe, talking, hanging out. i went to the warnet instead. two weekends in a row now.</p>
+        <p>job applications: read, no replies. one interview landed on the same day as my <em>sidang kompre</em>, 29 august. couldn't do both.</p>
         <p>so weekends became warnet time. not proud of the lie. not proud of the avoidance either. but the PC there works.</p>
     </section>
 
-    <section id="why-warnet">
-        <strong>[why warnet]</strong>
-        <p>my home PC isn't enough anymore. the warnet PC is adequate — smooth framerates, fast internet, zero stutter. the "addiction" isn't the place. it's the competence. things just work.</p>
-        <p>at home: 15-year-old CPU, one RAM stick died while i was deep-cleaning yesterday. now 8GB single-channel. GPU from 2013.</p>
-        <p>at warnet: 12th/13th gen Intel, DDR4/DDR5, RTX 5060 or 3050. 100mbps or 1gbps. games load in seconds. discord crisp. obs ready.</p>
+    <section>
+        <strong>[home vs warnet]</strong>
+        <table>
+            <thead>
+                <tr><th></th><th>home</th><th>warnet A</th><th>warnet B</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>cpu</td><td>i5-3570<br><span class="dim">2012</span></td><td>i5-12400</td><td>i3-12100F</td></tr>
+                <tr><td>ram</td><td>8GB DDR3<br><span class="dim">was 16, one stick died</span></td><td>32GB DDR4</td><td>16GB DDR5</td></tr>
+                <tr><td>gpu</td><td>R7 260X<br><span class="dim">2013, 2GB</span></td><td>RTX 5060</td><td>RTX 3050</td></tr>
+                <tr><td>net</td><td></td><td>100mbps</td><td>1gbps</td></tr>
+            </tbody>
+        </table>
+        <p>the "addiction" isn't the place. it's the competence. warnet A brute-forces everything. warnet B downloads a 100GB game in 15 minutes. no stutter, no driver crashes.</p>
+        <p>and the home RAM stick? died while i was deep-cleaning the PC.</p>
     </section>
 
-    <section id="the-rigs">
-        <strong>[the rigs]</strong>
-        <pre>home (dying):
-  i5-3570 (ivy bridge, 2012)
-  16GB DDR3 → 8GB (one stick dead post-clean)
-  R7 260X (2GB VRAM, 2013)
-
-warnet A (100mbps):
-  i5-12400
-  32GB DDR4
-  RTX 5060 (8GB)
-
-warnet B (1gbps):
-  i3-12100F
-  16GB DDR5
-  RTX 3050 (8GB)</pre>
-        <p>warnet A brute-forces everything. warnet B downloads a 100GB game in 15 minutes. both run what i throw at them without thermal throttling or driver crashes.</p>
-    </section>
-
-    <section id="loadout">
+    <section>
         <strong>[loadout]</strong>
-        <p>warnets here only install competitive games — valorant, cs2, dota 2, mlbb pc. i play multiplayer co-op with friends. so i come prepared:</p>
+        <p>warnets here only install competitive games: valorant, cs2, dota 2, mlbb pc. i play co-op with friends, so i bring my own:</p>
         <ul>
             <li>→ external HDD (steam library + saves)</li>
-            <li>→ portable steam (no install, runs off HDD)</li>
-            <li>→ portable OBS (configured, logged in, ready to stream)</li>
+            <li>→ portable steam, runs off the HDD</li>
+            <li>→ portable OBS, configured and logged in</li>
         </ul>
-        <p>plug in, launch, play. sometimes i wonder if i should actually hit "start streaming" one of these days.</p>
+        <p>plug in, launch, play. deep rock galactic, gtfo, rafter, content warning. 4–6 hours. sometimes i wonder if i should actually hit "start streaming".</p>
     </section>
 
-    <section id="the-loop">
+    <section>
         <strong>[the loop]</strong>
-        <p>saturday morning: pack HDD, head out. 4-6 hours of co-op — deep rock galactic, gtfo, rafter, content warning. sunday: repeat or rest.</p>
-        <p>the lie holds. family asks "how was it?" — "good, ate, talked, came home." technically true. just omitted the headset, the discord calls, the RTX 5060 carrying us through swarm waves.</p>
+        <div class="chat">
+            <p><span class="who">family:</span> how was it?</p>
+            <p><span class="who">me:</span> good. ate, talked, came home.</p>
+        </div>
+        <p>technically true. just left out the headset, the discord calls, and the RTX 5060 carrying us through swarm waves.</p>
         <p>monday: back to applications. more reads. more silence. repeat.</p>
     </section>
 
-    <section id="takeaway">
+    <section>
         <strong>[takeaway]</strong>
-        <p>i need money to upgrade the home PC. that's the honest bottom line.</p>
-        <p>goal: stop renting hours. bring the warnet smoothness home. i5-12400 + 32GB DDR4 + RTX 4060-ish would do it. used market, patient hunt.</p>
-        <p>until then: external HDD in bag. portable steam. portable OBS. two more weekends, probably.</p>
-        <p class="dim">sidang kompre done. interview missed. applications still out. pc upgrade fund: Rp 0.</p>
+        <p>i need money to upgrade the home PC. that's the honest bottom line. stop renting hours, bring the warnet smoothness home: i5-12400 + 32GB DDR4 + RTX 4060-ish, used market, patient hunt.</p>
+        <pre>
+sidang kompre   done
+interview       missed
+applications    still out
+pc fund         Rp 0
+[░░░░░░░░░░░░░░░░░░░░] 0%</pre>
     </section>
 
     <section class="dim">
         <small>Last updated: September 2026</small>
     </section>
+
+    <script>
+    (function () {
+        var el = document.getElementById('sisa');
+        if (!el) return;
+        var left = 5 * 3600;
+        function p(n) { return (n < 10 ? '0' : '') + n; }
+        setInterval(function () {
+            left = left > 0 ? left - 1 : 5 * 3600;
+            el.textContent = p(Math.floor(left / 3600)) + ':' + p(Math.floor(left / 60) % 60) + ':' + p(left % 60);
+        }, 1000);
+    })();
+    </script>
 
 </body>
 </html>

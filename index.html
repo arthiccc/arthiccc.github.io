@@ -142,8 +142,10 @@
     var nEl = document.getElementById('cue-n');
     var tEl = document.getElementById('cue-t');
     var xEl = document.getElementById('cue-text');
-    if (!nEl || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var CHAR_MS = 45, HOLD_MS = 1600;
+    if (!nEl) return;
+    // reduced motion: no typing, but still show every line
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var CHAR_MS = reduce ? 0 : 45, HOLD_MS = reduce ? 3000 : 1600;
     function ts(ms) {
       var h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, s = Math.floor(ms / 1000) % 60, r = ms % 1000;
       function p(v, n) { v = String(v); while (v.length < n) v = '0' + v; return v; }
@@ -156,8 +158,8 @@
       nEl.textContent = String(i + 1);
       tEl.textContent = ts(clock) + ' --> ' + ts(clock + dur);
       var c = 0;
-      xEl.textContent = '';
-      var typer = setInterval(function () {
+      xEl.textContent = reduce ? text : '';
+      if (!reduce) var typer = setInterval(function () {
         c++;
         xEl.textContent = text.slice(0, c);
         if (c >= text.length) clearInterval(typer);
