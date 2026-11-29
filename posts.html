@@ -1,106 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>arthiccc</title>
-    <style>
-        @font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-        body { font-family: 'Geist Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace; max-width: 640px; margin: 0 auto; padding: 2rem; line-height: 1.6; background: #fff; color: #000; }
-        pre, code { font-family: inherit; }
-        .links a { display: inline-block; margin-right: 1.5rem; }
-        a { color: #000; text-decoration: underline; }
-        a:hover { background: #000; color: #fff; text-decoration: none; }
-        section { margin-bottom: 30px; }
-        .dim { color: #666; }
-        .back-float { display: none; }
-        .back-inline { margin-bottom: 30px; }
-        @media (min-width: 1100px) {
-            .back-float { display: block; position: fixed; left: calc(50% - 500px); top: 40px; width: 170px; font-size: 0.8em; background: #fff; }
-            .back-inline { display: none; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>posts — arthiccc</title>
+  <style>
+    @font-face {
+      font-family: 'Geist Mono';
+      src: url('./fonts/GeistMono-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Geist Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 2rem;
+      line-height: 1.6;
+      background: #fff;
+      color: #000;
+    }
+    a { color: #000; text-decoration: underline; }
+    a:hover { background: #000; color: #fff; text-decoration: none; }
+    h1 { font-size: 1.25rem; font-weight: 400; }
+    h2 { font-size: 1rem; font-weight: 400; margin-top: 2rem; margin-bottom: 0.5rem; }
+    .dim { color: #666; }
+    .back { margin-bottom: 1rem; }
+    ul { list-style: none; }
+    li { margin-bottom: 0.75rem; }
+    li .dim { display: block; padding-left: 1.25rem; font-size: 0.9em; }
+    section { margin-bottom: 1rem; }
+    footer { margin-top: 2rem; }
+  </style>
 </head>
 <body>
 
-    <nav class="back-float">
-        <a href="/">← back</a>
-    </nav>
+  <header>
+    <p class="back"><a href="/">← arthiccc</a></p>
+    <h1>[posts]</h1>
+    <p class="dim">10 posts · whisper, automation, life</p>
+  </header>
 
-    <div class="back-inline">
-        <a href="/">← back</a>
-    </div>
+  <section>
+    <h2>[subtitles + whisper]</h2>
+    <ul>
+      <li>→ <a href="/subtitle-toolkit-wisp.html">subtitle toolkit page with wisp</a><span class="dim">4 subtitle repos, 1 page. rust framework, zero local setup.</span></li>
+      <li>→ <a href="/free-colab-subtitles-faster-whisper.html">fixing whisper on colab t4</a><span class="dim">missing words, loops, hallucinations. what actually fixed faster-whisper on a free t4.</span></li>
+      <li>→ <a href="/gcolab-whisper.html">gcolab-whisper</a><span class="dim">faster-whisper v3-turbo on colab free tier. audio in, .srt out.</span></li>
+      <li>→ <a href="/srtplayer.html">srtplayer: client-side sync</a><span class="dim">audio + waveform + srt sync. one html file, offline.</span></li>
+    </ul>
+  </section>
 
-    <section>
-        <strong>[posts]</strong>
-    </section>
+  <section>
+    <h2>[automation + infra]</h2>
+    <ul>
+      <li>→ <a href="/audit-pipeline.html">cogs audit pipeline</a><span class="dim">parser output zeros, dashboard said 100% margin. rebuilt as 6 agents + qc.</span></li>
+      <li>→ <a href="/tailscale-rustdesk.html">p2p remote desktop with tailscale</a><span class="dim">200ms vs 2000ms at 4000km. tailscale + rustdesk, $0.</span></li>
+      <li>→ <a href="/rebuilding-ig-reels-seek.html">fixing instagram reels seeking</a><span class="dim">rebuilt a precision-seek userscript. nasa power of 10 applied.</span></li>
+    </ul>
+  </section>
 
-    <section>
-        <strong><a href="/subtitle-toolkit-wisp.html">subtitle toolkit page — a rust framework with zero local setup</a></strong>
-        <p class="dim">2026</p>
-        <p>One page for asr-subtitle, gcolab-whisper, srtplayer and quick-translate. Built with Wisp (pre-release Rust framework), compiled and deployed entirely by GitHub Actions. Nothing installed locally. Scoped-CSS gotchas included.</p>
-        <p><a href="https://arthiccc.github.io/subtitle-site/">see it →</a></p>
-    </section>
+  <section>
+    <h2>[life]</h2>
+    <ul>
+      <li>→ <a href="/warnet-diaries.html">warnet diaries</a><span class="dim">dead home pc, two weekends at the internet cafe.</span></li>
+      <li>→ <a href="/sistem-informasi-gunadarma.html">sistem informasi gunadarma</a><span class="dim">lulus 2026. matkul yang kepake, yang kurang, skripsi whisper. // id</span></li>
+      <li>→ <a href="/ngurus-nib-sbu-ahu.html">ngurus legalitas pt bapak</a><span class="dim">nib vs sbu vs ahu, paperwork expired 2018. // id</span></li>
+    </ul>
+  </section>
 
-    <section>
-        <strong><a href="/free-colab-subtitles-faster-whisper.html">free subtitles on a colab t4: what actually fixed my whisper output</a></strong>
-        <p class="dim">2026</p>
-        <p>faster-whisper large-v3-turbo RTF ~0.03 on a free Colab T4. Missing words, garbage text loops, and hallucinations: what broke, what fixed it, and why leaderboard ranks didn't match real audio.</p>
-    </section>
-
-    <section>
-        <strong><a href="/warnet-diaries.html">warnet diaries — two weekends of lying to go to the internet cafe</a></strong>
-        <p class="dim">2026</p>
-        <p>Told family I'm meeting friends. Went to the warnet instead. Home PC dying (dead RAM stick), warnet PCs adequate, job apps silent, sidang kompre clashed with interview. External HDD + portable Steam + portable OBS loadout.</p>
-    </section>
-
-    <section>
-        <strong><a href="/srtplayer.html">building srtplayer — client-side subtitle sync</a></strong>
-        <p class="dim">2026</p>
-        <p>Web-based SRT subtitle player. Plays audio with synchronized .srt subtitles. NASA Power of 10 applied. Works locally — no uploads. Privacy-first.</p>
-        <p><a href="https://arthiccc.github.io/srtplayer/">try it →</a></p>
-    </section>
-
-    <section>
-        <strong>quick-translate - on-device AI translation</strong>
-        <p class="dim">2026</p>
-        <p>Chrome extension using Gemini Nano. Zero latency, offline, no data leaves your device.</p>
-    </section>
-
-    <section>
-        <strong><a href="/gcolab-whisper.html">gcolab-whisper — free AI transcription on budget hardware</a></strong>
-        <p class="dim">2026</p>
-        <p>faster-whisper v3-turbo on Google Colab free tier T4 GPU. Upload audio, get .srt subtitles.</p>
-    </section>
-
-    <section>
-        <strong><a href="/rebuilding-ig-reels-seek.html">rebuilding instagram reels precision-seek</a></strong>
-        <p class="dim">2026</p>
-        <p>Broke. Rebuilt. NASA Power of 10 applied to a userscript. One of the repos I learned from is now 404.</p>
-    </section>
-
-    <section>
-        <strong><a href="/audit-pipeline.html">automated audit pipeline that caught a silent COGS miscalculation</a></strong>
-        <p class="dim">2026</p>
-        <p>Multi-marketplace dashboard reported 100% margin on two channels — because the parser silently outputted zeros. Rebuilt as a 6-agent pipeline with inspectable intermediate JSON. LLM auto-detects file schema. QC agent blocks bad deploys.</p>
-    </section>
-
-    <section>
-        <strong><a href="/sistem-informasi-gunadarma.html">sistem informasi gunadarma — lulus 2026, ipk 3.7</a></strong>
-        <p class="dim">2026 // bahasa indonesia</p>
-        <p>S1 Sistem Informasi Gunadarma Depok. Matkul yang kepake (basis data, APSI, IMK, statistika), yang kurang (docker, git, cloud), dan skripsi Faster-Whisper large-v3-turbo RTF 0.23 di Colab T4 gratis.</p>
-    </section>
-
-    <section>
-        <strong><a href="/tailscale-rustdesk.html">p2p remote desktop for $0: tailscale + rustdesk</a></strong>
-        <p class="dim">2026</p>
-        <p>200ms vs 2000ms at 4000km on Windows. Tailscale WireGuard mesh gives RustDesk a direct p2p path — no public relay bottleneck, no VPS to rent, no port forwarding.</p>
-    </section>
-
-    <section>
-        <strong><a href="/ngurus-nib-sbu-ahu.html">ngurus nib / sbu / ahu buat perusahaan bapak</a></strong>
-        <p class="dim">2026 // bahasa indonesia</p>
-        <p>Paperwork expired 2018, mentok di OSS Data AHU Tidak ditemukan dan login AHU notaris-only. Bedanya NIB vs SBU vs SK Pengesahan + checklist 100km.</p>
-    </section>
+  <footer>
+    <p class="dim"><small>Last updated: November 2026</small></p>
+  </footer>
 
 </body>
 </html>
