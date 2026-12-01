@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>automated audit pipeline that caught a silent COGS miscalculation — arthiccc</title>
+    <title>the dashboard said 100% margin. the parser was outputting zeros. — arthiccc</title>
     <style>
         @font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
         body { font-family: 'Geist Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace; max-width: 640px; margin: 0 auto; padding: 2rem; line-height: 1.6; background: #fff; color: #000; }
@@ -31,168 +31,104 @@
             .toc-mobile { display: none; }
             .back-inline { display: none; }
         }
+        .hero { background: #000; color: #fff; padding: 1rem 1.25rem; margin-bottom: 30px; }
+        .hero pre { background: none; color: #fff; padding: 0; margin: 0 0 0.6rem 0; font-size: 0.9em; line-height: 1.6; }
+        .hero p { color: #999; font-size: 0.85em; margin: 0; }
+        pre strong { background: #000; color: #fff; padding: 0 0.2em; }
+        @media (max-width: 480px) { pre { font-size: 0.72em; } .hero pre { font-size: 0.8em; } }
     </style>
 </head>
 <body>
 
-    <nav class="toc">
-        <a class="back" href="/posts.html">← posts</a>
-        <span class="dim">[toc]</span>
-        <ul>
-            <li>→ <a href="#why">[why]</a></li>
-            <li>→ <a href="#what-broke">[what broke]</a></li>
-            <li>→ <a href="#the-audit-approach">[the audit approach]</a></li>
-            <li>→ <a href="#the-code-pattern">[the code pattern]</a></li>
-            <li>→ <a href="#the-result">[the result]</a></li>
-            <li>→ <a href="#the-audit-trail">[the audit trail]</a></li>
-            <li>→ <a href="#takeaway">[takeaway]</a></li>
-            <li>→ <a href="#tech-stack">[tech stack]</a></li>
-            <li>→ <a href="#credits">[credits]</a></li>
-        </ul>
-    </nav>
-
-    <div class="back-inline">
+    <div class="back-inline" style="display:block">
         <a href="/posts.html">← posts</a>
     </div>
 
     <section>
-        <strong>how i built an automated audit pipeline that caught a silent COGS miscalculation</strong>
-        <p class="dim">2026</p>
+        <strong>the dashboard said 100% margin. the parser was outputting zeros.</strong>
+        <p class="dim">2026 · python + pandas · github actions · private client project</p>
     </section>
 
-    <details class="toc-mobile">
-        <summary>[toc]</summary>
-        <ul>
-            <li>→ <a href="#why">[why]</a></li>
-            <li>→ <a href="#what-broke">[what broke]</a></li>
-            <li>→ <a href="#the-audit-approach">[the audit approach]</a></li>
-            <li>→ <a href="#the-code-pattern">[the code pattern]</a></li>
-            <li>→ <a href="#the-result">[the result]</a></li>
-            <li>→ <a href="#the-audit-trail">[the audit trail]</a></li>
-            <li>→ <a href="#takeaway">[takeaway]</a></li>
-            <li>→ <a href="#tech-stack">[tech stack]</a></li>
-            <li>→ <a href="#credits">[credits]</a></li>
-        </ul>
-    </details>
+    <div class="hero">
+        <pre>
+channel   dashboard   reality
+1         thin        ok
+2         100% ✗      COGS = 0
+3         100% ✗      COGS = 0</pre>
+        <p>no crash, no error. just zeros, and a dashboard that looked great.</p>
+    </div>
 
-    <section id="why">
-        <strong>[why]</strong>
-        <p>a multi-marketplace e-commerce dashboard was reporting <strong>100% margin</strong> on two of three sales channels. that's not a healthy business — that's a broken parser.</p>
-        <p>the original dashboard was a single python script: read excel files, calculate numbers, spit out HTML. when the marketplace export format changed (or when certain files didn't have the right columns), the parser didn't crash. it just output zeros. silently.</p>
-        <p>two channels showed zero cost of goods sold. zero COGS means 100% margin. the dashboard looked great. the numbers were wrong.</p>
-    </section>
-
-    <section id="what-broke">
+    <section>
         <strong>[what broke]</strong>
-        <p>the core problem: <strong>missing SKU cross-referencing</strong>.</p>
-        <ul>
-            <li>→ the primary marketplace export had Seller SKU columns — COGS matched fine</li>
-            <li>→ the secondary marketplace income files only had internal product IDs</li>
-            <li>→ the COGS lookup table used Seller SKU as key</li>
-            <li>→ no match = COGS = 0 = fake 100% margin</li>
-        </ul>
-        <p>the monolith had no validation layer. no intermediate state to inspect. the raw file went in, HTML came out, and nobody checked the middle.</p>
+        <p>a multi-marketplace e-commerce dashboard: one python script, excel in, HTML out. when an export didn't have the columns it expected, it didn't fail. it output zeros. zero COGS means 100% margin.</p>
+        <p>the root cause was a join that couldn't happen:</p>
+        <pre>
+cogs table     keyed by  seller_sku
+channel 1      has       seller_sku   ✓ match
+channel 2, 3   only have order_id     ✗ no match → COGS = 0</pre>
+        <p>and nothing in the middle to look at. raw file in, HTML out.</p>
     </section>
 
-    <section id="the-audit-approach">
-        <strong>[the audit approach]</strong>
-        <p>instead of patching the monolith, i rebuilt the entire pipeline as a <strong>6-agent system</strong> with inspectable intermediate JSON at every stage.</p>
-        <pre>[1] Collect  → download files from cloud storage
-[2] Analyze  → LLM auto-detects file schema
-[3] Clean    → raw files → normalized JSON
-[4] Margin   → calculate profit per channel
-[5] Generate → JSON → static HTML
-[6] QC       → validate numbers + LLM anomaly check</pre>
-        <p>the key insight: <strong>agent 2 (LLM) auto-detects file schema</strong>. when marketplace changes their export format, the LLM reads the first 20 rows and maps columns automatically. no hardcoded column names.</p>
-        <p>but the real fix was in <strong>agent 3 (Clean)</strong>: cross-referencing the Completed Order CSV (which HAS Seller SKU) against the COGS lookup table, then filtering to only orders that appeared in the income file.</p>
-    </section>
-
-    <section id="the-code-pattern">
-        <strong>[the code pattern]</strong>
-        <p>the function that caught the discrepancy:</p>
-        <pre>def build_completed_order_sku_map(csv_path):
-    """
-    Read Completed Order CSV
-    → {month: {channel: {order_id: [(sku, qty)]}}}
-    Used to match TikTok/Tokopedia orders
-    to COGS via Seller SKU.
-    """
+    <section>
+        <strong>[the fix]</strong>
+        <p>a third file already had the missing link. the completed-order CSV maps every order to its SKUs:</p>
+        <pre>
+income file       order_id
+completed orders  order_id → seller_sku, qty
+cogs table                   seller_sku → cost</pre>
+        <p>three sources, one join. settled orders from the income file, SKUs from completed orders, cost from the COGS table.</p>
+        <pre>
+# simplified
+def build_order_sku_map(csv_path):
+    """{month: {channel: {order_id: [(sku, qty)]}}}"""
     df = pd.read_csv(csv_path)
-    mapping = {}
+    mapping = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
     for _, row in df.iterrows():
-        order_id = row['Order ID']
-        sku      = row['Seller SKU']
-        qty      = int(row['Quantity'])
-        channel  = row['Purchase Channel'].lower()
-        month    = parse_date(row['Created Time']).month
-
-        mapping[month][channel][order_id] \
-            .append((sku, qty))
+        month   = parse_date(row["Created Time"]).month
+        channel = row["Purchase Channel"].lower()
+        mapping[month][channel][row["Order ID"]].append(
+            (row["Seller SKU"], int(row["Quantity"]))
+        )
     return mapping</pre>
-        <p>this function bridges the gap: income files give us <em>which orders were settled</em>, completed order CSVs give us <em>which SKUs were in each order</em>, and the COGS lookup gives us <em>cost per SKU</em>.</p>
-        <p>three data sources, one join. the discrepancy became visible.</p>
     </section>
 
-    <section id="the-result">
-        <strong>[the result]</strong>
-        <p>after the fix:</p>
+    <section>
+        <strong>[the rebuild]</strong>
+        <p>i didn't patch the monolith. i split it into 6 agents, each writing JSON you can open and check:</p>
+        <pre>
+[1] collect   files from google drive
+[2] analyze   LLM reads the first 20 rows, maps columns
+[3] clean     raw → normalized JSON (the join lives here)
+[4] margin    profit per channel
+[5] generate  JSON → static HTML
+[6] QC        rules + LLM anomaly check → <strong>blocks the deploy</strong></pre>
+        <p>agent 2 means a changed export format no longer breaks anything: no hardcoded column names. agent 6 checks rules (total not zero, COGS in range) and asks the LLM "does this margin look weird for this business?". if either fails, nothing ships.</p>
+    </section>
+
+    <section>
+        <strong>[result]</strong>
         <ul>
-            <li>→ primary channel: accurate COGS, thin margin (as expected for high-volume distribution)</li>
-            <li>→ secondary channels: COGS now calculated per-unit from actual order line items</li>
-            <li>→ overall margin corrected from fake 100% to actual single-digit percentage</li>
-            <li>→ QC agent now <strong>blocks deploys</strong> if any channel shows suspicious patterns</li>
+            <li>→ fake 100% margin → real single-digit %</li>
+            <li>→ channels 2 and 3: COGS per unit from actual order lines</li>
+            <li>→ runs on github actions, deploys to cloudflare pages</li>
+            <li>→ under $0.03 per run in LLM calls</li>
         </ul>
-        <p>the pipeline runs on GitHub Actions. operator uploads files to Google Drive, triggers workflow, deploys to Cloudflare Pages. total cost per run: <strong>under $0.03</strong> (LLM calls for schema detection + QC anomaly detection).</p>
+        <p>when something looks off now, you don't read 800 lines. you open the layer where it went wrong:</p>
+        <pre>
+data/raw/      exact files from drive
+data/schema/   how the LLM read each file
+data/clean/    normalized JSON per channel per month
+data/margin/   final P&amp;L per channel</pre>
     </section>
 
-    <section id="the-audit-trail">
-        <strong>[the audit trail]</strong>
-        <p>the real value isn't just the fix — it's the <strong>inspectable intermediate state</strong>:</p>
-        <ul>
-            <li>→ <code>data/raw/</code> — exact files downloaded from Google Drive</li>
-            <li>→ <code>data/schema/</code> — how the LLM interpreted each file (cached, re-used)</li>
-            <li>→ <code>data/clean/</code> — normalized JSON per channel per month</li>
-            <li>→ <code>data/margin/</code> — final P&L with per-channel breakdown</li>
-        </ul>
-        <p>when something looks wrong, you don't debug a 800-line monolith. you inspect the specific JSON layer where the problem lives.</p>
-    </section>
-
-    <section id="takeaway">
+    <section>
         <strong>[takeaway]</strong>
-        <p><strong>data pipelines need validation at every layer, not just at the end.</strong></p>
-        <p>the v1 monolith was a black box: excel in, html out. when the numbers were wrong, there was nothing to inspect. no intermediate state. no audit trail.</p>
-        <p>the v2 pipeline generates inspectable JSON at every stage. the QC agent uses both rule-based checks (total not zero, COGS within range) and LLM anomaly detection ("does this margin look weird for this business?").</p>
-        <p>the lesson: <strong>silent failures are worse than crashes</strong>. a parser that outputs zeros instead of raising an error will let bad data deploy to production.</p>
-    </section>
-
-    <section id="tech-stack">
-        <strong>[tech stack]</strong>
-        <ul>
-            <li>→ Python 3.11 + pandas — data processing</li>
-            <li>→ Claude Haiku — schema detection + QC anomaly detection</li>
-            <li>→ GitHub Actions — CI/CD pipeline</li>
-            <li>→ Cloudflare Pages — static hosting</li>
-            <li>→ Google Drive API — file collection</li>
-        </ul>
-    </section>
-
-    <section id="credits">
-        <strong>[credits]</strong>
-        <ul>
-            <li>→ [REDACTED] — private portfolio project</li>
-            <li>→ <a href="https://github.com/anthropics/claude-api">Anthropic Claude API</a> — LLM for schema detection + QC</li>
-            <li>→ <a href="https://pandas.pydata.org">pandas</a> — data wrangling</li>
-        </ul>
-    </section>
-
-    <hr>
-
-    <section class="dim">
-        <small>Portfolio project — private repo</small>
+        <p><strong>silent failures are worse than crashes.</strong> a parser that outputs zeros instead of raising an error lets bad data reach production. validate every layer, not just the end.</p>
     </section>
 
     <section class="dim">
-        <small>Last updated: July 2026</small>
+        <small>stack: python 3.11, pandas, claude haiku (schema + QC), github actions, cloudflare pages, google drive api · private repo</small><br>
+        <small>Last updated: December 2026</small>
     </section>
 
 </body>
