@@ -53,8 +53,8 @@
         <pre>
 channel   dashboard   reality
 1         thin        ok
-2         100% ✗      COGS = 0
-3         100% ✗      COGS = 0</pre>
+2         100%        COGS = 0  ✗
+3         100%        COGS = 0  ✗</pre>
         <p>no crash, no error. just zeros, and a dashboard that looked great.</p>
     </div>
 
@@ -63,9 +63,9 @@ channel   dashboard   reality
         <p>a multi-marketplace e-commerce dashboard: one python script, excel in, HTML out. when an export didn't have the columns it expected, it didn't fail. it output zeros. zero COGS means 100% margin.</p>
         <p>the root cause was a join that couldn't happen:</p>
         <pre>
-cogs table     keyed by  seller_sku
-channel 1      has       seller_sku   ✓ match
-channel 2, 3   only have order_id     ✗ no match → COGS = 0</pre>
+cogs table   key: seller_sku
+channel 1    seller_sku  ✓
+channel 2,3  order_id    ✗ → COGS 0</pre>
         <p>and nothing in the middle to look at. raw file in, HTML out.</p>
     </section>
 
@@ -74,8 +74,8 @@ channel 2, 3   only have order_id     ✗ no match → COGS = 0</pre>
         <p>a third file already had the missing link. the completed-order CSV maps every order to its SKUs:</p>
         <pre>
 income file       order_id
-completed orders  order_id → seller_sku, qty
-cogs table                   seller_sku → cost</pre>
+completed orders  order_id → sku, qty
+cogs table                   sku → cost</pre>
         <p>three sources, one join. settled orders from the income file, SKUs from completed orders, cost from the COGS table.</p>
         <pre>
 # simplified
@@ -97,11 +97,14 @@ def build_order_sku_map(csv_path):
         <p>i didn't patch the monolith. i split it into 6 agents, each writing JSON you can open and check:</p>
         <pre>
 [1] collect   files from google drive
-[2] analyze   LLM reads the first 20 rows, maps columns
-[3] clean     raw → normalized JSON (the join lives here)
+[2] analyze   LLM reads first 20 rows,
+              maps the columns
+[3] clean     raw → normalized JSON
+              (the join lives here)
 [4] margin    profit per channel
 [5] generate  JSON → static HTML
-[6] QC        rules + LLM anomaly check → <strong>blocks the deploy</strong></pre>
+[6] QC        rules + LLM anomaly check
+              → <strong>blocks the deploy</strong></pre>
         <p>agent 2 means a changed export format no longer breaks anything: no hardcoded column names. agent 6 checks rules (total not zero, COGS in range) and asks the LLM "does this margin look weird for this business?". if either fails, nothing ships.</p>
     </section>
 
