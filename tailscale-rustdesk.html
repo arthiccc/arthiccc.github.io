@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>p2p remote desktop for $0: tailscale + rustdesk — arthiccc</title>
+    <link rel="preload" href="/fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <style>
         @font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
         body { font-family: 'Geist Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace; max-width: 640px; margin: 0 auto; padding: 2rem; line-height: 1.6; background: #fff; color: #000; }
@@ -19,6 +20,10 @@
         hr { border: none; border-top: 1px solid #ddd; margin: 30px 0; }
         html { scroll-behavior: smooth; }
         section { scroll-margin-top: 20px; }
+        .hero { background: #000; color: #fff; padding: 1rem 1.25rem; margin-bottom: 30px; }
+        .hero pre { background: none; color: #fff; padding: 0; margin: 0; font-size: 0.9em; line-height: 1.6; }
+        .hero .dim { color: #aaa; }
+        @media (max-width: 480px) { .hero { padding: 0.9rem 1rem; } .hero pre { font-size: 0.72em; } }
         .toc { display: none; }
         .toc .back { display: block; margin-bottom: 0.5rem; background: #fff; }
         .back-inline { margin-bottom: 30px; }
@@ -31,6 +36,7 @@
             .toc-mobile { display: none; }
             .back-inline { display: none; }
         }
+        a:focus-visible { background: #000; color: #fff; text-decoration: none; outline: 2px solid #000; outline-offset: 2px; }
     </style>
 </head>
 <body>
@@ -40,7 +46,6 @@
         <span class="dim">[toc]</span>
         <ul>
             <li>→ <a href="#why">[why]</a></li>
-            <li>→ <a href="#what-sucks-about-public-relay">[what sucks about public relay]</a></li>
             <li>→ <a href="#the-trick">[the trick]</a></li>
             <li>→ <a href="#setup-windows">[setup — windows]</a></li>
             <li>→ <a href="#result">[result]</a></li>
@@ -56,8 +61,19 @@
 
     <section>
         <strong>p2p remote desktop for $0: tailscale + rustdesk</strong>
-        <p class="dim">2026 — 200ms vs 2000ms at 4000km, no relay rental</p>
     </section>
+
+    <div class="hero">
+<pre>same 2 machines, 4000km apart
+
+public relay  ████████████ 2000ms
+tailscale p2p █             200ms
+
+<span class="dim">relay:</span>  you → [shared server] → them
+<span class="dim">p2p:</span>    you ───────────────→ them
+
+cost $0 · no ports · no vps</pre>
+    </div>
 
     <section class="links">
         <a href="https://tailscale.com/download">tailscale download</a>
@@ -69,7 +85,6 @@
         <summary>[toc]</summary>
         <ul>
             <li>→ <a href="#why">[why]</a></li>
-            <li>→ <a href="#what-sucks-about-public-relay">[what sucks about public relay]</a></li>
             <li>→ <a href="#the-trick">[the trick]</a></li>
             <li>→ <a href="#setup-windows">[setup — windows]</a></li>
             <li>→ <a href="#result">[result]</a></li>
@@ -82,17 +97,10 @@
     <section id="why">
         <strong>[why]</strong>
         <p>two windows machines, 4000km apart. needed remote desktop that doesn't feel like a slideshow.</p>
-        <p>tried rustdesk public relay first — free, easy, but <strong>2000ms</strong> latency in my real test. unusable for anything beyond clicking.</p>
-        <p>self-hosting relay (hbbs/hbbr) = rent VPS, open ports, maintain it. too expensive to build or rent for personal use.</p>
-    </section>
-
-    <section id="what-sucks-about-public-relay">
-        <strong>[what sucks about public relay]</strong>
         <ul>
-            <li>→ shared relay = bandwidth cap + routed far from both ends</li>
-            <li>→ no guarantee of p2p — often stays relayed</li>
-            <li>→ 2000ms at 4000km in my test — 10x slower than direct</li>
-            <li>→ self-host fixes it but costs $5-7/mo + ops</li>
+            <li>→ rustdesk public relay: free, easy, <strong>2000ms</strong> in my real test. fine for clicking, nothing more</li>
+            <li>→ shared relay = bandwidth cap, routed far from both ends, often never goes p2p</li>
+            <li>→ self-hosting hbbs/hbbr fixes it but costs $5-7/mo plus ops</li>
         </ul>
     </section>
 
@@ -160,10 +168,6 @@ tailscale + rustdesk:  ~200ms max // smooth, usable 1080p</pre>
             <li>→ wireguard — p2p UDP hole-punch</li>
             <li>→ windows 10/11 — both ends</li>
         </ul>
-    </section>
-
-    <section class="dim">
-        <small>Last updated: September 2026</small>
     </section>
 
 </body>

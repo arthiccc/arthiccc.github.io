@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>srtplayer — client-side subtitle sync — arthiccc</title>
+    <link rel="preload" href="/fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <style>
         @font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
         body { font-family: 'Geist Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace; max-width: 640px; margin: 0 auto; padding: 2rem; line-height: 1.6; background: #fff; color: #000; }
@@ -19,6 +20,10 @@
         hr { border: none; border-top: 1px solid #ddd; margin: 30px 0; }
         html { scroll-behavior: smooth; }
         section { scroll-margin-top: 20px; }
+        .hero { background: #000; color: #fff; padding: 1rem 1.25rem; margin-bottom: 30px; }
+        .hero pre { background: none; color: #fff; padding: 0; margin: 0; font-size: 0.9em; line-height: 1.6; }
+        .hero .dim { color: #aaa; }
+        @media (max-width: 480px) { .hero { padding: 0.9rem 1rem; } .hero pre { font-size: 0.72em; } }
         .toc { display: none; }
         .toc .back { display: block; margin-bottom: 0.5rem; background: #fff; }
         .back-inline { margin-bottom: 30px; }
@@ -31,6 +36,7 @@
             .toc-mobile { display: none; }
             .back-inline { display: none; }
         }
+        a:focus-visible { background: #000; color: #fff; text-decoration: none; outline: 2px solid #000; outline-offset: 2px; }
     </style>
 </head>
 <body>
@@ -42,9 +48,7 @@
             <li>→ <a href="#why">[why]</a></li>
             <li>→ <a href="#what-it-does">[what it does]</a></li>
             <li>→ <a href="#the-refactor">[the refactor]</a></li>
-            <li>→ <a href="#terminal-aesthetic">[terminal aesthetic]</a></li>
             <li>→ <a href="#the-pipeline">[the pipeline]</a></li>
-            <li>→ <a href="#stats">[stats]</a></li>
             <li>→ <a href="#credits">[credits]</a></li>
         </ul>
     </nav>
@@ -55,8 +59,20 @@
 
     <section>
         <strong>srtplayer — client-side subtitle sync</strong>
-        <p class="dim">2026</p>
+        <p class="dim">drop audio + .srt in a browser. nothing uploads.</p>
     </section>
+
+    <div class="hero">
+<pre><span class="dim">[player]</span>
+audio → talk.mp3
+▁▂▃▅▇█▆▃▂▁▂▄▆▇▅▃▂▁▂▃▅▆▄▂▁
+00:42 / 26:00   1.0x   play [▶]
+
+<span class="dim">[subtitles]</span>
+→ 00:39  and that is why
+→ 00:42  the waveform matters
+→ 00:45  click any line to jump</pre>
+    </div>
 
     <section class="links">
         <a href="https://github.com/arthiccc/srtplayer">github repo</a>
@@ -71,30 +87,24 @@
             <li>→ <a href="#why">[why]</a></li>
             <li>→ <a href="#what-it-does">[what it does]</a></li>
             <li>→ <a href="#the-refactor">[the refactor]</a></li>
-            <li>→ <a href="#terminal-aesthetic">[terminal aesthetic]</a></li>
             <li>→ <a href="#the-pipeline">[the pipeline]</a></li>
-            <li>→ <a href="#stats">[stats]</a></li>
             <li>→ <a href="#credits">[credits]</a></li>
         </ul>
     </details>
 
     <section id="why">
         <strong>[why]</strong>
-        <p>subtitle sync needs precision. you need to hear the audio, see the waveform, and read the subtitles at the same time — all locally, no uploads, no cloud.</p>
-        <p>most players are either bloated desktop apps or require uploading your files to someone else's server. wanted something dead simple: open a browser, drop your files, done.</p>
+        <p>syncing subtitles takes three things at once: hear the audio, see the waveform, read the lines. most players are bloated desktop apps or want your files on their server. wanted: open a browser, drop files, done.</p>
     </section>
 
     <section id="what-it-does">
         <strong>[what it does]</strong>
         <ul>
-            <li>→ plays audio with waveform visualization (wavesurfer.js)</li>
-            <li>→ loads .srt subtitle files, syncs display with playback</li>
-            <li>→ click any subtitle segment to jump to that timestamp</li>
-            <li>→ click waveform to seek to any position</li>
-            <li>→ speed control (0.5x to 2x)</li>
-            <li>→ per-input clear buttons — clear audio or SRT without resetting player</li>
-            <li>→ waveform hover tooltip for precise seeking</li>
-            <li>→ single HTML file, fully offline</li>
+            <li>→ waveform playback (wavesurfer.js), click to seek, hover tooltip for precise positions</li>
+            <li>→ loads .srt, highlights the current line, click a line to jump there</li>
+            <li>→ speed 0.5x to 2x, clear audio or srt without resetting the player</li>
+            <li>→ one HTML file, fully offline. 1 file, ~660 lines, 0 external dependencies</li>
+            <li>→ same look as this blog: Geist Mono, no color, text buttons like play [▶]</li>
         </ul>
     </section>
 
@@ -110,20 +120,7 @@ anonymous       named event handlers
 no loop bounds  MAX_SRT_BLOCKS = 10000
 global state    centralized state object
 no XSS check    escapeHTML() on all subtitle text</pre>
-        <p>every DOM query validated. every user input escaped. every function under 60 lines. strict mode everywhere.</p>
-    </section>
-
-    <section id="terminal-aesthetic">
-        <strong>[terminal aesthetic]</strong>
-        <p>rebuilt the entire UI from scratch to match the portfolio. no color, no gradients, no rounded corners.</p>
-        <ul>
-            <li>→ Geist Mono font (bundled, 71KB woff2)</li>
-            <li>→ monochrome wavesurfer: waveColor #ccc, progressColor #000</li>
-            <li>→ bracket sections: [input], [player], [subtitles]</li>
-            <li>→ arrow prefixes: audio →, srt →</li>
-            <li>→ dimmed comments: // select files to begin</li>
-            <li>→ text-only buttons: play [▶], stop [■]</li>
-        </ul>
+        <p>every DOM query validated. every user input escaped. every function under 60 lines. strict mode everywhere. 38 named functions, 0 localStorage.</p>
     </section>
 
     <section id="the-pipeline">
@@ -134,28 +131,12 @@ srtplayer     → audio + .srt, synced playback</pre>
         <p>transcribe on colab. play back locally. no cloud uploads, no API keys, no subscriptions.</p>
     </section>
 
-    <section id="stats">
-        <strong>[stats]</strong>
-        <ul>
-            <li>→ 1 file, ~660 lines</li>
-            <li>→ 38 named functions</li>
-            <li>→ 13 assertion calls</li>
-            <li>→ 7 guard functions</li>
-            <li>→ 0 external dependencies (wavesurfer bundled)</li>
-            <li>→ 0 localStorage usage</li>
-        </ul>
-    </section>
-
     <section id="credits">
         <strong>[credits]</strong>
         <ul>
             <li>→ <a href="https://wavesurfer-js.org">wavesurfer.js</a> — audio visualization engine</li>
             <li>→ <a href="https://github.com/JFK/voicesrt">JFK/voicesrt</a> — the GOAT. full-featured SRT editor with transcription, waveform, speaker management</li>
         </ul>
-    </section>
-
-    <section class="dim">
-        <small>Last updated: July 2026</small>
     </section>
 
 </body>
