@@ -70,6 +70,8 @@
       <a href="mailto:muhammadantar@gmail.com"><strong>email</strong></a>
       <a href="https://github.com/arthiccc"><strong>github</strong></a>
       <a href="/posts.html"><strong>posts</strong></a>
+      <a href="/now.html"><strong>now</strong></a>
+      <a href="/uses.html"><strong>uses</strong></a>
       <a href="/resume.pdf"><strong>resume</strong></a>
     </p>
   </header>
@@ -156,27 +158,30 @@
       function p(v, n) { v = String(v); while (v.length < n) v = '0' + v; return v; }
       return p(h, 2) + ':' + p(m, 2) + ':' + p(s, 2) + ',' + p(r, 3);
     }
-    var clock = 0, i = 0;
-    function play() {
-      var text = cues[i];
-      var dur = text.length * CHAR_MS + HOLD_MS;
+    // one clock for everything. it stops while the tab is hidden and never catches up
+    var clock = 0, i = 0, t = 0, last = null, dur, shown;
+    function start() {
+      dur = cues[i].length * CHAR_MS + HOLD_MS;
+      shown = -1;
       nEl.textContent = String(i + 1);
       tEl.textContent = ts(clock) + ' --> ' + ts(clock + dur);
-      var c = 0;
-      xEl.textContent = reduce ? text : '';
-      if (!reduce) var typer = setInterval(function () {
-        c++;
-        xEl.textContent = text.slice(0, c);
-        if (c >= text.length) clearInterval(typer);
-      }, CHAR_MS);
-      setTimeout(function () {
+    }
+    function frame(now) {
+      if (last !== null) t += Math.min(now - last, 100);
+      last = now;
+      if (t >= dur) {
+        t = 0;
         clock += dur;
         i = (i + 1) % cues.length;
         if (i === 0) clock = 0;
-        play();
-      }, dur);
+        start();
+      }
+      var c = CHAR_MS ? Math.min(cues[i].length, Math.floor(t / CHAR_MS)) : cues[i].length;
+      if (c !== shown) { shown = c; xEl.textContent = cues[i].slice(0, c); }
+      requestAnimationFrame(frame);
     }
-    play();
+    start();
+    requestAnimationFrame(frame);
   })();
   </script>
 
