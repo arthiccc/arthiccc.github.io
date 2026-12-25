@@ -6,14 +6,35 @@
 <title>srtplayer: client-side subtitle sync // arthiccc</title>
 <link rel="stylesheet" href="/style.css">
 <script src="/theme.js"></script>
+<style>
+/* the page and the real player melt into each other. browsers that can't do it just open the link */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .vt-title { display: inline-block; view-transition-name: title; }
+  .vt-tag { width: fit-content; view-transition-name: tag; }
+  .hero { view-transition-name: player; }
+  ::view-transition { background: var(--bg); animation: vt-paper 0.75s ease both; }
+  @keyframes vt-paper { from { background: #fff; } }
+  ::view-transition-image-pair(*) { isolation: auto; }
+  ::view-transition-old(*), ::view-transition-new(*) { mix-blend-mode: normal; }
+  ::view-transition-old(root) { animation: vt-out 0.22s ease both; }
+  ::view-transition-new(root) { animation: vt-in 0.45s 0.3s ease both; }
+  ::view-transition-group(*) { animation-duration: 0.65s; animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
+  ::view-transition-old(title), ::view-transition-new(title), ::view-transition-old(tag), ::view-transition-new(tag) { width: auto; height: 100%; }
+  ::view-transition-old(title), ::view-transition-old(tag), ::view-transition-old(player) { animation: vt-out 0.35s ease both; }
+  ::view-transition-new(title), ::view-transition-new(tag), ::view-transition-new(player) { animation: vt-in 0.35s 0.08s ease both; }
+  @keyframes vt-out { to { opacity: 0; } }
+  @keyframes vt-in { from { opacity: 0; } }
+}
+</style>
 </head>
 <body>
 
 <div class="top"><span><a href="/posts.html">← posts</a></span><button id="theme" type="button">gray</button></div>
 
 <section>
-<h1>srtplayer: client-side subtitle sync</h1>
-<p class="dim">drop audio + .srt in a browser. nothing uploads.</p>
+<h1><span class="vt-title">srtplayer</span>: client-side subtitle sync</h1>
+<p class="dim vt-tag">drop audio + .srt in a browser. nothing uploads.</p>
 </section>
 
 <div class="hero">
