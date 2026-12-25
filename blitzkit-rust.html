@@ -52,7 +52,7 @@
 
     <section>
         <strong>The Game Already Has the Data</strong>
-        <p class="dim">December 2026</p>
+        <p class="dim">December 2026, <a href="#update">updated December 25</a></p>
     </section>
 
     <section class="essay">
@@ -94,6 +94,22 @@
         <p>At one point I was going to charge three dollars for it. The license would allow that. But Wargaming's rules for fan projects don't list selling them as something you can do. So it's free.</p>
         <p>Publishing went worse than programming. Version 0.1.0 has no program in it, because I named the release 0.1.0 and the build was waiting for v0.1.0. Version 0.2.2 went public empty too, because the most recent change had been marked to skip the build, and the build was what put the file there. For a while the download button led nowhere.</p>
         <p>But it's out. It was six days, counting both ends, from a joke to something other people can download. It's one file, and the code is there if you want to check it. If you play on Steam, <a href="https://github.com/arthiccc/blitzkit-rust/releases/latest">try it</a>, or read <a href="https://github.com/arthiccc/blitzkit-rust">how it works</a>. If you find it helpful, come say hi. I'm rly on the Asia server, and weeplmns on Discord.</p>
+    </section>
+
+    <hr>
+
+    <section class="essay" id="update">
+        <p><strong>Update, December 25</strong></p>
+        <p>I asked Claude what else in the files a player would find interesting. One of the things it came back with was how much camouflage you lose when you fire. That one got me, because for twelve years I've been doing what everyone calls the opaque bush trick. You back away from a bush until it stops being see-through, then shoot from there. I knew it worked. I'd never seen how much.</p>
+        <p>So now there's a map. You drag your tank around on it, your mouse is the enemy, and it tells you whether he can see you. A Sheridan sitting in the open gets spotted from 213 meters by the average tank it meets at tier 9 and 10. Fire, and that becomes 256. Fire from behind an opaque bush and it's 147. You can shoot and still be harder to see than if you'd sat in the open doing nothing.</p>
+        <img src="https://raw.githubusercontent.com/arthiccc/blitzkit-rust/main/docs/camo.gif" alt="dragging a tank on a map to see how far away it gets spotted" loading="lazy">
+        <p class="dim">White is you, red is the enemy.</p>
+        <p>Claude had first told me the trick barely matters on an E 100, since a tank that big has almost no camouflage to lose. That sounds right. Then it worked out the numbers, and the bush takes an E 100 from 267 meters to 158. The bush doesn't care how big you are.</p>
+        <p>This is a place where the program has to guess, and it says so. The camouflage of each tank is in the files. The formula isn't, it comes from other players, and nobody seems to know exactly what a bush is worth. So the bush is a slider that starts at 50 percent, with the word "estimate" next to it.</p>
+        <p>There was also a small argument about a name. The program said "camo paint." I'd never seen those words in the game, and asked it to look. The game says "camouflage," and "camo paint" isn't anywhere in its English text. Even the names are in the files.</p>
+        <p>The last thing was the logo, and here the files were no help. The first few were clean and symmetrical and looked like nobody had made them. What fixed it was asking for mistakes: "not too tidy make a mistakes like asymetrical. do like my writing signature." Now it's a tank commander with crooked goggles and a jaw that doesn't quite close.</p>
+        <img src="https://raw.githubusercontent.com/arthiccc/blitzkit-rust/main/docs/icon.gif" alt="the logo drawing itself, one stroke at a time" loading="lazy" style="max-width: 260px; margin-bottom: 1.25rem;">
+        <p>If you read the code, there are also some comments in it that don't explain anything.</p>
     </section>
 
     <hr>
