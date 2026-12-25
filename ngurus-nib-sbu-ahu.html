@@ -1,184 +1,74 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ngurus nib / sbu / ahu buat perusahaan bapak — arthiccc</title>
-    <meta name="description" content="Bantu bapak urus paperwork perusahaan yang expired 2018. Bedanya NIB vs SBU vs SK Pengesahan, mentok di OSS Data AHU Tidak ditemukan dan login AHU notaris-only, sampai harus 100km.">
-    <link rel="preload" href="/fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-    <style>
-        @font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-        body { font-family: 'Geist Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace; max-width: 640px; margin: 0 auto; padding: 2rem; line-height: 1.6; background: #fff; color: #000; }
-        pre, code { font-family: inherit; }
-        .links a { display: inline-block; margin-right: 1.5rem; }
-        ul { list-style: none; padding-left: 0; }
-        a { color: #000; text-decoration: underline; }
-        a:hover { background: #000; color: #fff; text-decoration: none; }
-        section { margin-bottom: 30px; }
-        .dim { color: #666; }
-        code { background: #f0f0f0; padding: 2px 5px; font-size: 0.9em; }
-        pre { background: #f0f0f0; padding: 12px; overflow-x: auto; font-size: 0.85em; line-height: 1.4; }
-        hr { border: none; border-top: 1px solid #ddd; margin: 30px 0; }
-        ul { list-style: none; padding: 0; }
-        html { scroll-behavior: smooth; }
-        section { scroll-margin-top: 20px; }
-        .toc { display: none; }
-        .toc .back { display: block; margin-bottom: 0.5rem; background: #fff; }
-        .back-inline { margin-bottom: 30px; }
-        .toc-mobile { margin-bottom: 30px; }
-        section:target > strong { background: #000; color: #fff; }
-        @media (min-width: 1100px) {
-            .toc { display: block; position: fixed; left: calc(50% - 500px); top: 40px; width: 170px; font-size: 0.8em; line-height: 1.7; }
-            .toc ul { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
-            .toc-mobile { display: none; }
-            .back-inline { display: none; }
-        }
-        a:focus-visible { background: #000; color: #fff; text-decoration: none; outline: 2px solid #000; outline-offset: 2px; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data AHU Tidak Ditemukan: Ngurus NIB, SBU dan SK PT Lama // arthiccc</title>
+<meta name="description" content="Bantu bapak urus paperwork PT yang expired 2018. Beda NIB, SBU dan SK Pengesahan, kenapa OSS bilang Data AHU Tidak ditemukan, dan checklist ke notaris.">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
 </head>
 <body>
 
-    <nav class="toc">
-        <a class="back" href="/posts.html">← posts</a>
-        <span class="dim">[toc]</span>
-        <ul>
-            <li>→ <a href="#konteks">[konteks]</a></li>
-            <li>→ <a href="#expired-2018">[expired 2018]</a></li>
-            <li>→ <a href="#nib-vs-sbu-vs-sk">[nib vs sbu vs sk]</a></li>
-            <li>→ <a href="#alur-oss">[alur oss]</a></li>
-            <li>→ <a href="#tembok-ahu">[tembok ahu]</a></li>
-            <li>→ <a href="#kenapa-gagal">[kenapa gagal]</a></li>
-            <li>→ <a href="#opsi-100km">[opsi 100km]</a></li>
-            <li>→ <a href="#checklist">[checklist]</a></li>
-            <li>→ <a href="#takeaway">[takeaway]</a></li>
-        </ul>
-    </nav>
+<div class="top"><span><a href="/posts.html">← posts</a></span><button id="theme" type="button">gray</button></div>
 
-    <div class="back-inline">
-        <a href="/posts.html">← posts</a>
-    </div>
+<section>
+<h1>Data AHU Tidak Ditemukan</h1>
+<p class="dim">September 2026, ditulis ulang Desember 2026</p>
+</section>
 
-    <section>
-        <strong>ngurus nib / sbu / ahu buat perusahaan bapak</strong>
-        <p class="dim">2026 // bekasi, id // bahasa indonesia, mix EN terms</p>
-    </section>
+<section class="essay">
+<p>Perusahaan bapak gue ada. Ada aktanya, ada direkturnya, yaitu bapak gue. Tapi menurut website pemerintah, perusahaan itu tidak ditemukan.</p>
+<p>Awalnya kelihatan gampang. PT-nya sudah lama, di Bekasi, dan sebagian besar dokumennya expired 2018. Gue kira tinggal daftar ulang online.</p>
+<p>Yang pertama bikin bingung itu singkatannya. NIB, SBU, SK. Gue sempat ketuker semua. Padahal kalau dijelasin, simpel. NIB itu identitas usaha, semua usaha punya. SBU itu sertifikat khusus perusahaan konstruksi. SK Pengesahan itu surat dari Kemenkumham yang bilang PT lo sah. Yang ditanya waktu daftar adalah yang ketiga, dan itu yang paling jarang diomongin.</p>
+<p>(Gue juga sempat nyari soal UAPA, karena muncul di hasil search. Ternyata itu undang-undang anti-teror India.)</p>
+<p>Jadi gue buka <a href="https://oss.go.id">oss.go.id</a>, pilih badan usaha, isi data direksi, isi alamat. Terus muncul ini:</p>
+<pre>⚠ Data AHU Tidak ditemukan !</pre>
+<p>Tombol Daftar nggak jalan, dan nggak ada penjelasan lain. Salah nama? Salah nomor SK? Atau datanya memang nggak pernah masuk?</p>
+<p>Tiga kemungkinan itu butuh tiga tindakan yang beda. Kalau salah ketik, gue tinggal benerin. Kalau nomornya salah, gue cari yang bener. Kalau datanya nggak ada, percuma gue coba seribu kali. Sistemnya mungkin tahu gue ada di kasus yang mana. Dia cuma nggak bilang.</p>
+<p>Gue pikir ya sudah, gue cek sendiri nomor SK-nya. Ternyata <a href="https://ahu.go.id">ahu.go.id</a> butuh login akun perusahaan, dan halaman login <a href="https://sab.ahu.go.id">AHU Badan Usaha</a> itu jalurnya notaris. Nggak ada tempat buat orang biasa ngetik nama PT-nya dan lihat SK terakhir. Kalau lo bukan notaris dan nggak pegang arsip, lo terkunci dari data perusahaan lo sendiri.</p>
+<p>Dugaan gue, dan ini belum terbukti: PT ini terdaftar sebelum ada OSS, dan data lamanya nggak pernah nyambung ke sistem baru. Bisa juga cuma beda penulisan nama atau alamat antara akta, KTP dan yang gue ketik. OSS ngecek ke AHU, dan kalau nggak cocok, langsung ditolak.</p>
+<p>Dari luar, sistemnya kelihatan sudah online. Tapi yang dipindah ke online itu formulirnya. Arsipnya masih di lemari notaris. Buat perusahaan baru nggak ada bedanya, karena datanya memang lahir di sistem baru. Yang kena justru perusahaan yang paling lama ada.</p>
+<p>Jadi jalan keluarnya offline. Notaris yang bikin akta terakhir harusnya masih nyimpan salinan SK-nya. Masalahnya, dia 100km dari tempat tinggal kami sekarang.</p>
+<p>Gue sering bikin form dan validasi, jadi ini kena ke gue juga. Pesan error itu bagian dari produk. "Tidak ditemukan" itu benar, tapi nggak berguna. Satu kalimat tambahan, misalnya "nama tidak cocok" atau "nomor SK tidak ada", bisa ngirit perjalanan 100km.</p>
+<p>Kalau lo lagi di posisi yang sama, jangan coba input OSS berkali-kali. Langsung cari SK fisiknya ke notaris. Semua yang lain nunggu kertas itu.</p>
+</section>
 
-    <section class="links">
-        <a href="https://oss.go.id">oss.go.id</a>
-        <a href="https://ahu.go.id">ahu.go.id</a>
-        <a href="https://sab.ahu.go.id">sab.ahu.go.id</a>
-    </section>
+<hr>
 
-
-    <details class="toc-mobile">
-        <summary>[toc]</summary>
-        <ul>
-            <li>→ <a href="#konteks">[konteks]</a></li>
-            <li>→ <a href="#expired-2018">[expired 2018]</a></li>
-            <li>→ <a href="#nib-vs-sbu-vs-sk">[nib vs sbu vs sk]</a></li>
-            <li>→ <a href="#alur-oss">[alur oss]</a></li>
-            <li>→ <a href="#tembok-ahu">[tembok ahu]</a></li>
-            <li>→ <a href="#kenapa-gagal">[kenapa gagal]</a></li>
-            <li>→ <a href="#opsi-100km">[opsi 100km]</a></li>
-            <li>→ <a href="#checklist">[checklist]</a></li>
-            <li>→ <a href="#takeaway">[takeaway]</a></li>
-        </ul>
-    </details>
-
-    <section id="konteks">
-        <strong>[konteks]</strong>
-        <p>lagi bantu bapak beresin paperwork perusahaan. beliau direktur, PT lama di bekasi, jawa barat.</p>
-        <p>gue kira tinggal daftar ulang online. ternyata gak semudah itu.</p>
-    </section>
-
-    <section id="expired-2018">
-        <strong>[expired 2018]</strong>
-        <p>sebagian besar dokumen bapak expired 2018. itu era sebelum OSS RBA.</p>
-        <p>artinya: data perusahaan ada di kertas / sistem lama, belum tentu sudah migrasi ke <code>oss.go.id</code> + <code>ahu.go.id</code> yang sekarang saling validasi silang.</p>
-        <p class="dim">// kalau PT lo juga dari era segitu, siap-siap data lo "tidak ditemukan" walau perusahaan jelas ada.</p>
-    </section>
-
-    <section id="nib-vs-sbu-vs-sk">
-        <strong>[nib vs sbu vs sk]</strong>
-        <p>gue sempat ketuker semua singkatan ini. setelah nanya + baca, bedanya gini:</p>
-        <ul>
-            <li>→ <strong>NIB</strong> (nomor induk berusaha) // identitas umum semua usaha, via OSS. gratis, 100% online, perorangan cukup KTP. terbit menit.</li>
-            <li>→ <strong>SBU</strong> (sertifikat badan usaha konstruksi) // khusus PT/CV konstruksi, diterbitkan LPJK/LSBU via OSS RBA. butuh NIB + akta + NPWP + SK Kemenkumham + KTA asosiasi + data tenaga ahli (SKK). berlaku 3 tahun, bisa perpanjang. PT Perorangan gak bisa ajukan.</li>
-            <li>→ <strong>SK Pengesahan Terakhir</strong> // SK Kemenkumham atas akta pendirian / perubahan terakhir. ini yang ditanya OSS pas registrasi badan usaha. bukan NIB, bukan SBU.</li>
-        </ul>
-        <p class="dim">// UAPA yang muncul di hasil search itu Unlawful Activities Prevention Act India, urusan anti-teror. gak ada hubungan sama sekali. gue ketawa sendiri pas nyadar.</p>
-    </section>
-
-    <section id="alur-oss">
-        <strong>[alur oss]</strong>
-        <p>alur normal buat NIB badan usaha:</p>
-        <pre>1. buka oss.go.id → Daftar
+<section class="essay notes">
+<p><strong>Bedanya NIB, SBU, SK</strong></p>
+<p>NIB (Nomor Induk Berusaha): identitas semua usaha, lewat OSS. Gratis, 100% online, perorangan cukup KTP. Terbit dalam hitungan menit.</p>
+<p>SBU (Sertifikat Badan Usaha konstruksi): khusus PT/CV konstruksi, dari LPJK/LSBU lewat OSS RBA. Butuh NIB, akta, NPWP, SK Kemenkumham, KTA asosiasi, dan data tenaga ahli (SKK). Berlaku 3 tahun, bisa diperpanjang. PT Perorangan nggak bisa ngajuin.</p>
+<p>SK Pengesahan Terakhir: SK Kemenkumham atas akta pendirian atau perubahan terakhir. Ini yang ditanya OSS waktu registrasi badan usaha.</p>
+<p><strong>Alur NIB badan usaha</strong></p>
+<pre>1. buka oss.go.id, Daftar
 2. pilih badan usaha (PT/CV)
-3. isi data direksi: NIK/KTP, email, HP → verifikasi
-4. login, isi data usaha: nama, alamat, KBLI, modal, tenaga kerja
-5. centang pernyataan mandiri → Ajukan NIB
-6. NIB terbit otomatis → unduh PDF</pre>
-        <p>gue mentok di langkah 3/4. pas isi data direksi + alamat bekasi, muncul:</p>
-        <pre>⚠ Data AHU Tidak ditemukan !</pre>
-        <p>tombol Daftar gak jalan. gak ada detail kenapa: salah nama? salah nomor SK? atau emang data lama belum masuk DB?</p>
-    </section>
-
-    <section id="tembok-ahu">
-        <strong>[tembok ahu]</strong>
-        <p>gue pikir bisa cek manual nomor SK di AHU Online. ternyata:</p>
-        <ul>
-            <li>→ <code>ahu.go.id</code> butuh login akun perusahaan</li>
-            <li>→ <code>sab.ahu.go.id/backend/login</code> (AHU Badan Usaha) cuma USERNAME + PASSWORD + Lupa Password — ini jalur notaris / staff legal, bukan publik</li>
-        </ul>
-        <p>gak ada self-service "cari PT gue, lihat SK terakhir". kalau lo bukan notaris pembuat akta dan gak pegang arsip, lo terkunci.</p>
-        <p>jalan tercepat secara teori: hubungi notaris pembuat akta terakhir — mereka wajib simpan salinan SK. masalahnya kalau notarisnya 100km dari tempat tinggal sekarang.</p>
-    </section>
-
-    <section id="kenapa-gagal">
-        <strong>[kenapa gagal]</strong>
-        <p>hipotesis gue, belum verified:</p>
-        <ul>
-            <li>→ PT terdaftar pre-OSS, data AHU lama belum sinkron ke OSS RBA</li>
-            <li>→ beda penulisan nama / gelar / alamat antara akta vs KTP vs input OSS → match gagal</li>
-            <li>→ belum pernah update akta perubahan di AHU Online, jadi "terakhir" yang dicari sistem gak ketemu</li>
-        </ul>
-        <p class="dim">// OSS validasi ke AHU real-time. kalau AHU gak return match, OSS tolak mentah-mentah tanpa kasih tau field mana yang mismatch. ini UX paling nyebelin.</p>
-    </section>
-
-    <section id="opsi-100km">
-        <strong>[opsi 100km]</strong>
-        <p>opsi online habis. sisa opsi offline: jalan 100km.</p>
-        <p>tujuannya satu: dapat salinan SK Pengesahan Terakhir + pastikan data AHU sinkron, baru balik ke OSS.</p>
-        <ul>
-            <li>→ 1. ke notaris asal yang bikin akta terakhir, minta salinan SK + cek nomor persis</li>
-            <li>→ 2. kalau notaris tutup/pindah, ke Kanwil Kemenkumham setempat / layanan AHU, bawa checklist di bawah</li>
-            <li>→ 3. setelah nomor SK valid, ulang registrasi OSS dengan copy-paste persis (tanpa typo, tanpa singkatan beda)</li>
-        </ul>
-    </section>
-
-    <section id="checklist">
-        <strong>[checklist]</strong>
-        <p>yang gue bawa (asli + fotokopi):</p>
-        <pre>akta pendirian + akta perubahan terakhir
-SK Pengesahan lama (kalau ada, walau expired 2018)
+3. isi data direksi: NIK/KTP, email,
+   HP, lalu verifikasi
+4. login, isi data usaha: nama, alamat,
+   KBLI, modal, tenaga kerja
+5. centang pernyataan mandiri,
+   Ajukan NIB
+6. NIB terbit otomatis, unduh PDF</pre>
+<p>Gue mentok di langkah 3 dan 4.</p>
+<p><strong>Urutan kalau mentok</strong></p>
+<pre>1. ke notaris pembuat akta terakhir,
+   minta salinan SK, cek nomornya
+2. kalau notarisnya tutup/pindah, ke
+   Kanwil Kemenkumham / layanan AHU
+3. setelah nomor SK valid, ulang OSS.
+   salin persis, jangan beda singkatan</pre>
+<p><strong>Yang dibawa, asli dan fotokopi</strong></p>
+<pre>akta pendirian + perubahan terakhir
+SK Pengesahan lama, kalau ada
 NIB lama / TDP / SIUP lama
 NPWP perusahaan + NPWP direksi
 KTP + KK direksi
 email + HP aktif buat verifikasi OSS
 materai + map plastik (serius, kepake)</pre>
-    </section>
-
-    <section id="takeaway">
-        <strong>[takeaway]</strong>
-        <p>sistemnya sudah online, tapi arsipnya masih offline. yang rugi user yang datanya tua.</p>
-        <p>pelajaran buat gue: <strong>silent validation = failed by design</strong>. "Data AHU Tidak ditemukan" tanpa field-level hint bikin orang muter-muter. kasih tau minimal: NIB mismatch? nama mismatch? atau DB kosong?</p>
-        <p>kalau lo lagi di posisi sama: jangan brute-force input OSS berkali-kali. langsung cari SK fisik ke notaris. itu kunci yang buka semua pintu berikutnya (NIB baru → SBU kalau konstruksi).</p>
-    </section>
-
-    <section class="dim">
-        <small>data pribadi disensor. nama, alamat detail, tgl lahir, nomor dokumen tidak ditampilkan.</small><br>
-        <small>Last updated: september 2026</small>
-    </section>
+<p class="dim">Data pribadi nggak ditampilkan: nama, alamat detail, tanggal lahir, nomor dokumen.</p>
+</section>
 
 </body>
 </html>

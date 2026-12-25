@@ -1,195 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>arthiccc</title>
-  <meta name="description" content="Basil (arthiccc), backend / data engineer in Bekasi. Whisper subtitles, data pipelines, automation.">
-  <link rel="preload" href="./fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <style>
-    @font-face {
-      font-family: 'Geist Mono';
-      src: url('./fonts/GeistMono-Regular.woff2') format('woff2');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Geist Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 2rem;
-      line-height: 1.6;
-      background: #fff;
-      color: #000;
-    }
-    a { color: #000; text-decoration: underline; }
-    a:hover { background: #000; color: #fff; text-decoration: none; }
-    h1 { font-size: 1.25rem; font-weight: 400; }
-    h2 { font-size: 1rem; font-weight: 400; margin-bottom: 0.5rem; }
-    .dim { color: #666; }
-    #scramble .trail { color: #666; }
-    .links { margin-top: 0.5rem; }
-    .links a { display: inline-block; text-decoration: none; margin-right: 1.5rem; }
-    ul { list-style: none; }
-    section { margin-top: 2.5rem; }
-
-    /* the intro plays like an .srt file */
-    .srt {
-      margin-top: 1.5rem;
-      padding: 1rem 1.25rem;
-      background: #000;
-      color: #fff;
-      min-height: 7.2em;
-    }
-    .srt .meta { color: #888; white-space: nowrap; overflow: hidden; }
-    @media (max-width: 480px) { .srt { font-size: 0.82em; padding: 0.9rem 1rem; } }
-    .srt .line::after {
-      content: '\2588';
-      animation: blink 1s steps(1) infinite;
-      margin-left: 2px;
-    }
-    @keyframes blink { 50% { opacity: 0; } }
-    .srt a { color: #fff; }
-    .srt a:hover { background: #fff; color: #000; }
-
-    li { margin-bottom: 0.6rem; }
-    li .dim { display: block; padding-left: 1.25rem; font-size: 0.9em; }
-    .tag { font-size: 0.8em; border: 1px solid #000; padding: 0 0.35em; margin-left: 0.4em; vertical-align: 1px; }
-    .more { margin-top: 0.25rem; }
-    a:focus-visible { background: #000; color: #fff; text-decoration: none; outline: 2px solid #000; outline-offset: 2px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arthiccc</title>
+<meta name="description" content="Muhammad Antar Basil (arthiccc). Data pipelines, automation and small desktop apps. Open to remote work.">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
 </head>
-<body>
+<body class="home">
 
-  <header>
-    <h1 aria-label="arthiccc"><strong id="scramble">arthiccc</strong></h1>
-    <p class="dim">basil · backend / data engineer · bekasi, id</p>
-    <p class="links">
-      <a href="mailto:muhammadantar@gmail.com"><strong>email</strong></a>
-      <a href="https://github.com/arthiccc"><strong>github</strong></a>
-      <a href="/posts.html"><strong>posts</strong></a>
-      <a href="/now.html"><strong>now</strong></a>
-      <a href="/uses.html"><strong>uses</strong></a>
-      <a href="/resume.pdf"><strong>resume</strong></a>
-    </p>
-  </header>
+<div class="top"><h1>arthiccc</h1><button id="theme" type="button">gray</button></div>
+<svg class="under" viewBox="0 0 246 14" aria-hidden="true" preserveAspectRatio="none"><path d="M52.5 1.1L47.1 1.0L37.3 1.6L35.4 1.5L31.6 2.0L29.7 1.7L24.5 2.2L22.5 2.2L20.9 2.6L19.1 2.4L15.9 3.1L12.8 3.0L11.1 3.5L8.7 3.4L7.4 3.7L6.0 3.6L3.9 3.9L1.9 3.8L1.0 3.9L0.2 4.2L-0.1 4.9L0.2 5.7L0.6 5.9L1.0 6.0L2.6 5.8L3.9 6.0L4.8 6.0L6.0 5.8L7.5 6.0L8.8 5.6L15.9 5.5L17.5 5.2L24.5 5.0L26.3 4.7L31.6 4.7L35.4 4.4L37.3 4.6L42.9 4.3L44.9 4.5L47.1 4.2L52.5 4.3L54.7 4.0L56.4 4.2L58.2 4.1L60.0 4.4L61.6 4.0L64.5 4.3L66.3 4.1L74.0 4.7L75.6 4.6L80.6 5.0L82.4 4.9L85.8 5.3L87.2 5.3L88.9 5.5L90.7 5.5L92.4 5.7L99.2 6.1L102.6 6.1L106.0 6.6L107.5 6.4L109.2 6.8L110.8 6.6L115.7 6.8L120.8 7.3L122.1 7.1L125.3 7.2L126.9 7.0L131.6 7.1L135.4 7.4L138.9 6.9L140.4 7.2L142.1 6.9L144.0 7.0L147.4 6.7L148.8 6.8L152.4 6.3L154.0 6.5L155.8 6.5L157.4 6.1L159.2 6.1L160.5 5.9L162.5 5.9L167.2 5.4L168.8 5.4L170.2 5.2L173.4 5.4L175.0 5.0L176.6 5.0L178.1 4.7L184.3 4.5L185.8 4.7L187.1 4.7L188.6 4.4L189.9 4.7L192.1 4.4L195.8 4.8L197.6 4.6L201.5 4.8L203.7 5.0L205.5 5.0L209.3 5.5L213.0 5.4L215.0 5.8L216.8 5.7L218.3 5.8L220.2 6.3L221.9 6.2L223.4 6.5L230.9 7.0L232.0 7.2L233.2 7.2L234.0 7.4L236.2 7.3L236.5 6.8L236.4 6.5L236.0 6.3L234.1 6.3L233.3 6.0L232.1 6.0L230.9 5.7L226.5 5.2L221.9 4.4L220.2 4.3L216.8 3.6L215.1 3.7L213.0 3.1L211.4 3.2L209.3 3.0L207.5 2.8L205.5 2.4L203.7 2.4L197.6 1.6L195.8 1.9L188.7 1.5L187.1 1.7L185.8 1.5L181.2 1.5L179.8 1.7L174.9 1.9L172.0 2.4L170.2 2.3L165.5 2.5L163.8 2.9L162.5 2.8L154.0 3.7L152.4 3.7L150.7 4.0L147.4 4.1L145.6 4.4L144.0 4.2L142.1 4.3L140.4 4.5L137.0 4.5L135.4 4.8L133.4 4.6L128.5 4.5L126.9 4.6L123.8 4.4L120.8 4.6L119.1 4.3L117.5 4.3L114.3 4.0L106.0 3.7L102.6 3.3L99.2 3.1L95.7 2.6L94.2 2.8L92.6 2.8L90.7 2.3L85.8 1.9L79.0 1.7L75.6 1.3L72.5 1.4L70.9 1.0L69.3 1.2L67.7 0.9L66.3 0.8L64.7 1.1L63.1 0.7L60.0 0.8L56.4 0.7ZM173.3 7.8L169.6 8.0L167.6 8.3L166.0 8.3L161.2 8.8L156.6 8.9L155.4 9.2L153.0 9.1L151.8 9.3L149.9 9.2L149.4 9.4L149.2 9.9L149.4 10.4L149.7 10.5L151.8 10.8L153.0 10.4L153.9 10.6L156.6 10.4L159.5 10.5L162.5 10.3L164.2 10.4L169.6 9.8L173.3 9.7L175.2 9.9L176.9 9.6L184.5 9.4L190.0 9.5L191.9 9.2L197.3 9.3L199.0 8.9L200.5 9.2L203.7 9.2L205.0 8.9L208.8 9.1L211.0 9.1L212.8 9.4L215.0 9.2L216.9 9.3L218.8 9.7L226.1 9.9L228.1 10.3L229.8 10.2L233.0 10.7L235.9 10.6L237.4 11.0L238.8 11.0L243.1 11.4L244.3 11.3L244.6 10.9L244.4 10.7L244.2 10.6L237.4 9.9L235.9 9.5L233.0 9.3L229.8 8.7L228.1 8.7L226.1 8.2L222.5 8.1L218.8 7.8L216.9 7.4L212.8 7.2L211.0 7.0L208.8 7.0L205.0 6.8L203.7 7.1L202.0 7.1L200.5 7.1L199.0 6.8L195.4 7.2L191.9 7.1L190.0 7.3L188.3 7.2L186.4 7.5L182.7 7.3L178.8 7.8L176.9 7.7L175.2 7.9Z"/></svg>
 
-  <div class="srt" aria-label="i build things. backend, data pipelines, automation. and subtitles from raw audio, on a free gpu.">
-    <div class="meta" id="cue-n">1</div>
-    <div class="meta" id="cue-t">00:00:00,000 --> 00:00:02,100</div>
-    <div class="line" id="cue-text">i build things.</div>
-  </div>
+<p class="intro">I'm Muhammad Antar Basil. I <del>break<svg class="strike" viewBox="0 0 64 14" aria-hidden="true" preserveAspectRatio="none"><path d="M10.7 3.3L6.2 3.9L4.2 4.5L2.1 4.8L1.1 4.6L0.7 4.7L-0.7 5.3L-0.9 5.7L-0.9 6.4L-0.4 7.0L-0.0 7.0L1.1 6.8L2.1 7.0L4.5 6.6L7.6 5.9L11.1 5.9L13.1 5.5L18.6 4.9L22.7 4.6L24.5 4.8L26.3 4.6L28.1 4.7L30.2 4.3L33.2 4.7L36.5 4.7L38.6 5.2L42.2 5.2L46.2 5.9L47.7 5.9L49.5 6.1L53.0 6.6L54.6 7.0L57.5 7.0L60.2 7.5L62.4 7.6L62.6 7.5L62.8 7.0L62.6 6.5L62.4 6.4L59.1 5.7L54.7 5.1L53.6 4.8L47.7 3.6L46.2 3.5L42.3 2.5L40.5 2.6L34.9 1.6L33.2 1.8L31.7 1.5L30.2 1.4L28.1 1.6L24.5 1.7L22.7 1.6L16.8 2.5L13.0 2.8ZM10.7 8.3L9.2 8.3L6.1 8.9L2.8 9.2L2.3 9.7L2.3 10.4L2.5 10.6L3.1 10.9L4.0 10.6L4.9 10.7L7.5 10.2L9.2 10.0L10.7 10.1L21.9 8.6L29.3 8.3L32.6 8.3L34.1 8.0L36.0 8.2L37.6 8.1L41.5 8.4L43.4 8.7L45.1 8.7L48.8 9.4L50.5 9.4L55.0 10.2L56.9 10.2L58.0 10.4L58.3 10.3L58.5 9.9L58.2 9.4L56.1 9.0L55.1 9.0L53.5 8.5L52.3 8.4L50.5 7.8L48.8 7.7L45.1 6.9L39.6 6.3L34.1 5.9L31.1 6.1L29.3 5.9L27.4 6.3L25.5 6.5L23.6 6.4L21.9 6.7L19.7 6.8Z"/></svg></del> fix data pipelines, automate the boring parts, and build small desktop apps. Open to remote work.</p>
 
-  <section>
-    <h2>[projects]</h2>
-    <ul>
-      <li>→ <a href="https://github.com/arthiccc/blitzkit-rust">blitzkit-rust</a>
-        <span class="dim">every wot blitz tank stat, offline. one exe, rust.</span></li>
-      <li>→ <a href="https://github.com/arthiccc/bg3">bg3</a>
-        <span class="dim">offline baldur's gate 3 companion. quests, maps and builds from the game's own files. rust.</span></li>
-      <li>→ <a href="https://github.com/arthiccc/phasmo">phasmo</a>
-        <span class="dim">offline phasmophobia companion. runs the game's own voice recogniser. rust.</span></li>
-      <li>→ <a href="/subtitle-site/">subtitle toolkit</a><span class="tag">live</span>
-        <span class="dim">whisper → srt → check → translate. one page, four repos.</span></li>
-      <li>→ <a href="https://arthiccc-asr-subtitle.hf.space">asr-subtitle</a><span class="tag">live</span>
-        <span class="dim">upload audio, get subtitles back. gradio + rest api.</span></li>
-      <li>→ <a href="/srtplayer/">srtplayer</a><span class="tag">live</span>
-        <span class="dim">audio + waveform + srt sync. one html file, offline.</span></li>
-      <li>→ <a href="https://github.com/arthiccc/gcolab-whisper">gcolab-whisper</a>
-        <span class="dim">faster-whisper on a free colab gpu. long audio, low-spec pc.</span></li>
-    </ul>
-  </section>
+<p class="links"><a class="ring" href="/resume.pdf">resume<svg class="circle" viewBox="0 0 120 46" aria-hidden="true" preserveAspectRatio="none"><path d="M15.3 7.4L13.2 8.5L11.3 9.2L9.0 11.0L6.5 13.2L4.3 16.4L3.5 17.7L2.8 20.8L2.7 21.8L2.5 23.1L3.0 26.7L5.5 30.6L6.5 32.4L9.5 34.9L13.5 37.5L16.8 38.6L17.6 39.0L28.0 41.2L29.9 41.7L31.6 41.7L33.3 42.1L42.0 42.8L45.8 43.4L47.7 43.0L51.1 43.5L53.0 43.4L56.4 43.6L59.5 43.3L61.3 43.6L64.8 43.3L66.6 43.3L70.1 43.0L71.8 43.1L73.8 42.7L75.5 42.7L79.1 42.0L81.1 42.0L84.4 41.3L86.1 41.4L91.4 40.2L95.0 39.7L98.7 38.6L100.3 38.5L101.6 37.9L102.7 37.6L104.7 36.3L107.0 35.5L107.5 35.2L110.9 32.3L113.5 29.5L115.3 26.2L116.0 24.7L116.1 24.1L116.2 22.7L116.5 21.3L116.1 18.8L116.0 18.3L115.2 17.1L114.7 16.0L112.3 13.0L110.6 12.0L109.2 10.8L105.7 8.2L103.6 7.2L101.9 6.7L98.6 4.9L95.4 3.8L87.7 2.4L85.9 2.3L80.2 1.4L78.3 1.5L76.6 1.0L71.2 0.8L70.2 0.4L69.8 0.5L69.7 1.0L70.9 1.8L74.8 2.3L76.5 2.3L78.2 2.9L81.7 3.2L83.8 3.7L85.9 4.0L91.2 5.1L96.1 6.4L102.6 9.6L106.0 11.5L110.3 14.9L111.3 16.3L112.4 17.2L112.8 18.2L113.5 19.3L113.7 21.3L113.5 22.3L112.6 25.1L111.9 26.7L111.4 27.4L108.8 30.2L105.7 32.5L103.5 33.4L101.5 34.7L99.4 35.3L98.4 35.4L95.0 36.1L92.3 37.1L89.7 37.5L86.1 38.2L77.2 39.0L75.3 39.6L73.8 39.4L71.8 39.8L70.1 39.8L68.2 40.0L66.6 40.3L64.8 40.0L62.7 40.6L59.5 40.4L56.4 40.6L53.0 40.4L45.8 40.3L40.2 39.8L38.5 39.9L36.7 39.4L33.5 39.4L31.6 38.9L28.5 38.7L25.1 37.8L23.8 37.8L21.1 37.1L19.8 37.0L17.7 36.2L16.5 35.6L14.5 35.0L11.4 32.9L9.9 31.6L8.4 30.6L7.1 28.1L6.2 26.9L5.4 23.0L5.6 21.1L6.0 20.1L6.2 18.9L6.9 18.2L8.7 15.3L12.7 12.2L18.6 9.3L22.2 8.5L23.5 8.1L28.2 7.3L29.3 6.9L30.8 6.9L32.4 6.7L34.5 6.1L37.6 5.9L39.4 5.5L41.3 5.6L43.0 5.5L44.9 5.1L48.2 4.9L50.3 5.0L51.9 4.6L53.6 4.5L55.4 4.6L57.0 4.4L58.6 4.4L60.0 4.7L65.5 4.5L69.2 5.1L71.2 5.0L74.9 5.7L76.7 5.7L78.9 6.3L80.6 6.2L82.1 6.5L83.6 7.0L85.9 7.4L89.0 7.7L91.9 8.4L92.9 8.4L96.0 9.1L96.7 8.8L97.0 8.0L97.0 7.6L96.4 7.1L92.9 6.3L90.7 6.0L87.6 5.2L84.4 4.8L80.6 3.8L79.0 3.8L71.2 2.3L69.2 2.2L67.4 1.8L63.8 1.5L62.0 1.7L60.0 1.6L58.6 1.4L55.4 1.6L53.6 1.6L50.3 1.9L48.2 1.9L46.6 1.8L43.0 2.3L39.3 2.5L35.7 2.8L32.2 3.4L30.8 3.5L24.2 5.0L22.6 5.2L20.0 5.9L18.6 6.1Z"/></svg></a> <a href="mailto:muhammadantar@gmail.com">email</a> <a href="https://github.com/arthiccc">github</a> <span class="hand note"><svg class="arrow" viewBox="0 0 66 42" aria-hidden="true" preserveAspectRatio="none"><path d="M26.9 34.8L24.2 35.8L22.3 36.0L21.3 36.4L19.9 36.3L16.5 36.6L11.1 35.3L9.5 34.8L6.3 34.0L2.8 32.4L2.2 32.3L1.5 32.4L1.0 32.8L0.7 33.3L0.6 33.9L0.7 34.5L1.0 35.0L2.3 35.7L3.6 36.0L6.4 37.1L10.0 38.0L12.0 38.7L14.3 39.0L16.3 39.6L19.9 39.4L21.5 39.2L23.0 38.8L24.6 38.9L25.2 38.8L31.3 36.2L37.4 33.1L39.2 32.4L41.1 31.1L42.1 30.1L43.7 29.2L44.9 27.9L47.7 25.7L49.1 24.2L54.7 19.5L60.4 13.8L61.1 15.2L61.2 16.5L61.4 20.5L61.3 27.0L61.5 27.5L61.7 27.7L62.3 27.7L62.5 27.5L62.8 27.0L62.7 25.9L63.7 20.5L63.9 18.6L63.7 14.8L63.2 12.5L61.2 10.1L60.7 9.7L58.7 9.5L56.8 8.9L54.8 8.7L49.2 9.1L44.6 9.1L44.4 9.3L44.1 9.9L44.4 10.5L44.6 10.6L49.2 11.2L54.8 11.4L56.4 11.6L58.8 12.4L56.8 14.5L55.6 15.4L54.4 16.8L52.1 19.0L50.3 20.0L47.4 22.5L46.0 24.0L44.7 25.2L43.1 26.1L42.0 27.4L39.5 29.0L34.8 31.6L33.3 32.1L30.3 33.8Z"/></svg> start here</span></p>
 
-  <section>
-    <h2>[latest posts]</h2>
-    <ul>
-      <li>→ <a href="/phasmo.html">the ghost can't hear me</a></li>
-      <li>→ <a href="/orins-dagger.html">where is orin's dagger?</a></li>
-      <li>→ <a href="/blitzkit-rust.html">the game already has the data</a></li>
-      <li>→ <a href="/tech-degree-not-feeling-tech-jobs.html">tech degree, not feeling tech jobs</a></li>
-      <li>→ <a href="/subtitle-toolkit-wisp.html">subtitle toolkit page with wisp</a></li>
-      <li>→ <a href="/free-colab-subtitles-faster-whisper.html">fixing whisper on colab t4</a></li>
-      <li>→ <a href="/audit-pipeline.html">cogs audit pipeline</a></li>
-    </ul>
-    <p class="more"><a href="/posts.html">all 14 posts →</a></p>
-  </section>
-
-  <script>
-  // name scramble (ala nexxel.dev ScrambleText)
-  (function () {
-    var el = document.getElementById('scramble');
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var text = el.textContent;
-    var MIN = 65, MAX = 125, TICK = 33, timer = null, revealed = 0, ticks = 0;
-    function rnd() { return String.fromCharCode(MIN + Math.floor(Math.random() * (MAX - MIN + 1))); }
-    function frame() {
-      ticks++;
-      if (ticks % 2 === 0 && revealed < text.length) revealed++;
-      if (revealed >= text.length) { el.textContent = text; clearInterval(timer); timer = null; return; }
-      var out = '';
-      for (var i = 0; i < text.length; i++) {
-        if (i < revealed) out += text[i];
-        else if (i === revealed) out += '<span class="trail">_</span>';
-        else out += rnd();
-      }
-      el.innerHTML = out;
-    }
-    function play() {
-      if (timer) return;
-      revealed = 0; ticks = 0; frame();
-      timer = setInterval(frame, TICK);
-    }
-    play();
-    el.parentNode.addEventListener('mouseenter', play);
-  })();
-
-  // intro plays like subtitles: cue number, timestamp, typed text, loop
-  (function () {
-    var cues = [
-      'i build things.',
-      'backend, data pipelines, automation.',
-      'and subtitles from raw audio, on a free gpu.'
-    ];
-    var nEl = document.getElementById('cue-n');
-    var tEl = document.getElementById('cue-t');
-    var xEl = document.getElementById('cue-text');
-    if (!nEl) return;
-    // reduced motion: no typing, but still show every line
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var CHAR_MS = reduce ? 0 : 45, HOLD_MS = reduce ? 3000 : 1600;
-    function ts(ms) {
-      var h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, s = Math.floor(ms / 1000) % 60, r = ms % 1000;
-      function p(v, n) { v = String(v); while (v.length < n) v = '0' + v; return v; }
-      return p(h, 2) + ':' + p(m, 2) + ':' + p(s, 2) + ',' + p(r, 3);
-    }
-    // one clock for everything. it stops while the tab is hidden and never catches up
-    var clock = 0, i = 0, t = 0, last = null, dur, shown;
-    function start() {
-      dur = cues[i].length * CHAR_MS + HOLD_MS;
-      shown = -1;
-      nEl.textContent = String(i + 1);
-      tEl.textContent = ts(clock) + ' --> ' + ts(clock + dur);
-    }
-    function frame(now) {
-      if (last !== null) t += Math.min(now - last, 100);
-      last = now;
-      if (t >= dur) {
-        t = 0;
-        clock += dur;
-        i = (i + 1) % cues.length;
-        if (i === 0) clock = 0;
-        start();
-      }
-      var c = CHAR_MS ? Math.min(cues[i].length, Math.floor(t / CHAR_MS)) : cues[i].length;
-      if (c !== shown) { shown = c; xEl.textContent = cues[i].slice(0, c); }
-      requestAnimationFrame(frame);
-    }
-    start();
-    requestAnimationFrame(frame);
-  })();
-  </script>
+<div class="cols">
+<section>
+<h2>things I finished</h2>
+<ul>
+<li><a href="/audit-pipeline.html">a profit audit</a> <span class="dim">A dashboard said 100% margin. The parser was printing zeros.</span></li>
+<li><a href="/free-colab-subtitles-faster-whisper.html">automatic subtitles</a> <span class="dim">26 minutes of audio in 45 seconds, on a free GPU.</span></li>
+<li><a href="https://github.com/arthiccc/blitzkit-rust">blitzkit-rust</a>, <a href="https://github.com/arthiccc/bg3">bg3</a>, <a href="https://github.com/arthiccc/phasmo">phasmo</a> <span class="dim">Offline companion apps for three games.</span></li>
+<li>a degree <span class="dim">Information Systems, Gunadarma, 2026. GPA 3.7.</span></li>
+</ul>
+</section>
+<section class="low">
+<h2>things I wrote</h2>
+<ul>
+<li><a href="/phasmo.html">The Ghost Can't Hear Me</a></li>
+<li><a href="/orins-dagger.html">Where Is Orin's Dagger?</a></li>
+<li><a href="/blitzkit-rust.html">The Game Already Has the Data</a></li>
+<li><a class="dim" href="/posts.html">all posts</a></li>
+</ul>
+<p class="dim small"><a href="/now.html">now</a> &nbsp; <a href="/uses.html">uses</a></p>
+</section>
+</div>
 
 </body>
 </html>

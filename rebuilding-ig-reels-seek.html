@@ -1,118 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>rebuilding instagram reels precision-seek — arthiccc</title>
-    <link rel="preload" href="/fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-    <style>
-        @font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-        body { font-family: 'Geist Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace; max-width: 640px; margin: 0 auto; padding: 2rem; line-height: 1.6; background: #fff; color: #000; }
-        pre, code { font-family: inherit; }
-        .links a { display: inline-block; margin-right: 1.5rem; }
-        ul { list-style: none; padding-left: 0; }
-        a { color: #000; text-decoration: underline; }
-        a:hover { background: #000; color: #fff; text-decoration: none; }
-        section { margin-bottom: 30px; }
-        .dim { color: #666; }
-        code { background: #f0f0f0; padding: 2px 5px; font-size: 0.9em; }
-        pre { background: #f0f0f0; padding: 12px; overflow-x: auto; font-size: 0.85em; line-height: 1.4; }
-        hr { border: none; border-top: 1px solid #ddd; margin: 30px 0; }
-        html { scroll-behavior: smooth; }
-        section { scroll-margin-top: 20px; }
-        .toc { display: none; }
-        .toc .back { display: block; margin-bottom: 0.5rem; background: #fff; }
-        .back-inline { margin-bottom: 30px; }
-        .toc-mobile { margin-bottom: 30px; }
-        .toc-mobile ul { list-style: none; padding: 0; }
-        section:target > strong { background: #000; color: #fff; }
-        @media (min-width: 1100px) {
-            .toc { display: block; position: fixed; left: calc(50% - 500px); top: 40px; width: 170px; font-size: 0.8em; line-height: 1.7; }
-            .toc ul { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
-            .toc-mobile { display: none; }
-            .back-inline { display: none; }
-        }
-        a:focus-visible { background: #000; color: #fff; text-decoration: none; outline: 2px solid #000; outline-offset: 2px; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rebuilding instagram reels precision-seek // arthiccc</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
 </head>
 <body>
 
-    <nav class="toc">
-        <a class="back" href="/posts.html">← posts</a>
-        <span class="dim">[toc]</span>
-        <ul>
-            <li>→ <a href="#why">[why]</a></li>
-            <li>→ <a href="#what-broke">[what broke]</a></li>
-            <li>→ <a href="#what-i-fixed">[what i fixed]</a></li>
-            <li>→ <a href="#nasa-power-of-10">[nasa power of 10]</a></li>
-            <li>→ <a href="#the-point">[the point]</a></li>
-            <li>→ <a href="#credits">[credits]</a></li>
-        </ul>
-    </nav>
+<div class="top"><span><a href="/posts.html">← posts</a></span><button id="theme" type="button">gray</button></div>
 
-    <div class="back-inline">
-        <a href="/posts.html">← posts</a>
-    </div>
+<section>
+<h1>rebuilding instagram reels precision-seek</h1>
+<p class="dim">2026</p>
+</section>
 
-    <section>
-        <strong>rebuilding instagram reels precision-seek</strong>
-        <p class="dim">2026</p>
-    </section>
+<section class="links">
+<a href="https://github.com/arthiccc/instagram-reels-precision-seek">github repo</a>
+</section>
 
-    <section class="links">
-        <a href="https://github.com/arthiccc/instagram-reels-precision-seek">github repo</a>
-    </section>
+    
 
+<section id="why">
+<h2>why</h2>
+<p>ig changed their DOM. old selectors broke. the seek bar stopped working.</p>
+<p>so i looked at what else was out there. found 10+ related repos. one of them — the one i learned the most from — was <strong>404</strong>. gone.</p>
+<p>point is: you can rebuild anything better than what's already on github. code disappears. knowledge doesn't.</p>
+</section>
 
-    <details class="toc-mobile">
-        <summary>[toc]</summary>
-        <ul>
-            <li>→ <a href="#why">[why]</a></li>
-            <li>→ <a href="#what-broke">[what broke]</a></li>
-            <li>→ <a href="#what-i-fixed">[what i fixed]</a></li>
-            <li>→ <a href="#nasa-power-of-10">[nasa power of 10]</a></li>
-            <li>→ <a href="#the-point">[the point]</a></li>
-            <li>→ <a href="#credits">[credits]</a></li>
-        </ul>
-    </details>
-
-    <section id="why">
-        <strong>[why]</strong>
-        <p>ig changed their DOM. old selectors broke. the seek bar stopped working.</p>
-        <p>so i looked at what else was out there. found 10+ related repos. one of them — the one i learned the most from — was <strong>404</strong>. gone.</p>
-        <p>point is: you can rebuild anything better than what's already on github. code disappears. knowledge doesn't.</p>
-    </section>
-
-    <section id="what-broke">
-        <strong>[what broke]</strong>
-        <p>the old script (v1.0) had 4 fatal assumptions about ig's DOM:</p>
-        <pre>
+<section id="what-broke">
+<h2>what broke</h2>
+<p>the old script (v1.0) had 4 fatal assumptions about ig's DOM:</p>
+<pre>
 video.closest('article')          // ig no longer wraps reels in &lt;article&gt;
 svg[aria-label*="Save']           // ig changed the aria-labels on action buttons
 no SPA navigation handling        // pushState/replaceState not intercepted
 keydown listener per video        // memory leak — new listener every scan</pre>
-    </section>
+</section>
 
-    <section id="what-i-fixed">
-        <strong>[what i fixed]</strong>
-        <p>v3.2.0 — rebuilt from scratch:</p>
-        <ul>
-            <li>→ pointer events + setPointerCapture for seek bar (not click)</li>
-            <li>→ capture phase keyboard handler (beats ig's arrow key navigation)</li>
-            <li>→ shadow DOM traversal with bounded BFS (no recursion)</li>
-            <li>→ SPA hooks: pushState, replaceState, popstate</li>
-            <li>→ single document-level keydown (no memory leak)</li>
-            <li>→ stopPropagation on ALL event types in capture phase</li>
-            <li>→ pause during drag for smooth scrub (no HLS stutter)</li>
-            <li>→ duration display next to save button via aria-label selector</li>
-            <li>→ space bar to pause/play</li>
-        </ul>
-    </section>
+<section id="what-i-fixed">
+<h2>what i fixed</h2>
+<p>v3.2.0 — rebuilt from scratch:</p>
+<ul>
+            <li>pointer events + setPointerCapture for seek bar (not click)</li>
+            <li>capture phase keyboard handler (beats ig's arrow key navigation)</li>
+            <li>shadow DOM traversal with bounded BFS (no recursion)</li>
+            <li>SPA hooks: pushState, replaceState, popstate</li>
+            <li>single document-level keydown (no memory leak)</li>
+            <li>stopPropagation on ALL event types in capture phase</li>
+            <li>pause during drag for smooth scrub (no HLS stutter)</li>
+            <li>duration display next to save button via aria-label selector</li>
+            <li>space bar to pause/play</li>
+</ul>
+</section>
 
-    <section id="nasa-power-of-10">
-        <strong>[nasa power of 10 — applied to JS]</strong>
-        <p>nasa's jet propulsion lab wrote 10 rules for safety-critical code. I applied them to a userscript:</p>
-        <ul>
+<section id="nasa-power-of-10">
+<h2>nasa power of 10 — applied to JS</h2>
+<p>nasa's jet propulsion lab wrote 10 rules for safety-critical code. I applied them to a userscript:</p>
+<ul>
             <li>1. no recursion — iterative BFS for DOM traversal</li>
             <li>2. fixed loop bounds — SCAN_MAX: 50</li>
             <li>3. no alloc after init — minimal DOM creation</li>
@@ -123,37 +69,33 @@ keydown listener per video        // memory leak — new listener every scan</pr
             <li>8. single-line config — CFG object at top</li>
             <li>9. shallow deref — max 2 levels property access</li>
             <li>10. no warnings — no unused vars, strict mode</li>
-        </ul>
-    </section>
+</ul>
+</section>
 
-    <section id="the-point">
-        <strong>[the point]</strong>
-        <p>github is full of broken repos. 404s. abandoned projects. scripts that worked 6 months ago and don't anymore.</p>
-        <p>but the knowledge in those repos? still there. if you read the code, understand the patterns, and rebuild — you can make something better.</p>
-        <p>one of the repos i credited learned from? <a href="https://gist.github.com/eclemens/instagram-keyboard-shortcuts">404</a>. the aria-label selectors for save/remove buttons? i found them in that gist before it disappeared. now they're in my script.</p>
-        <p>code is temporary. understanding is permanent.</p>
-    </section>
+<section id="the-point">
+<h2>the point</h2>
+<p>github is full of broken repos. 404s. abandoned projects. scripts that worked 6 months ago and don't anymore.</p>
+<p>but the knowledge in those repos? still there. if you read the code, understand the patterns, and rebuild — you can make something better.</p>
+<p>one of the repos i credited learned from? <a href="https://gist.github.com/eclemens/instagram-keyboard-shortcuts">404</a>. the aria-label selectors for save/remove buttons? i found them in that gist before it disappeared. now they're in my script.</p>
+<p>code is temporary. understanding is permanent.</p>
+</section>
 
-    <section id="credits">
-        <strong>[credits]</strong>
-        <p>10 repos that informed this rebuild:</p>
-        <ul>
-            <li>→ <a href="https://github.com/AngeloC98/instagram-reels-controls">AngeloC98/instagram-reels-controls</a> — pointer events + setPointerCapture</li>
-            <li>→ <a href="https://github.com/xNasuni/instagram-better-controls">xNasuni/instagram-better-controls</a> — video overlay detection</li>
-            <li>→ <a href="https://github.com/ackiejoe/reels-progress">ackiejoe/reels-progress</a> — progress bar for reels</li>
-            <li>→ <a href="https://github.com/cosmic-mirror/instagram-reel-slider">cosmic-mirror/instagram-reel-slider</a> — event propagation blocking</li>
-            <li>→ <a href="https://greasyfork.org/en/scripts/581433-instagram-reels-timeline-progress-bar">-Inet (Greasy Fork)</a> — pointer events timeline</li>
-            <li>→ <a href="https://github.com/Uuygar/instagram-reels-controller">Uuygar/instagram-reels-controller</a> — fixed-position overlay</li>
-            <li>→ <span class="dim">eclemens/instagram-keyboard-shortcuts [404 — gone]</span></li>
-            <li>→ <a href="https://github.com/y252328/Instagram_Download_Button">y252328/Instagram_Download_Button</a> — SVG path matching</li>
-            <li>→ <a href="https://mathewsachin.github.io/blog/2026/03/30/instagram-userscript-download-buttons.html">mathewsachin/Instagram Download Buttons</a> — React Fiber scraping</li>
-            <li>→ <a href="https://greasyfork.org/en/scripts/521062-instagram-working-progress-bar">Emree.el (Greasy Fork)</a> — working progress bar</li>
-        </ul>
-    </section>
-
-    <section class="dim">
-        <small>Last updated: July 2026</small>
-    </section>
+<section id="credits">
+<h2>credits</h2>
+<p>10 repos that informed this rebuild:</p>
+<ul>
+            <li><a href="https://github.com/AngeloC98/instagram-reels-controls">AngeloC98/instagram-reels-controls</a> — pointer events + setPointerCapture</li>
+            <li><a href="https://github.com/xNasuni/instagram-better-controls">xNasuni/instagram-better-controls</a> — video overlay detection</li>
+            <li><a href="https://github.com/ackiejoe/reels-progress">ackiejoe/reels-progress</a> — progress bar for reels</li>
+            <li><a href="https://github.com/cosmic-mirror/instagram-reel-slider">cosmic-mirror/instagram-reel-slider</a> — event propagation blocking</li>
+            <li><a href="https://greasyfork.org/en/scripts/581433-instagram-reels-timeline-progress-bar">-Inet (Greasy Fork)</a> — pointer events timeline</li>
+            <li><a href="https://github.com/Uuygar/instagram-reels-controller">Uuygar/instagram-reels-controller</a> — fixed-position overlay</li>
+            <li><span class="dim">eclemens/instagram-keyboard-shortcuts [404 — gone]</span></li>
+            <li><a href="https://github.com/y252328/Instagram_Download_Button">y252328/Instagram_Download_Button</a> — SVG path matching</li>
+            <li><a href="https://mathewsachin.github.io/blog/2026/03/30/instagram-userscript-download-buttons.html">mathewsachin/Instagram Download Buttons</a> — React Fiber scraping</li>
+            <li><a href="https://greasyfork.org/en/scripts/521062-instagram-working-progress-bar">Emree.el (Greasy Fork)</a> — working progress bar</li>
+</ul>
+</section>
 
 </body>
 </html>

@@ -1,126 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="what i found by reading a game's files instead of asking a website about them.">
-    <title>The Game Already Has the Data // arthiccc</title>
-    <link rel="preload" href="/fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-    <style>
-        @font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-        body { font-family: 'Geist Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace; max-width: 640px; margin: 0 auto; padding: 2rem; line-height: 1.6; background: #fff; color: #000; }
-        pre, code { font-family: inherit; }
-        .links a { display: inline-block; margin-right: 1.5rem; }
-        ul { list-style: none; padding-left: 0; }
-        a { color: #000; text-decoration: underline; }
-        a:hover { background: #000; color: #fff; text-decoration: none; }
-        section { margin-bottom: 30px; }
-        .dim { color: #666; }
-        code { background: #f0f0f0; padding: 2px 5px; font-size: 0.9em; }
-        pre { background: #f0f0f0; padding: 12px; overflow-x: auto; font-size: 0.85em; line-height: 1.4; }
-        hr { border: none; border-top: 1px solid #ddd; margin: 30px 0; }
-        html { scroll-behavior: smooth; }
-        section { scroll-margin-top: 20px; }
-        .hero { background: #000; color: #fff; padding: 1rem 1.25rem; margin-bottom: 30px; }
-        .hero pre { background: none; color: #fff; padding: 0; margin: 0; font-size: 0.9em; line-height: 1.6; }
-        .hero .dim { color: #aaa; }
-        @media (max-width: 480px) { .hero { padding: 0.9rem 1rem; } .hero pre { font-size: 0.72em; } }
-        .toc { display: none; }
-        .toc .back { display: block; margin-bottom: 0.5rem; background: #fff; }
-        .back-inline { margin-bottom: 30px; }
-        .toc-mobile { margin-bottom: 30px; }
-        .toc-mobile ul { list-style: none; padding: 0; }
-        section:target > strong { background: #000; color: #fff; }
-        @media (min-width: 1100px) {
-            .toc { display: block; position: fixed; left: calc(50% - 500px); top: 40px; width: 170px; font-size: 0.8em; line-height: 1.7; }
-            .toc ul { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
-            .toc-mobile { display: none; }
-            .back-inline { display: none; }
-        }
-        .essay p { margin: 0 0 1.25rem; }
-        .notes { font-size: 0.9em; }
-        .toc, .toc-mobile { display: none; }
-        img { width: 100%; height: auto; display: block; margin: 12px 0 4px; }
-        a:focus-visible { background: #000; color: #fff; text-decoration: none; outline: 2px solid #000; outline-offset: 2px; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Game Already Has the Data // arthiccc</title>
+<meta name="description" content="what i found by reading a game's files instead of asking a website about them.">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
 </head>
 <body>
 
-    <div style="margin-bottom: 30px;">
-        <a href="/posts.html">← posts</a>
-    </div>
+<div class="top"><span><a href="/posts.html">← posts</a></span><button id="theme" type="button">gray</button></div>
 
-    <section>
-        <strong>The Game Already Has the Data</strong>
-        <p class="dim">December 2026, <a href="#update">updated December 25</a></p>
-    </section>
+<section>
+<h1>The Game Already Has the Data</h1>
+<p class="dim">December 2026, <a href="#update">updated December 25</a></p>
+</section>
 
-    <section class="essay">
-        <p>It started with a link and a sentence. I pasted the BlitzKit repo into Claude and typed "that would be funny actually. if convert to rust-based app. offline."</p>
-        <p><a href="https://github.com/blitzkit/blitzkit">BlitzKit</a> is a website where you can look up the stats of every tank in World of Tanks Blitz. It's good. But the stats come from the game's own files, and I have the game. Everything I was asking a server for was already on my disk.</p>
-        <p>Claude gave me three options. Wrap the website in a Rust shell, which would be Rust only on paper. Write a small tool that reads the game's files. Or do a full rewrite with the 3D viewer, which it said was months of work. It recommended the small tool, and asked where the game was installed.</p>
-        <p>I was in the middle of playing it. I sent the path, and one condition: don't build anything on this PC, build it on GitHub.</p>
-        <p>The game folder turned out to be friendlier than it looks. Almost every file ends in .dvpl, which sounds like encryption and isn't. It's a normal compressed file with 20 bytes added at the end: two sizes, a checksum, a type, and the letters DVPL. Cut those off, decompress, and most of what's left is plain text. Tank health, gun reload times, shell damage, all of it with readable names.</p>
-        <p>The first version was committed at 9:27 that night. It was a searchable list of tanks with a page of numbers for each. By 10:11 it had tech trees, equipment, and how every tank ranks against the others. Then I asked if it could do the armor inspector, the part that was supposed to take months.</p>
-        <p>It could, because BlitzKit is open source. Its reader for the game's 3D files could be ported, on the condition that mine stayed open source too. The armor inspector went in at 11:17, an hour and fifty minutes after the first commit.</p>
-        <p>There was one problem with it, which is that it had never seen a tank. My PC was off by then, and the files were on my PC. So it had been tested on a tank made of boxes, written in the same format. The next morning I turned the PC on and the real ones went in. The guns weren't sitting on the turrets, and the front of the tank was the back. Both got fixed that morning. I mention it because the box tank had looked fine.</p>
-        <img src="https://raw.githubusercontent.com/arthiccc/blitzkit-rust/main/docs/tracks.webp" alt="turning the IS-7's armor" loading="lazy">
-        <p class="dim">The IS-7 as it looks now. The color is how hard each part is to penetrate from where you stand.</p>
-        <p>I think "it would be funny" is a better reason to start something than it sounds. What makes an idea like that funny is usually that something is slightly wrong with how things are. Here it was going to the internet to ask about a folder you own.</p>
-        <p>After that the project ran on complaints. I'd use the thing, notice something, and type whatever I was thinking. "equipment and provisions and consumables here still in text. make it in logo as game." So it got the game's own icons, read from my install. "i type e100 only shown jge100." The search wanted an exact match, and the tank is spelled E 100, with a space. Now it ignores spaces and accents, and it knows what you mean by "sheriden." "it lags not moving smoothly. is it my pc?" It wasn't my PC. The drawing got four to six times faster.</p>
-        <p>"all tanks have no tracks hitboxes." Every tank had a hole on each side, and it had been like that for five days before I noticed.</p>
-        <p>Most of it happened in one evening. Between about nine and one, on December 22nd, it got a garage like the one in the game, a recommended setup for every tank, an armor heatmap, sorting by any stat, and the crew voices, which were sitting in the folder too, about 150 clips per language.</p>
-        <p>It also got two buttons, hull down and face hug. The first puts the tank behind a ridge with its gun all the way down, and shows you what the enemy sees. The second puts you nose to nose. Take the 60TP, shot with its own standard shell. Hull down, 1 percent of the shots at its turret go in. Nose to nose, 51 percent of shots go in. Same tank, same gun. Everyone who plays knows you should go hull down. It's different to see how lopsided it is.</p>
-        <p>The same night it got gun blocking. Sometimes a shell hits your barrel and does nothing, and it feels like luck. It isn't, quite. In the game's rules the barrel is a piece of armor that takes a fixed amount off the shell, 60 mm for an IS-7, and then the shell keeps flying. If the plate behind it can hold what's left, you're saved. If not, the barrel did nothing for you. So the same barrel saves you in one position and is useless in another, and you can work out which.</p>
-        <p>At the end of that night I wrote "im going to sleep. theres this feature i wanted but idk it'll work or not. maps. replays." I turned off the computer. A replay is a recording of the battle's network traffic, and I had no description of the format. But the game ships with 32 demo replays, and those were enough to work it out from. In the morning I could watch a battle from above, with every tank, shot and kill on a timeline.</p>
-        <img src="https://raw.githubusercontent.com/arthiccc/blitzkit-rust/main/docs/replay.webp" alt="a replay seen from above" loading="lazy">
-        <p class="dim">One of the demo replays that come with the game.</p>
-        <p>The best find started as an afterthought. Someone on Discord had an idea about tank mechanics, and while passing it on I added that maybe Claude could solve the credit coefficient mystery too. The credit coefficient decides how much money a tank earns. The game never shows it, and it isn't in the files.</p>
-        <p>But there's another number in there called enrichmentBoost. For the IS-7 it's 1.6625. It turns out to be the coefficient after an upgrade divided by the coefficient before, and since both are whole percentages, there's hardly any choice about what they can be. 133 divided by 80 is 1.6625. So it's 80 percent before and 133 after.</p>
-        <p>There was a way to check. Players had made a <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3632935990">list</a> of these by measuring. The ratio fit 76 tanks out of 77. Luck would have given about seven. The answer had been left out, but a ratio of two whole numbers says a lot about both. [1]</p>
-        <p>The files are also good for settling arguments. If you search Discord for whether to use Toolbox or Enhanced Tracks, everyone says Toolbox. In the messages I found, nobody gave numbers. My own program disagreed with them. For a tank like my Ho-Ri it recommended Enhanced Tracks, and it had a sensible reason: with no turret you can't aim when your track is broken, so fix the track.</p>
-        <p>The program was wrong. A broken track moves again when it gets back to 72 health. Toolbox gets it there in 4.06 seconds instead of 4.87. Enhanced Tracks changes how far the track heals after that, up to 300 instead of 225, which you mostly don't care about, because by then you're driving. [2]</p>
-        <p>What I like about this is that the players were right and couldn't say why, while the program was wrong and could. A good explanation is not evidence. You still have to go and look at the number.</p>
-        <p>That became the rule for the whole project. I'd asked for module locations, meaning where the ammo rack and the engine sit inside each tank, and told it "no guessing pls." They aren't in the files. So the program says it doesn't know, and links to a site that does. When the tracks went in, the same rule applied. The model you see has tracks, but that doesn't prove it's what shells hit. The game keeps its own box around them, though, and on the 11 tanks checked, the visible tracks match that box to within 4 centimeters. That was enough.</p>
-        <p>This costs you features. But if you guess once, people have to wonder about everything else.</p>
-        <p>Then my internet broke. I was getting 200 ms and 19 percent packet loss in battle, and as usual I opened a separate program to see whose fault it was. The game's server addresses are in the files too. So now there's a tab that pings my router, the internet and each server side by side and says which one is the problem. The server list people pass around turned out to be out of date. One of the European clusters on it is gone. [3]</p>
-        <p>The first version of that tab was wrong as well. I turned on a VPN and it told me I was offline. I sent a screenshot and said I think it's bugged. It was.</p>
-        <img src="https://raw.githubusercontent.com/arthiccc/blitzkit-rust/main/docs/drag.webp" alt="dragging the turret of a Sheridan" loading="lazy">
-        <p class="dim">Another complaint: "turrets are not movable with dragging." Now they are, and the gun stops where the real one does.</p>
-        <p>I should say plainly how this was built. I didn't type the code. Claude did, about 9,400 lines of Rust. What I did was use it and complain.</p>
-        <p>You might expect that to feel like doing nothing, but the complaints decided what the program is. None of them needed Rust. All of them needed someone who plays the game. If writing code keeps getting cheaper, what's left is knowing what's wrong with the result, and you mostly learn that by being the user.</p>
-        <p>It also matters what the user doesn't let through. Look at how many of these were confidently wrong the first time. The box tank passed its tests. The setup guide had a reason for its bad advice. The ping tab gave a clear answer that wasn't true. Each one looked finished, and what caught it was somebody trying it on something real.</p>
-        <p>The other thing left is deciding what to throw away. There was an Android version. I installed it on my phone, asked why it didn't work, and had it removed. There were dots on the armor showing where the exhaust is. They were accurate and nobody needed them, so those went too. I spent a while trying to rename the whole thing to something with three letters, and then didn't. There's a video with a silent film about a tank commander whose shell bounces, and it isn't in the project either. When adding things is almost free, most of the work is not adding them.</p>
-        <p>At one point I was going to charge three dollars for it. The license would allow that. But Wargaming's rules for fan projects don't list selling them as something you can do. So it's free.</p>
-        <p>Publishing went worse than programming. Version 0.1.0 has no program in it, because I named the release 0.1.0 and the build was waiting for v0.1.0. Version 0.2.2 went public empty too, because the most recent change had been marked to skip the build, and the build was what put the file there. For a while the download button led nowhere.</p>
-        <p>But it's out. It was six days, counting both ends, from a joke to something other people can download. It's one file, and the code is there if you want to check it. If you play on Steam, <a href="https://github.com/arthiccc/blitzkit-rust/releases/latest">try it</a>, or read <a href="https://github.com/arthiccc/blitzkit-rust">how it works</a>. If you find it helpful, come say hi. I'm rly on the Asia server, and weeplmns on Discord.</p>
-    </section>
+<section class="essay">
+<p>It started with a link and a sentence. I pasted the BlitzKit repo into Claude and typed "that would be funny actually. if convert to rust-based app. offline."</p>
+<p><a href="https://github.com/blitzkit/blitzkit">BlitzKit</a> is a website where you can look up the stats of every tank in World of Tanks Blitz. It's good. But the stats come from the game's own files, and I have the game. Everything I was asking a server for was already on my disk.</p>
+<p>Claude gave me three options. Wrap the website in a Rust shell, which would be Rust only on paper. Write a small tool that reads the game's files. Or do a full rewrite with the 3D viewer, which it said was months of work. It recommended the small tool, and asked where the game was installed.</p>
+<p>I was in the middle of playing it. I sent the path, and one condition: don't build anything on this PC, build it on GitHub.</p>
+<p>The game folder turned out to be friendlier than it looks. Almost every file ends in .dvpl, which sounds like encryption and isn't. It's a normal compressed file with 20 bytes added at the end: two sizes, a checksum, a type, and the letters DVPL. Cut those off, decompress, and most of what's left is plain text. Tank health, gun reload times, shell damage, all of it with readable names.</p>
+<p>The first version was committed at 9:27 that night. It was a searchable list of tanks with a page of numbers for each. By 10:11 it had tech trees, equipment, and how every tank ranks against the others. Then I asked if it could do the armor inspector, the part that was supposed to take months.</p>
+<p>It could, because BlitzKit is open source. Its reader for the game's 3D files could be ported, on the condition that mine stayed open source too. The armor inspector went in at 11:17, an hour and fifty minutes after the first commit.</p>
+<p>There was one problem with it, which is that it had never seen a tank. My PC was off by then, and the files were on my PC. So it had been tested on a tank made of boxes, written in the same format. The next morning I turned the PC on and the real ones went in. The guns weren't sitting on the turrets, and the front of the tank was the back. Both got fixed that morning. I mention it because the box tank had looked fine.</p>
+<img src="https://raw.githubusercontent.com/arthiccc/blitzkit-rust/main/docs/tracks.webp" alt="turning the IS-7's armor" loading="lazy">
+<p class="dim">The IS-7 as it looks now. The color is how hard each part is to penetrate from where you stand.</p>
+<p>I think "it would be funny" is a better reason to start something than it sounds. What makes an idea like that funny is usually that something is slightly wrong with how things are. Here it was going to the internet to ask about a folder you own.</p>
+<p>After that the project ran on complaints. I'd use the thing, notice something, and type whatever I was thinking. "equipment and provisions and consumables here still in text. make it in logo as game." So it got the game's own icons, read from my install. "i type e100 only shown jge100." The search wanted an exact match, and the tank is spelled E 100, with a space. Now it ignores spaces and accents, and it knows what you mean by "sheriden." "it lags not moving smoothly. is it my pc?" It wasn't my PC. The drawing got four to six times faster.</p>
+<p>"all tanks have no tracks hitboxes." Every tank had a hole on each side, and it had been like that for five days before I noticed.</p>
+<p>Most of it happened in one evening. Between about nine and one, on December 22nd, it got a garage like the one in the game, a recommended setup for every tank, an armor heatmap, sorting by any stat, and the crew voices, which were sitting in the folder too, about 150 clips per language.</p>
+<p>It also got two buttons, hull down and face hug. The first puts the tank behind a ridge with its gun all the way down, and shows you what the enemy sees. The second puts you nose to nose. Take the 60TP, shot with its own standard shell. Hull down, 1 percent of the shots at its turret go in. Nose to nose, 51 percent of shots go in. Same tank, same gun. Everyone who plays knows you should go hull down. It's different to see how lopsided it is.</p>
+<p>The same night it got gun blocking. Sometimes a shell hits your barrel and does nothing, and it feels like luck. It isn't, quite. In the game's rules the barrel is a piece of armor that takes a fixed amount off the shell, 60 mm for an IS-7, and then the shell keeps flying. If the plate behind it can hold what's left, you're saved. If not, the barrel did nothing for you. So the same barrel saves you in one position and is useless in another, and you can work out which.</p>
+<p>At the end of that night I wrote "im going to sleep. theres this feature i wanted but idk it'll work or not. maps. replays." I turned off the computer. A replay is a recording of the battle's network traffic, and I had no description of the format. But the game ships with 32 demo replays, and those were enough to work it out from. In the morning I could watch a battle from above, with every tank, shot and kill on a timeline.</p>
+<img src="https://raw.githubusercontent.com/arthiccc/blitzkit-rust/main/docs/replay.webp" alt="a replay seen from above" loading="lazy">
+<p class="dim">One of the demo replays that come with the game.</p>
+<p>The best find started as an afterthought. Someone on Discord had an idea about tank mechanics, and while passing it on I added that maybe Claude could solve the credit coefficient mystery too. The credit coefficient decides how much money a tank earns. The game never shows it, and it isn't in the files.</p>
+<p>But there's another number in there called enrichmentBoost. For the IS-7 it's 1.6625. It turns out to be the coefficient after an upgrade divided by the coefficient before, and since both are whole percentages, there's hardly any choice about what they can be. 133 divided by 80 is 1.6625. So it's 80 percent before and 133 after.</p>
+<p>There was a way to check. Players had made a <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3632935990">list</a> of these by measuring. The ratio fit 76 tanks out of 77. Luck would have given about seven. The answer had been left out, but a ratio of two whole numbers says a lot about both. [1]</p>
+<p>The files are also good for settling arguments. If you search Discord for whether to use Toolbox or Enhanced Tracks, everyone says Toolbox. In the messages I found, nobody gave numbers. My own program disagreed with them. For a tank like my Ho-Ri it recommended Enhanced Tracks, and it had a sensible reason: with no turret you can't aim when your track is broken, so fix the track.</p>
+<p>The program was wrong. A broken track moves again when it gets back to 72 health. Toolbox gets it there in 4.06 seconds instead of 4.87. Enhanced Tracks changes how far the track heals after that, up to 300 instead of 225, which you mostly don't care about, because by then you're driving. [2]</p>
+<p>What I like about this is that the players were right and couldn't say why, while the program was wrong and could. A good explanation is not evidence. You still have to go and look at the number.</p>
+<p>That became the rule for the whole project. I'd asked for module locations, meaning where the ammo rack and the engine sit inside each tank, and told it "no guessing pls." They aren't in the files. So the program says it doesn't know, and links to a site that does. When the tracks went in, the same rule applied. The model you see has tracks, but that doesn't prove it's what shells hit. The game keeps its own box around them, though, and on the 11 tanks checked, the visible tracks match that box to within 4 centimeters. That was enough.</p>
+<p>This costs you features. But if you guess once, people have to wonder about everything else.</p>
+<p>Then my internet broke. I was getting 200 ms and 19 percent packet loss in battle, and as usual I opened a separate program to see whose fault it was. The game's server addresses are in the files too. So now there's a tab that pings my router, the internet and each server side by side and says which one is the problem. The server list people pass around turned out to be out of date. One of the European clusters on it is gone. [3]</p>
+<p>The first version of that tab was wrong as well. I turned on a VPN and it told me I was offline. I sent a screenshot and said I think it's bugged. It was.</p>
+<img src="https://raw.githubusercontent.com/arthiccc/blitzkit-rust/main/docs/drag.webp" alt="dragging the turret of a Sheridan" loading="lazy">
+<p class="dim">Another complaint: "turrets are not movable with dragging." Now they are, and the gun stops where the real one does.</p>
+<p>I should say plainly how this was built. I didn't type the code. Claude did, about 9,400 lines of Rust. What I did was use it and complain.</p>
+<p>You might expect that to feel like doing nothing, but the complaints decided what the program is. None of them needed Rust. All of them needed someone who plays the game. If writing code keeps getting cheaper, what's left is knowing what's wrong with the result, and you mostly learn that by being the user.</p>
+<p>It also matters what the user doesn't let through. Look at how many of these were confidently wrong the first time. The box tank passed its tests. The setup guide had a reason for its bad advice. The ping tab gave a clear answer that wasn't true. Each one looked finished, and what caught it was somebody trying it on something real.</p>
+<p>The other thing left is deciding what to throw away. There was an Android version. I installed it on my phone, asked why it didn't work, and had it removed. There were dots on the armor showing where the exhaust is. They were accurate and nobody needed them, so those went too. I spent a while trying to rename the whole thing to something with three letters, and then didn't. There's a video with a silent film about a tank commander whose shell bounces, and it isn't in the project either. When adding things is almost free, most of the work is not adding them.</p>
+<p>At one point I was going to charge three dollars for it. The license would allow that. But Wargaming's rules for fan projects don't list selling them as something you can do. So it's free.</p>
+<p>Publishing went worse than programming. Version 0.1.0 has no program in it, because I named the release 0.1.0 and the build was waiting for v0.1.0. Version 0.2.2 went public empty too, because the most recent change had been marked to skip the build, and the build was what put the file there. For a while the download button led nowhere.</p>
+<p>But it's out. It was six days, counting both ends, from a joke to something other people can download. It's one file, and the code is there if you want to check it. If you play on Steam, <a href="https://github.com/arthiccc/blitzkit-rust/releases/latest">try it</a>, or read <a href="https://github.com/arthiccc/blitzkit-rust">how it works</a>. If you find it helpful, come say hi. I'm rly on the Asia server, and weeplmns on Discord.</p>
+</section>
 
-    <hr>
+<hr>
 
-    <section class="essay" id="update">
-        <p><strong>Update, December 25</strong></p>
-        <p>I asked Claude what else in the files a player would find interesting. One of the things it came back with was how much camouflage you lose when you fire. That one got me, because for twelve years I've been doing what everyone calls the opaque bush trick. You back away from a bush until it stops being see-through, then shoot from there. I knew it worked. I'd never seen how much.</p>
-        <p>So now there's a map. You drag your tank around on it, your mouse is the enemy, and it tells you whether he can see you. A Sheridan sitting in the open gets spotted from 213 meters by the average tank it meets at tier 9 and 10. Fire, and that becomes 256. Fire from behind an opaque bush and it's 147. You can shoot and still be harder to see than if you'd sat in the open doing nothing.</p>
-        <img src="https://raw.githubusercontent.com/arthiccc/blitzkit-rust/main/docs/camo.gif" alt="dragging a tank on a map to see how far away it gets spotted" loading="lazy">
-        <p class="dim">White is you, red is the enemy.</p>
-        <p>Claude had first told me the trick barely matters on an E 100, since a tank that big has almost no camouflage to lose. That sounds right. Then it worked out the numbers, and the bush takes an E 100 from 267 meters to 158. The bush doesn't care how big you are.</p>
-        <p>This is a place where the program has to guess, and it says so. The camouflage of each tank is in the files. The formula isn't, it comes from other players, and nobody seems to know exactly what a bush is worth. So the bush is a slider that starts at 50 percent, with the word "estimate" next to it.</p>
-        <p>There was also a small argument about a name. The program said "camo paint." I'd never seen those words in the game, and asked it to look. The game says "camouflage," and "camo paint" isn't anywhere in its English text. Even the names are in the files.</p>
-        <p>The last thing was the logo, and here the files were no help. The first few were clean and symmetrical and looked like nobody had made them. What fixed it was asking for mistakes: "not too tidy make a mistakes like asymetrical. do like my writing signature." Now it's a tank commander with crooked goggles and a jaw that doesn't quite close.</p>
-        <img src="https://raw.githubusercontent.com/arthiccc/blitzkit-rust/main/docs/icon.gif" alt="the logo drawing itself, one stroke at a time" loading="lazy" style="max-width: 260px; margin-bottom: 1.25rem;">
-        <p>If you read the code, there are also some comments in it that don't explain anything.</p>
-    </section>
+<section class="essay" id="update">
+<p><strong>Update, December 25</strong></p>
+<p>I asked Claude what else in the files a player would find interesting. One of the things it came back with was how much camouflage you lose when you fire. That one got me, because for twelve years I've been doing what everyone calls the opaque bush trick. You back away from a bush until it stops being see-through, then shoot from there. I knew it worked. I'd never seen how much.</p>
+<p>So now there's a map. You drag your tank around on it, your mouse is the enemy, and it tells you whether he can see you. A Sheridan sitting in the open gets spotted from 213 meters by the average tank it meets at tier 9 and 10. Fire, and that becomes 256. Fire from behind an opaque bush and it's 147. You can shoot and still be harder to see than if you'd sat in the open doing nothing.</p>
+<img src="https://raw.githubusercontent.com/arthiccc/blitzkit-rust/main/docs/camo.gif" alt="dragging a tank on a map to see how far away it gets spotted" loading="lazy">
+<p class="dim">White is you, red is the enemy.</p>
+<p>Claude had first told me the trick barely matters on an E 100, since a tank that big has almost no camouflage to lose. That sounds right. Then it worked out the numbers, and the bush takes an E 100 from 267 meters to 158. The bush doesn't care how big you are.</p>
+<p>This is a place where the program has to guess, and it says so. The camouflage of each tank is in the files. The formula isn't, it comes from other players, and nobody seems to know exactly what a bush is worth. So the bush is a slider that starts at 50 percent, with the word "estimate" next to it.</p>
+<p>There was also a small argument about a name. The program said "camo paint." I'd never seen those words in the game, and asked it to look. The game says "camouflage," and "camo paint" isn't anywhere in its English text. Even the names are in the files.</p>
+<p>The last thing was the logo, and here the files were no help. The first few were clean and symmetrical and looked like nobody had made them. What fixed it was asking for mistakes: "not too tidy make a mistakes like asymetrical. do like my writing signature." Now it's a tank commander with crooked goggles and a jaw that doesn't quite close.</p>
+<img src="https://raw.githubusercontent.com/arthiccc/blitzkit-rust/main/docs/icon.gif" alt="the logo drawing itself, one stroke at a time" loading="lazy" style="max-width: 260px; margin-bottom: 1.25rem;">
+<p>If you read the code, there are also some comments in it that don't explain anything.</p>
+</section>
 
-    <hr>
+<hr>
 
-    <section class="essay notes dim">
-        <p><strong>Notes</strong></p>
-        <p>[1] This only works for tanks that can be upgraded that way. Premium tanks can't, so for them there is no ratio and I don't know the number.</p>
-        <p>[2] This is the Ho-Ri Type III with a maxed repairs skill and a Protective Kit. The garage shows 4.06 too.</p>
-        <p>[3] Europe has C0, C2, C3 and C4. Asia and North America have C0 to C2.</p>
-        <p>The model reader, camo loading and penetration math are ported from BlitzKit, which is why this has the same license. Thanks to them.</p>
-    </section>
+<section class="essay notes dim">
+<p><strong>Notes</strong></p>
+<p>[1] This only works for tanks that can be upgraded that way. Premium tanks can't, so for them there is no ratio and I don't know the number.</p>
+<p>[2] This is the Ho-Ri Type III with a maxed repairs skill and a Protective Kit. The garage shows 4.06 too.</p>
+<p>[3] Europe has C0, C2, C3 and C4. Asia and North America have C0 to C2.</p>
+<p>The model reader, camo loading and penetration math are ported from BlitzKit, which is why this has the same license. Thanks to them.</p>
+</section>
 
 </body>
 </html>

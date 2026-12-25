@@ -1,78 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>subtitle toolkit page — a rust framework with zero local setup — arthiccc</title>
-    <link rel="preload" href="/fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-    <style>
-        @font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-        body { font-family: 'Geist Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace; max-width: 640px; margin: 0 auto; padding: 2rem; line-height: 1.6; background: #fff; color: #000; }
-        pre, code { font-family: inherit; }
-        .links a { display: inline-block; margin-right: 1.5rem; }
-        ul { list-style: none; padding-left: 0; }
-        a { color: #000; text-decoration: underline; }
-        a:hover { background: #000; color: #fff; text-decoration: none; }
-        section { margin-bottom: 30px; }
-        .dim { color: #666; }
-        code { background: #f0f0f0; padding: 2px 5px; font-size: 0.9em; }
-        pre { background: #f0f0f0; padding: 12px; overflow-x: auto; font-size: 0.85em; line-height: 1.4; }
-        hr { border: none; border-top: 1px solid #ddd; margin: 30px 0; }
-        html { scroll-behavior: smooth; }
-        section { scroll-margin-top: 20px; }
-        .toc { display: none; }
-        .toc .back { display: block; margin-bottom: 0.5rem; background: #fff; }
-        .back-inline { margin-bottom: 30px; }
-        .toc-mobile { margin-bottom: 30px; }
-        .toc-mobile ul { list-style: none; padding: 0; }
-        section:target > strong { background: #000; color: #fff; }
-        @media (min-width: 1100px) {
-            .toc { display: block; position: fixed; left: calc(50% - 500px); top: 40px; width: 170px; font-size: 0.8em; line-height: 1.7; }
-            .toc ul { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
-            .toc-mobile { display: none; }
-            .back-inline { display: none; }
-        }
-        a:focus-visible { background: #000; color: #fff; text-decoration: none; outline: 2px solid #000; outline-offset: 2px; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Framework I Never Installed // arthiccc</title>
+<meta name="description" content="Building the subtitle toolkit page with Wisp, a pre-release Rust framework, without installing anything on my own PC.">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
 </head>
 <body>
 
-    <div class="back-inline" style="display:block">
-        <a href="/posts.html">← posts</a>
-    </div>
+<div class="top"><span><a href="/posts.html">← posts</a></span><button id="theme" type="button">gray</button></div>
 
-    <section>
-        <strong>subtitle toolkit page — a rust framework with zero local setup</strong>
-        <p class="dim">2026</p>
-    </section>
+<section>
+<h1>The Framework I Never Installed</h1>
+<p class="dim">November 2026, rewritten December 2026</p>
+</section>
 
-    <section class="links">
-        <a href="https://arthiccc.github.io/subtitle-site/">see the page</a>
-        <a href="https://github.com/arthiccc/subtitle-site">github repo</a>
-    </section>
-
-
-    <section>
-        <strong>[why]</strong>
-        <p>four subtitle repos, no page tying them together. tried <a href="https://wispweb.dev/">wisp</a>, a pre-release rust framework, to build one.</p>
-    </section>
-
-    <section>
-        <strong>[how]</strong>
-        <p>nothing runs on my pc. github actions does it all:</p>
-        <pre>
-push → install wisp → scaffold → copy src/
+<section class="essay">
+<p>I built a web page with a Rust framework that has never been on my computer.</p>
+<p>I had four subtitle projects in four repos, and nothing that said they belonged together. If you found one, you had no way of knowing about the other three. They needed <a href="https://arthiccc.github.io/subtitle-site/">one page</a>.</p>
+<p>One page is about the easiest thing you can make on the web, which made it a good excuse to try something unnecessary. I'd come across <a href="https://wispweb.dev/">Wisp</a>, a Rust web framework that isn't properly released yet. You wouldn't bet anything important on it. But if this went wrong, all I'd lose was a page that didn't exist yet.</p>
+<p>The condition was that nothing runs on my PC. It's old, and I didn't want a whole toolchain on it for one page. So GitHub does everything. I push, and a machine I'll never see installs Wisp, creates a fresh project, copies my files in, builds it and publishes the result.</p>
+<pre>push → install wisp → scaffold → copy src/
      → wisp build --static → github pages</pre>
-    </section>
+<p>I expected that to be a workaround. It turned out to be a better way to try new things. Usually the cost of trying a tool is installing it, and then living with what it leaves behind. Here every build starts from nothing, so there's nothing to leave behind. The setup is also written down, because the machine wouldn't know what to do otherwise.</p>
+<p>There was one real problem. The page came out dark, and I hadn't made it dark. Wisp keeps each file's CSS to itself, so my styles couldn't reach the template's, and the template had a dark theme. I couldn't override it, so I covered it. The whole page sits inside a div that fills the screen and has its own styles.</p>
+<p>It's not an elegant fix. But with something this new, there's nobody to tell you the elegant one, and the page was done.</p>
+</section>
 
-    <section>
-        <strong>[gotcha]</strong>
-        <p>wisp scopes css per file, so the template's dark theme won. fix: wrap the page in a full-screen div with its own styles.</p>
-    </section>
+<hr>
 
-    <section class="dim">
-        <small>Last updated: November 2026</small>
-    </section>
+<section class="essay notes">
+<p class="dim">The page is <a href="https://arthiccc.github.io/subtitle-site/">here</a> and the code is <a href="https://github.com/arthiccc/subtitle-site">here</a>.</p>
+</section>
 
 </body>
 </html>

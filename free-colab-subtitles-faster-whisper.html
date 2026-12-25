@@ -1,105 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>26 minutes of audio, 45 seconds, $0: fixing whisper on a colab t4 — arthiccc</title>
-    <link rel="preload" href="/fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-    <style>
-        @font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-        body { font-family: 'Geist Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace; max-width: 640px; margin: 0 auto; padding: 2rem; line-height: 1.6; background: #fff; color: #000; }
-        pre, code { font-family: inherit; }
-        .links a { display: inline-block; margin-right: 1.5rem; }
-        ul { list-style: none; padding-left: 0; }
-        a { color: #000; text-decoration: underline; }
-        a:hover { background: #000; color: #fff; text-decoration: none; }
-        section { margin-bottom: 30px; }
-        .dim { color: #666; }
-        code { background: #f0f0f0; padding: 2px 5px; font-size: 0.9em; }
-        pre { background: #f0f0f0; padding: 12px; overflow-x: auto; font-size: 0.85em; line-height: 1.4; }
-        hr { border: none; border-top: 1px solid #ddd; margin: 30px 0; }
-        html { scroll-behavior: smooth; }
-        section { scroll-margin-top: 20px; }
-        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9em; }
-        th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; }
-        th { background: #f7f7f7; }
-        .toc { display: none; }
-        .toc .back { display: block; margin-bottom: 0.5rem; background: #fff; }
-        .back-inline { margin-bottom: 30px; }
-        .toc-mobile { margin-bottom: 30px; }
-        .toc-mobile ul { list-style: none; padding: 0; }
-        section:target > strong { background: #000; color: #fff; }
-        @media (min-width: 1100px) {
-            .toc { display: block; position: fixed; left: calc(50% - 500px); top: 40px; width: 170px; font-size: 0.8em; line-height: 1.7; }
-            .toc ul { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
-            .toc-mobile { display: none; }
-            .back-inline { display: none; }
-        }
-        .hero { background: #000; color: #fff; padding: 1rem 1.25rem; margin-bottom: 30px; }
-        .hero pre { background: none; color: #fff; padding: 0.5rem 0; margin: 0; font-size: 0.9em; line-height: 1.5; }
-        .hero .dim2 { color: #999; font-size: 0.85em; }
-        table { border-collapse: collapse; width: 100%; font-size: 0.9em; }
-        th, td { border-bottom: 1px solid #ddd; padding: 0.4rem 0.75rem 0.4rem 0; text-align: left; vertical-align: top; }
-        th { font-weight: 400; color: #666; }
-        a:focus-visible { background: #000; color: #fff; text-decoration: none; outline: 2px solid #000; outline-offset: 2px; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>26 minutes of audio, 45 seconds, $0: fixing whisper on a colab t4 // arthiccc</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
 </head>
 <body>
 
-    <nav class="toc">
-        <a class="back" href="/posts.html">← posts</a>
-        <span class="dim">[toc]</span>
-        <ul>
-            <li>→ <a href="#symptoms">[symptom → fix]</a></li>
-            <li>→ <a href="#what-fixed-it">[the fixes]</a></li>
-            <li>→ <a href="#final-config">[final config]</a></li>
-            <li>→ <a href="#what-didnt-help">[what lost]</a></li>
-            <li>→ <a href="#how-i-compared-runs">[how i compared runs]</a></li>
-            <li>→ <a href="#numbers">[numbers]</a></li>
-            <li>→ <a href="#colab-limits">[colab limits]</a></li>
-        </ul>
-    </nav>
+<div class="top"><span><a href="/posts.html">← posts</a></span><button id="theme" type="button">gray</button></div>
 
-    <div class="back-inline">
-        <a href="/posts.html">← posts</a>
-    </div>
+<section>
+<h1>26 minutes of audio, 45 seconds, $0: fixing whisper on a colab t4</h1>
+<p class="dim">2026-11-20 · faster-whisper large-v3-turbo</p>
+</section>
 
-    <section>
-        <strong>26 minutes of audio, 45 seconds, $0: fixing whisper on a colab t4</strong>
-        <p class="dim">2026-11-20 · faster-whisper large-v3-turbo</p>
-    </section>
-
-    <div class="hero">
-        <div class="dim2">same 24 min file, same model. only the settings changed.</div>
-        <pre class="bars">
+<div class="hero">
+<div class="dim2">same 24 min file, same model. only the settings changed.</div>
+<pre class="bars">
 before   51 segs · ~1,265 words
 █████████████
 after   175 segs · ~1,924 words
 ████████████████████</pre>
-        <div class="dim2">and a 26:22 file transcribes in ~45 s on a free t4 (rtf ≈ 0.03).</div>
-    </div>
+<div class="dim2">and a 26:22 file transcribes in ~45 s on a free t4 (rtf ≈ 0.03).</div>
+</div>
 
-    <details class="toc-mobile">
-        <summary>[toc]</summary>
-        <ul>
-            <li>→ <a href="#symptoms">[symptom → fix]</a></li>
-            <li>→ <a href="#what-fixed-it">[the fixes]</a></li>
-            <li>→ <a href="#final-config">[final config]</a></li>
-            <li>→ <a href="#what-didnt-help">[what lost]</a></li>
-            <li>→ <a href="#how-i-compared-runs">[how i compared runs]</a></li>
-            <li>→ <a href="#numbers">[numbers]</a></li>
-            <li>→ <a href="#colab-limits">[colab limits]</a></li>
-        </ul>
-    </details>
+    
 
-    <section>
-        <p>I wanted one thing: paste an audio link, wait about a minute, get a clean <code>.srt</code>. For free, on a Colab T4.</p>
-        <p>Speed was never the problem. My first run on a 24 minute voice recording opened with 30 seconds of <strong>one repeated character from the wrong writing system</strong>, then mixed in random Korean, Cyrillic and Chinese, then looped "this this this this…". About a third of the speech was simply gone.</p>
-    </section>
+<section>
+<p>I wanted one thing: paste an audio link, wait about a minute, get a clean <code>.srt</code>. For free, on a Colab T4.</p>
+<p>Speed was never the problem. My first run on a 24 minute voice recording opened with 30 seconds of <strong>one repeated character from the wrong writing system</strong>, then mixed in random Korean, Cyrillic and Chinese, then looped "this this this this…". About a third of the speech was simply gone.</p>
+</section>
 
-    <section id="symptoms">
-        <strong>[symptom → fix]</strong>
-        <table>
+<section id="symptoms">
+<h2>symptom → fix</h2>
+<table>
             <tbody>
                 <tr><td>text in languages that aren't in the audio</td><td>set the language</td></tr>
                 <tr><td>one bad segment ruins every one after it</td><td>stop carrying text between segments</td></tr>
@@ -108,38 +44,38 @@ after   175 segs · ~1,924 words
                 <tr><td>whole sentences missing</td><td>level the audio first</td></tr>
                 <tr><td>"thank you" after the audio ends, loops</td><td>filter hallucinations yourself</td></tr>
             </tbody>
-        </table>
-    </section>
+</table>
+</section>
 
-    <section id="what-fixed-it">
-        <strong>[the fixes]</strong>
+<section id="what-fixed-it">
+<h2>the fixes</h2>
 
-        <p><strong>1. Set the language</strong></p>
-        <pre><code>language="en"</code></pre>
-        <p>Auto-detect only looks at the first 30 seconds. If that part is quiet or noisy, it guesses wrong, and everything after is decoded in the wrong language.</p>
+<p><strong>1. Set the language</strong></p>
+<pre><code>language="en"</code></pre>
+<p>Auto-detect only looks at the first 30 seconds. If that part is quiet or noisy, it guesses wrong, and everything after is decoded in the wrong language.</p>
 
-        <p><strong>2. Stop carrying text between segments</strong></p>
-        <pre><code>condition_on_previous_text=False</code></pre>
-        <p>With this on, one bad segment poisons the next ones. Turning it off stopped the cascade.</p>
+<p><strong>2. Stop carrying text between segments</strong></p>
+<pre><code>condition_on_previous_text=False</code></pre>
+<p>With this on, one bad segment poisons the next ones. Turning it off stopped the cascade.</p>
 
-        <p><strong>3. Loosen the VAD (don't remove it)</strong></p>
-        <pre><code>vad_filter=True,
+<p><strong>3. Loosen the VAD (don't remove it)</strong></p>
+<pre><code>vad_filter=True,
 vad_parameters=dict(threshold=0.25, speech_pad_ms=500, min_speech_duration_ms=100),</code></pre>
-        <p>The default detector treats quiet speech as silence. A lower threshold and more padding kept those words. Without VAD at all, Whisper invents text over silence.</p>
+<p>The default detector treats quiet speech as silence. A lower threshold and more padding kept those words. Without VAD at all, Whisper invents text over silence.</p>
 
-        <p><strong>4. Don't let Whisper skip "no speech" segments</strong></p>
-        <pre><code>beam_size=5,
+<p><strong>4. Don't let Whisper skip "no speech" segments</strong></p>
+<pre><code>beam_size=5,
 no_speech_threshold=None,</code></pre>
-        <p>Whisper's "no speech" guess is wrong for quiet speech. Beam size 5 costs a little speed, gains a little accuracy.</p>
+<p>Whisper's "no speech" guess is wrong for quiet speech. Beam size 5 costs a little speed, gains a little accuracy.</p>
 
-        <p><strong>5. Level the audio first</strong> <span class="dim">← the surprise</span></p>
-        <pre><code>ffmpeg -i in.m4a -vn -ac 1 -ar 16000 \
+<p><strong>5. Level the audio first</strong> <span class="dim">← the surprise</span></p>
+<pre><code>ffmpeg -i in.m4a -vn -ac 1 -ar 16000 \
   -af "highpass=f=70,dynaudnorm=f=150:g=15:p=0.9:m=20" out.wav</code></pre>
-        <p>I assumed leveling would boost noise and make things worse. The diffs said the opposite: dropped sentences came back, and the output matched my previous best run at the word level 97.5% of the time, without its junk. Cost: about 10 seconds on a 26 minute file.</p>
+<p>I assumed leveling would boost noise and make things worse. The diffs said the opposite: dropped sentences came back, and the output matched my previous best run at the word level 97.5% of the time, without its junk. Cost: about 10 seconds on a 26 minute file.</p>
 
-        <p><strong>6. A safety net for hallucinations</strong></p>
-        <p>Since step 4 turns off Whisper's own silence skipping, I filter the results myself:</p>
-        <pre><code># simplified pseudo-code of the real loop
+<p><strong>6. A safety net for hallucinations</strong></p>
+<p>Since step 4 turns off Whisper's own silence skipping, I filter the results myself:</p>
+<pre><code># simplified pseudo-code of the real loop
 for seg in segments:
     if seg.start >= info.duration:
         skip                      # starts after the audio ends
@@ -149,13 +85,13 @@ for seg in segments:
         skip                      # repetition loop
     elif seg.no_speech_prob > 0.6 and seg.avg_logprob < -1.0:
         skip                      # no speech and low confidence</code></pre>
-        <p>It prints every segment it drops, so I can check it never removes real speech. The thresholds are Whisper's own defaults, untuned.</p>
-    </section>
+<p>It prints every segment it drops, so I can check it never removes real speech. The thresholds are Whisper's own defaults, untuned.</p>
+</section>
 
-    <section id="final-config">
-        <strong>[final config]</strong>
-        <p>All of it in one call. Copy this:</p>
-        <pre><code>segments, info = model.transcribe(
+<section id="final-config">
+<h2>final config</h2>
+<p>All of it in one call. Copy this:</p>
+<pre><code>segments, info = model.transcribe(
     "out.wav",                    # leveled with the ffmpeg line above
     language="en",
     condition_on_previous_text=False,
@@ -164,26 +100,26 @@ for seg in segments:
     beam_size=5,
     no_speech_threshold=None,
 )</code></pre>
-        <p class="dim">model: faster-whisper <code>large-v3-turbo</code>, <code>float16</code>, T4. weights pulled with <code>aria2c</code> (16 connections) from <a href="https://github.com/arthiccc/whisper-models">my model repo</a> so each session starts fast. segment-level timestamps, so subtitles are long enough to read on a basic player.</p>
-    </section>
+<p class="dim">model: faster-whisper <code>large-v3-turbo</code>, <code>float16</code>, T4. weights pulled with <code>aria2c</code> (16 connections) from <a href="https://github.com/arthiccc/whisper-models">my model repo</a> so each session starts fast. segment-level timestamps, so subtitles are long enough to read on a basic player.</p>
+</section>
 
-    <section id="what-didnt-help">
-        <strong>[what lost]</strong>
-        <table>
+<section id="what-didnt-help">
+<h2>what lost</h2>
+<table>
             <tbody>
                 <tr><td><strong>tuned whisper turbo</strong></td><td><strong>✓ winner</strong></td></tr>
                 <tr><td>batched inference</td><td>✗ 54 s vs 47 s, six segments of one sound repeated 100+ times</td></tr>
                 <tr><td>qwen3-asr 1.7b + aligner</td><td>✗ beats whisper on the leaderboard, slower and not more accurate here</td></tr>
                 <tr><td>cohere transcribe</td><td>✗ no timestamps, had to fake them from VAD chunks, worse</td></tr>
             </tbody>
-        </table>
-        <p>Leaderboards are mostly clean speech. My audio isn't, and the ranking didn't carry over.</p>
-    </section>
+</table>
+<p>Leaderboards are mostly clean speech. My audio isn't, and the ranking didn't carry over.</p>
+</section>
 
-    <section id="how-i-compared-runs">
-        <strong>[how i compared runs]</strong>
-        <p>No hand-corrected transcript, so no WER. Instead I diffed the SRT files word by word:</p>
-        <pre><code>import re, difflib
+<section id="how-i-compared-runs">
+<h2>how i compared runs</h2>
+<p>No hand-corrected transcript, so no WER. Instead I diffed the SRT files word by word:</p>
+<pre><code>import re, difflib
 def words(path):
     t = open(path, encoding="utf-8").read()
     t = re.sub(r"^\d+\n.*-->.*\n", "", t, flags=re.M)
@@ -193,13 +129,13 @@ a, b = words("run_a.srt"), words("run_b.srt")
 for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
     if tag != "equal":
         print(tag, "| A:", " ".join(a[i1:i2]), "| B:", " ".join(b[j1:j2]))</code></pre>
-        <p>The big gaps jump out: a whole sentence in one file, a single word in the other. I also counted segments, loops and text after the audio ends. Rough, but it caught every serious failure.</p>
-        <p><strong>Identical settings still differ run to run</strong>, by about 2% of words (Whisper samples randomly on hard segments). One run is not a result.</p>
-    </section>
+<p>The big gaps jump out: a whole sentence in one file, a single word in the other. I also counted segments, loops and text after the audio ends. Rough, but it caught every serious failure.</p>
+<p><strong>Identical settings still differ run to run</strong>, by about 2% of words (Whisper samples randomly on hard segments). One run is not a result.</p>
+</section>
 
-    <section id="numbers">
-        <strong>[numbers]</strong>
-        <table>
+<section id="numbers">
+<h2>numbers</h2>
+<table>
             <thead>
                 <tr><th>file</th><th>audio</th><th>transcribe</th><th>prep</th><th>rtf</th></tr>
             </thead>
@@ -207,15 +143,15 @@ for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).g
                 <tr><td>A</td><td>26:22</td><td>43.8–46.9 s</td><td>~10 s</td><td>0.028–0.030</td></tr>
                 <tr><td>B</td><td>24:05</td><td>30.6 s</td><td>8.2 s</td><td>0.021</td></tr>
             </tbody>
-        </table>
-        <p class="dim">For my thesis I also compared Faster-Whisper against Wav2Vec 2.0 on a 174 second clip: close on speed (RTF 0.040 vs 0.037).</p>
-    </section>
+</table>
+<p class="dim">For my thesis I also compared Faster-Whisper against Wav2Vec 2.0 on a 174 second clip: close on speed (RTF 0.040 vs 0.037).</p>
+</section>
 
-    <section id="colab-limits">
-        <strong>[colab limits]</strong>
-        <p>Free Colab doesn't publish when the GPU quota resets. Plan for hours to about a day, disconnect when done, test on a short clip first. Backup: Kaggle, whose GPU quota is weekly and shown in your account.</p>
-        <p style="margin-top: 15px;">Got a file where this still breaks? I'd like to see it.</p>
-    </section>
+<section id="colab-limits">
+<h2>colab limits</h2>
+<p>Free Colab doesn't publish when the GPU quota resets. Plan for hours to about a day, disconnect when done, test on a short clip first. Backup: Kaggle, whose GPU quota is weekly and shown in your account.</p>
+<p style="margin-top: 15px;">Got a file where this still breaks? I'd like to see it.</p>
+</section>
 
 </body>
 </html>

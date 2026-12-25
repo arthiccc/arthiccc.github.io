@@ -1,89 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>arthiccc</title>
-    <link rel="preload" href="/fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-    <style>
-        @font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-        body { font-family: 'Geist Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace; max-width: 640px; margin: 0 auto; padding: 2rem; line-height: 1.6; background: #fff; color: #000; }
-        pre, code { font-family: inherit; }
-        .links a { display: inline-block; margin-right: 1.5rem; }
-        ul { list-style: none; padding-left: 0; }
-        a { color: #000; text-decoration: underline; }
-        a:hover { background: #000; color: #fff; text-decoration: none; }
-        section { margin-bottom: 30px; }
-        .dim { color: #666; }
-        .back-float { display: none; }
-        .back-inline { margin-bottom: 30px; }
-        @media (min-width: 1100px) {
-            .back-float { display: block; position: fixed; left: calc(50% - 500px); top: 40px; width: 170px; font-size: 0.8em; background: #fff; }
-            .back-inline { display: none; }
-        }
-        a:focus-visible { background: #000; color: #fff; text-decoration: none; outline: 2px solid #000; outline-offset: 2px; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arthiccc // arthiccc</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
 </head>
 <body>
 
-    <nav class="back-float">
-        <a href="/">← back</a>
-    </nav>
+<div class="top"><span><a href="/">← back</a></span><button id="theme" type="button">gray</button></div>
 
-    <div class="back-inline">
-        <a href="/">← back</a>
-    </div>
+<nav class="back-float">
+<a href="/">← back</a>
+</nav>
 
-    <section>
-        <strong>[faq]</strong>
-    </section>
+    
 
-    <section>
-        <strong>who is arthiccc?</strong>
-        <p>basil. backend / data engineer based in bekasi, indonesia. builds data pipelines, automation, and small client-side tools.</p>
-    </section>
+<section>
+<h1>faq</h1>
+</section>
 
-    <section>
-        <strong>what do you build?</strong>
-        <p>backend and automation work, plus a subtitle toolkit: transcribe audio on a free colab gpu, play it back in a browser. no uploads, no accounts.</p>
-    </section>
+<section>
+<h2>who is arthiccc?</h2>
+<p>basil. backend / data engineer based in bekasi, indonesia. builds data pipelines, automation, and small client-side tools.</p>
+</section>
 
-    <section>
-        <strong>what tools have you built?</strong>
-        <ul>
-            <li>→ <a href="https://arthiccc-asr-subtitle.hf.space">asr-subtitle</a>: speech to .srt, live demo</li>
-            <li>→ <a href="/gcolab-whisper.html">gcolab-whisper</a>: faster-whisper on a free colab gpu, no setup</li>
-            <li>→ <a href="/srtplayer.html">srtplayer</a>: plays audio with .srt subtitles, works locally</li>
-            <li>→ quick-translate: chrome extension, private translation with on-device ai</li>
-            <li>→ <a href="/rebuilding-ig-reels-seek.html">instagram-reels-precision-seek</a>: adds a seek bar to ig reels</li>
-        </ul>
-    </section>
+<section>
+<h2>what do you build?</h2>
+<p>backend and automation work, plus a subtitle toolkit: transcribe audio on a free colab gpu, play it back in a browser. no uploads, no accounts.</p>
+</section>
 
-    <section>
-        <strong>all open source?</strong>
-        <p>yes. projects at github.com/arthiccc</p>
-    </section>
+<section>
+<h2>what tools have you built?</h2>
+<ul>
+            <li><a href="https://arthiccc-asr-subtitle.hf.space">asr-subtitle</a>: speech to .srt, live demo</li>
+            <li><a href="/gcolab-whisper.html">gcolab-whisper</a>: faster-whisper on a free colab gpu, no setup</li>
+            <li><a href="/srtplayer.html">srtplayer</a>: plays audio with .srt subtitles, works locally</li>
+            <li>quick-translate: chrome extension, private translation with on-device ai</li>
+            <li><a href="/rebuilding-ig-reels-seek.html">instagram-reels-precision-seek</a>: adds a seek bar to ig reels</li>
+</ul>
+</section>
 
-    <section>
-        <strong>available for work?</strong>
-        <p>yes. open to backend and data engineering roles.</p>
-    </section>
+<section>
+<h2>all open source?</h2>
+<p>yes. projects at github.com/arthiccc</p>
+</section>
 
-    <section>
-        <strong>what roles fit you?</strong>
-        <p>backend engineer, data engineer, automation and pipeline work</p>
-    </section>
+<section>
+<h2>available for work?</h2>
+<p>yes. open to backend and data engineering roles.</p>
+</section>
 
-    <section>
-        <strong>how to support?</strong>
-        <p>star repos, share, report bugs, send prs</p>
-    </section>
+<section>
+<h2>what roles fit you?</h2>
+<p>backend engineer, data engineer, automation and pipeline work</p>
+</section>
 
-    <section>
-        <strong>contact</strong>
-        <p>email: <a href="mailto:muhammadantar@gmail.com">muhammadantar@gmail.com</a></p>
-        <p>github: <a href="https://github.com/arthiccc">github.com/arthiccc</a></p>
-    </section>
+<section>
+<h2>how to support?</h2>
+<p>star repos, share, report bugs, send prs</p>
+</section>
+
+<section>
+<h2>contact</h2>
+<p>email: <a href="mailto:muhammadantar@gmail.com">muhammadantar@gmail.com</a></p>
+<p>github: <a href="https://github.com/arthiccc">github.com/arthiccc</a></p>
+</section>
 
 </body>
 </html>

@@ -1,74 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>uses // arthiccc</title>
-    <meta name="description" content="the hardware and software i use. mostly old, mostly free.">
-    <link rel="preload" href="/fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-    <style>
-        @font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-        body { font-family: 'Geist Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace; max-width: 640px; margin: 0 auto; padding: 2rem; line-height: 1.6; background: #fff; color: #000; }
-        pre, code { font-family: inherit; }
-        ul { list-style: none; padding: 0; }
-        ol { padding-left: 1.5rem; }
-        a { color: #000; text-decoration: underline; }
-        a:hover { background: #000; color: #fff; text-decoration: none; }
-        section { margin-bottom: 30px; }
-        li { margin-bottom: 0.4rem; }
-        .dim { color: #666; }
-        .back-inline { margin-bottom: 30px; }
-        a:focus-visible { background: #000; color: #fff; text-decoration: none; outline: 2px solid #000; outline-offset: 2px; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uses // arthiccc</title>
+<meta name="description" content="the hardware and software i use. mostly old, mostly free.">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
 </head>
 <body>
 
-    <div class="back-inline">
-        <a href="/">← arthiccc</a>
-    </div>
+<div class="top"><span><a href="/">← arthiccc</a></span><button id="theme" type="button">gray</button></div>
 
-    <section>
-        <strong>uses</strong>
-        <p class="dim">december 2026 // mostly old, mostly free</p>
-    </section>
+<section>
+<h1>uses</h1>
+<p class="dim">december 2026 // mostly old, mostly free</p>
+</section>
 
-    <section>
-        <strong>[who are you, and what do you do?]</strong>
-        <p>basil, from bekasi. i build automation, data pipelines and subtitle tools. lately also an app about tanks.</p>
-    </section>
+<section>
+<h2>who are you, and what do you do?</h2>
+<p>basil, from bekasi. i build automation, data pipelines and subtitle tools. lately also an app about tanks.</p>
+</section>
 
-    <section>
-        <strong>[what hardware do you use?]</strong>
-        <ul>
-            <li>→ <strong>pc</strong>: i5-3570 from 2012, 8gb ddr3, r7 260x with 2gb. it had 16gb until one stick died.</li>
-            <li>→ <strong>external hdd</strong>: my games, saves and portable apps. it comes with me to the warnet.</li>
-            <li>→ <strong>warnet pc</strong>: i5-12400f, 32gb, rtx 5060. not mine, rented by the hour.</li>
-            <li>→ <strong>phone</strong>: itel s23.</li>
-        </ul>
-    </section>
+<section>
+<h2>what hardware do you use?</h2>
+<ul>
+            <li><strong>pc</strong>: i5-3570 from 2012, 8gb ddr3, r7 260x with 2gb. it had 16gb until one stick died.</li>
+            <li><strong>external hdd</strong>: my games, saves and portable apps. it comes with me to the warnet.</li>
+            <li><strong>warnet pc</strong>: i5-12400f, 32gb, rtx 5060. not mine, rented by the hour.</li>
+            <li><strong>phone</strong>: itel s23.</li>
+</ul>
+</section>
 
-    <section>
-        <strong>[and what software?]</strong>
-        <ul>
-            <li>→ <strong>windows</strong>, with <strong>everything</strong> to find files</li>
-            <li>→ <strong>claude</strong> for most of the code i ship</li>
-            <li>→ <strong>github actions</strong> to build things, so my pc doesn't have to</li>
-            <li>→ <strong>google colab</strong> + <strong>faster-whisper</strong> for <a href="/gcolab-whisper.html">subtitles</a> on a free t4</li>
-            <li>→ <strong>tailscale</strong> + <strong>rustdesk</strong> for <a href="/tailscale-rustdesk.html">remote desktop</a></li>
-            <li>→ <strong>mpv</strong> for video, <strong>brave</strong> for the web</li>
-            <li>→ <strong>n8n</strong> for workflows, <strong>postgres</strong> for data</li>
-        </ul>
-    </section>
+<section>
+<h2>and what software?</h2>
+<ul>
+            <li><strong>windows</strong>, with <strong>everything</strong> to find files</li>
+            <li><strong>claude</strong> for most of the code i ship</li>
+            <li><strong>github actions</strong> to build things, so my pc doesn't have to</li>
+            <li><strong>google colab</strong> + <strong>faster-whisper</strong> for <a href="/gcolab-whisper.html">subtitles</a> on a free t4</li>
+            <li><strong>tailscale</strong> + <strong>rustdesk</strong> for <a href="/tailscale-rustdesk.html">remote desktop</a></li>
+            <li><strong>mpv</strong> for video, <strong>brave</strong> for the web</li>
+            <li><strong>n8n</strong> for workflows, <strong>postgres</strong> for data</li>
+</ul>
+</section>
 
-    <section>
-        <strong>[what would be your dream setup?]</strong>
-        <p>the warnet pc, at home. i5-12400, 32gb ddr4, something like an rtx 4060, all second hand.</p>
-        <p>before that, a second ssd.</p>
-    </section>
+<section>
+<h2>what would be your dream setup?</h2>
+<p>the warnet pc, at home. i5-12400, 32gb ddr4, something like an rtx 4060, all second hand.</p>
+<p>before that, a second ssd.</p>
+</section>
 
-    <section class="dim">
-        <small>questions borrowed from <a href="https://usesthis.com/">uses this</a>. what i'm doing with it is on <a href="/now.html">now</a>.</small>
-    </section>
+<section class="dim">
+<small>questions borrowed from <a href="https://usesthis.com/">uses this</a>. what i'm doing with it is on <a href="/now.html">now</a>.</small>
+</section>
 
 </body>
 </html>

@@ -1,0 +1,81 @@
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('fonts/PlusJakartaSans.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('fonts/PlusJakartaSans-Italic.woff2') format('woff2'); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('fonts/GeistMono-Regular.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Reenie Beanie'; src: url('fonts/ReenieBeanie.woff2') format('woff2'); font-display: swap; }
+
+:root { color-scheme: light; --bg: #c4c0b6; --fg: #23221e; --dim: #4b4840; --soft: #b6b2a7; --line: #9b978b; }
+:root.gray { --bg: #b3b3af; --fg: #1f1f1e; --dim: #434341; --soft: #a5a5a1; --line: #8c8c88; }
+
+* { box-sizing: border-box; }
+body { max-width: 38rem; margin: 0 auto; padding: 3rem 1.5rem 5rem; font: 1.0625rem/1.7 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--fg); overflow-wrap: break-word; word-spacing: 0.05em; }
+a { color: inherit; text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 0.25rem; }
+h2 { font-size: 1.0625rem; margin: 2.5rem 0 0.5rem; }
+p { margin: 0 0 1.1rem; }
+ul { list-style: none; padding: 0; margin: 0 0 1.1rem; }
+li { margin: 0.35rem 0; }
+img { display: block; width: 100%; height: auto; margin: 1.5rem 0 0.5rem; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+.dim { color: var(--dim); }
+.top { display: flex; justify-content: space-between; margin-bottom: 2.5rem; }
+.links a { margin-right: 1.1rem; }
+#theme { font: inherit; color: var(--dim); background: none; border: 0; padding: 0; cursor: pointer; }
+#theme:hover { color: var(--fg); }
+
+/* code, and things that have to line up */
+pre, code { font-family: 'Geist Mono', monospace; font-size: 0.86em; background: var(--soft); }
+code { padding: 0.1em 0.35em; }
+pre { word-spacing: 0; padding: 0.9rem 1rem; overflow-x: auto; line-height: 1.55; margin: 0 0 1.1rem; }
+pre code { font-size: 1em; padding: 0; }
+.hero, .billing, .nb { background: var(--soft); padding: 0.9rem 1rem; margin: 1.5rem 0; }
+.hero pre { padding: 0; margin: 0; }
+.hero p { margin: 0.5rem 0 0; font-size: 0.9em; }
+.billing .row { display: flex; justify-content: space-between; }
+.nb .cell { padding: 0.35rem 0; }
+.chat { border-left: 3px solid var(--line); padding-left: 1rem; margin: 1rem 0; }
+.chat p { margin: 0.2rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9em; margin: 0 0 1.1rem; }
+th, td { border-bottom: 1px solid var(--line); padding: 0.4rem 0.75rem 0.4rem 0; text-align: left; vertical-align: top; }
+th { font-weight: 400; color: var(--dim); }
+
+/* handwriting: names and titles only, never the reading text */
+h1, .home h2, .hand { font-family: 'Reenie Beanie', cursive; font-weight: 400; word-spacing: 0; }
+h1 { font-size: 3rem; line-height: 0.95; margin-bottom: 0.5rem; }
+
+/* front page: off balance on purpose */
+.home { max-width: 60rem; min-height: 100vh; padding-block: 1.25rem; display: flex; flex-direction: column; justify-content: center; }
+.home svg { fill: var(--fg); overflow: visible; }
+.home .top { align-items: baseline; margin: 0; }
+.home h1 { font-size: 5.6rem; line-height: 0.8; margin: 0 0 0 -0.2rem; transform: rotate(-3deg); transform-origin: left bottom; }
+.under { width: 15.5rem; height: 0.9rem; margin: 0.3rem 0 1rem 0.6rem; transform: rotate(-1.5deg); }
+.intro { max-width: 34rem; font-size: 1.15rem; margin: 0 0 1.1rem 1.4rem; }
+del { position: relative; text-decoration: none; }
+.strike { position: absolute; left: -3%; top: 32%; width: 106%; height: 0.75em; }
+.home .links { margin: 0 0 0 2.6rem; }
+.home .links a { margin-right: 1.4rem; }
+.ring { position: relative; text-decoration: none; font-weight: 600; }
+.circle { position: absolute; left: -0.9rem; top: -0.45rem; width: calc(100% + 1.8rem); height: calc(100% + 0.95rem); transform: rotate(-3deg); }
+.note { display: block; width: max-content; margin: 0.25rem 0 0 0.9rem; font-size: 1.7rem; line-height: 1; transform: rotate(3deg); }
+.arrow { width: 2.6rem; height: 1.6rem; transform: scaleX(-1) rotate(-8deg); vertical-align: middle; }
+.cols { display: grid; grid-template-columns: 1.5fr 1fr; gap: 0 4.5rem; margin-top: 0; }
+.home h2 { font-size: 2.3rem; line-height: 1; margin: 1.2rem 0 0.5rem; transform: rotate(-1.6deg); transform-origin: left; }
+.low { padding-top: 3.2rem; }
+.low h2 { transform: rotate(2.2deg); margin-left: -0.6rem; }
+.cols li { margin: 0.65rem 0; line-height: 1.45; }
+.cols li:nth-child(2) { margin-left: 0.7rem; }
+.cols li:nth-child(4) { margin-left: 0.3rem; }
+.cols .dim { font-size: 0.94em; }
+.cols span.dim { display: block; }
+.low .small { margin: 1.4rem 0 0 1.2rem; }
+@media (max-width: 700px) {
+  .home { justify-content: flex-start; min-height: 0; }
+  .home h1 { font-size: 4.6rem; }
+  .under { width: 12.5rem; }
+  .intro { margin-left: 0.4rem; }
+  .home .links { margin-left: 1.1rem; }
+  .home .links a { margin-right: 1rem; }
+  .note { display: block; margin: 0.3rem 0 0 0.6rem; }
+  .cols { grid-template-columns: 1fr; }
+  .low { padding: 0.6rem 0 0 0.8rem; }
+}

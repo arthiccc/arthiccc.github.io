@@ -1,165 +1,56 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>sistem informasi gunadarma — lulus 2026, ipk 3.7 — arthiccc</title>
-    <meta name="description" content="S1 Sistem Informasi Universitas Gunadarma Depok, lulus 2026 IPK 3.7. Matkul yang kepake, yang kurang, dan skripsi Faster-Whisper untuk subtitle otomatis.">
-    <link rel="preload" href="/fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-    <style>
-        @font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-        body { font-family: 'Geist Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace; max-width: 640px; margin: 0 auto; padding: 2rem; line-height: 1.6; background: #fff; color: #000; }
-        pre, code { font-family: inherit; }
-        .links a { display: inline-block; margin-right: 1.5rem; }
-        ul { list-style: none; padding-left: 0; }
-        a { color: #000; text-decoration: underline; }
-        a:hover { background: #000; color: #fff; text-decoration: none; }
-        section { margin-bottom: 30px; }
-        .dim { color: #666; }
-        code { background: #f0f0f0; padding: 2px 5px; font-size: 0.9em; }
-        pre { background: #f0f0f0; padding: 12px; overflow-x: auto; font-size: 0.85em; line-height: 1.4; }
-        hr { border: none; border-top: 1px solid #ddd; margin: 30px 0; }
-        ul { list-style: none; padding: 0; }
-        html { scroll-behavior: smooth; }
-        section { scroll-margin-top: 20px; }
-        .toc { display: none; }
-        .toc .back { display: block; margin-bottom: 0.5rem; background: #fff; }
-        .back-inline { margin-bottom: 30px; }
-        .toc-mobile { margin-bottom: 30px; }
-        section:target > strong { background: #000; color: #fff; }
-        @media (min-width: 1100px) {
-            .toc { display: block; position: fixed; left: calc(50% - 500px); top: 40px; width: 170px; font-size: 0.8em; line-height: 1.7; }
-            .toc ul { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
-            .toc-mobile { display: none; }
-            .back-inline { display: none; }
-        }
-        a:focus-visible { background: #000; color: #fff; text-decoration: none; outline: 2px solid #000; outline-offset: 2px; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistem Informasi Gunadarma: Apa yang Kepake? // arthiccc</title>
+<meta name="description" content="S1 Sistem Informasi Universitas Gunadarma Depok, lulus 2026, IPK 3.7. Matkul mana yang beneran kepake di kerjaan, apa yang kurang, dan skripsi Faster-Whisper.">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
 </head>
 <body>
 
-    <nav class="toc">
-        <a class="back" href="/posts.html">← posts</a>
-        <span class="dim">[toc]</span>
-        <ul>
-            <li>→ <a href="#tentang">[tentang]</a></li>
-            <li>→ <a href="#kenapa-si">[kenapa SI]</a></li>
-            <li>→ <a href="#matkul-yang-kepake">[matkul yang kepake]</a></li>
-            <li>→ <a href="#yang-kurang">[yang kampus kurang ajarin]</a></li>
-            <li>→ <a href="#skripsi">[skripsi]</a></li>
-            <li>→ <a href="#angka">[angka]</a></li>
-            <li>→ <a href="#buat-maba">[buat yang mau masuk]</a></li>
-        </ul>
-    </nav>
+<div class="top"><span><a href="/posts.html">← posts</a></span><button id="theme" type="button">gray</button></div>
 
-    <div class="back-inline">
-        <a href="/posts.html">← posts</a>
-    </div>
+<section>
+<h1>Sistem Informasi Gunadarma: Apa yang Kepake?</h1>
+<p class="dim">September 2026, ditulis ulang Desember 2026</p>
+</section>
 
-    <section>
-        <strong>sistem informasi gunadarma — lulus 2026, ipk 3.7</strong>
-        <p class="dim">2026 // depok, id // bahasa indonesia</p>
-    </section>
+<section class="essay">
+<p>Waktu masih kuliah, lo nggak bisa tahu matkul mana yang bakal kepake. Semuanya kelihatan sama di KRS. Baru setelah lulus dan kerja, kelihatan mana yang nempel.</p>
+<p>Gue lulus S1 Sistem Informasi Gunadarma, Depok, tahun 2026. Delapan semester, IPK 3.7, puluhan matkul. Sekarang gue freelance, bikin pipeline dan automation. Jadi gue bisa lihat ke belakang dan nanya: dari semua itu, apa yang beneran gue pakai?</p>
+<p>Yang paling jelas basis data. Itu fondasi semua kerjaan gue sekarang. Tiap kali gue bikin schema buat data marketplace, yang gue pakai ya normalisasi dan SQL dari situ.</p>
+<p>Yang lebih menarik justru matkul yang kedengarannya cuma teori. Analisis dan perancangan sistem, misalnya. Isinya gambar diagram sebelum ngoding. Tapi waktu gue bikin <a href="/audit-pipeline.html">audit pipeline</a> dengan 6 agent, yang gue lakuin pada dasarnya itu: gambar dulu data mengalir ke mana, tentuin di mana dicek, baru bikin.</p>
+<p>Interaksi manusia dan komputer juga begitu. Kalau diringkas, isinya satu kalimat: jangan nyusahin user. Gara-gara itu <a href="/srtplayer.html">srtplayer</a> cuma satu file, jalan offline, tanpa upload.</p>
+<p>Polanya sama. Yang nempel itu cara mikirnya. Tools-nya hampir semua gue pelajari di luar.</p>
+<p>Dan yang di luar itu banyak. Git yang bener, bukan save-as-final.zip. Docker, Linux server, nginx, GitHub Actions. Cara baca dokumentasi API. Cara debug pipeline yang datanya kotor, karena data di dunia nyata nggak serapi data di soal. Kampus ngasih fondasi. Sisanya dari magang dan proyek sendiri.</p>
+<p>Apa itu berarti kampusnya gagal? Menurut gue nggak. Tools ganti terus. Kalau kampus harus milih satu, mending yang nggak cepat basi. Yang salah itu kalau lo ngira fondasi doang udah cukup.</p>
+<p>Orang sering nanya kenapa SI, bukan informatika. Alasan gue simpel: gue mau yang di tengah. Di SI lo dapat akuntansi dan manajemen di satu sisi, algoritma dan basis data di sisi lain. Kedengarannya setengah-setengah. Tapi buat dashboard keuangan atau audit COGS, lo butuh dua-duanya. Kalau lo mau teori komputer yang dalam, ambil informatika. Kalau lo mau bangun sistem yang dipakai orang bisnis, SI cukup.</p>
+<p>Tempat semuanya ketemu itu skripsi. Punya gue soal subtitle otomatis. Masalahnya nyata: transkripsi manual 1 jam audio bisa makan 4 sampai 6 jam, dan jasa profesional 50 sampai 150 ribu per jam audio. Gue pakai Faster-Whisper di GPU gratisan Google Colab. Tiga menit audio kelar dalam waktu kurang dari semenit, dan biaya compute-nya nol.</p>
+<p>Di situ statistika tiba-tiba ada gunanya. Gue harus bandingin dua model, dan angkanya jauh: wav2vec 2.0 salah 22 sampai 67% karakter, Whisper 6 sampai 17%. Tanpa ngerti cara ngukurnya, gue cuma bisa bilang "kayaknya lebih bagus".</p>
+<p>Skripsi itu nggak berhenti jadi PDF. Dia jadi <a href="/gcolab-whisper.html">gcolab-whisper</a> dan srtplayer, dua hal yang masih ada sampai sekarang. Kalau gue boleh ngasih satu saran buat yang mau masuk, itu: kerjain sesuatu yang bakal tetap lo simpan setelah dinilai.</p>
+<p>Mulainya bisa kecil. Simpan tugas basis data dan PBO di GitHub dari semester 3. Ambil data mining kalau ada pilihan, karena itu jembatan ke kerjaan data dan AI. Lalu sebelum skripsi, bikin satu proyek utuh dari awal sampai akhir. Transkrip audio, simpan ke database, tampilkan di web. Habis itu skripsi lo jadi gampang, karena lo udah pernah.</p>
+</section>
 
-    <section class="links">
-        <a href="/gcolab-whisper.html">gcolab-whisper</a>
-        <a href="/srtplayer.html">srtplayer</a>
-        <a href="/audit-pipeline.html">audit-pipeline</a>
-        <a href="https://github.com/arthiccc/gcolab-whisper">github repo skripsi</a>
-    </section>
+<hr>
 
-
-    <details class="toc-mobile">
-        <summary>[toc]</summary>
-        <ul>
-            <li>→ <a href="#tentang">[tentang]</a></li>
-            <li>→ <a href="#kenapa-si">[kenapa SI]</a></li>
-            <li>→ <a href="#matkul-yang-kepake">[matkul yang kepake]</a></li>
-            <li>→ <a href="#yang-kurang">[yang kampus kurang ajarin]</a></li>
-            <li>→ <a href="#skripsi">[skripsi]</a></li>
-            <li>→ <a href="#angka">[angka]</a></li>
-            <li>→ <a href="#buat-maba">[buat yang mau masuk]</a></li>
-        </ul>
-    </details>
-
-    <section id="tentang">
-        <strong>[tentang]</strong>
-        <p>s1 sistem informasi, universitas gunadarma depok. lulus 2026, ipk 3.7.</p>
-        <p>skripsi tentang automatic speech recognition untuk subtitle otomatis. sekarang freelance sebagai automation &amp; AI engineer, bangun pipeline dan AI automation.</p>
-    </section>
-
-    <section id="kenapa-si">
-        <strong>[kenapa SI, bukan informatika]</strong>
-        <p>alasan simpel: gue mau yang di tengah. ngerti coding, tapi juga ngerti kenapa sistem itu dibangun.</p>
-        <p>di SI gunadarma lo dapat dua sisi: akuntansi 1-2 + manajemen & SIM 1-2 di satu sisi, algoritma + struktur data + basis data di sisi lain. buat kerjaan sekarang (dashboard keuangan, audit COGS, pipeline marketplace) kombinasi itu kepake banget.</p>
-        <p>kalau mau murni teori komputer dalam, informatika lebih cocok. kalau mau bangun sistem yang dipakai orang bisnis, SI cukup.</p>
-    </section>
-
-    <section id="matkul-yang-kepake">
-        <strong>[matkul yang kepake]</strong>
-        <p>dari puluhan matkul 8 semester, yang beneran nyambung ke kerjaan:</p>
-        <ul>
-            <li>→ sistem basis data 1-2 // fondasi semua kerjaan gue sekarang. supabase, postgres, schema marketplace di epoxy-dashboard. normalisasi dan SQL dari sini.</li>
-            <li>→ analisis & perancangan SI + pengembangan SI // cara mikir sebelum coding. audit-pipeline 6-agent itu pada dasarnya DFD + validasi yang digambar dulu.</li>
-            <li>→ interaksi manusia & komputer // alasan srtplayer dibikin 1 file, offline, tanpa upload. jangan nyusahin user.</li>
-            <li>→ statistika 1-2 + konsep data mining // bekal buat evaluasi skripsi: bandingin CER wav2vec 2.0 (22-67%) vs whisper (6-17%), ngerti RTF.</li>
-            <li>→ pemrograman berorientasi objek + pemrograman berbasis web // modal nekat ke react + netlify (johari report, epoxy-dashboard).</li>
-            <li>→ struktur & organisasi data 1-2 + graf & analisis algoritma // kepake pas optimasi, walau di kampus cuma di atas kertas.</li>
-            <li>→ keamanan komputer + jaringan komputer // bekal setup tailscale + rustdesk p2p, ngerti kenapa relay publik lemot.</li>
-        </ul>
-        <p class="dim">// lengkapnya: pengantar teknologi SI, konsep SI, algoritma 1-2, matematika dasar/lanjut, matematika SI 1-2, sistem operasi, SIA, SPK, sistem terdistribusi, testing & implementasi sistem, pengelolaan proyek SI, etika & profesi.</p>
-    </section>
-
-    <section id="yang-kurang">
-        <strong>[yang kampus kurang ajarin]</strong>
-        <p>jujur aja, ini yang harus gue tutup sendiri di luar kampus:</p>
-        <ul>
-            <li>→ git yang bener, bukan cuma save-as-final.zip</li>
-            <li>→ docker, linux server, nginx, github actions</li>
-            <li>→ cloud gratisan: colab T4, supabase, netlify/cloudflare</li>
-            <li>→ cara baca dokumentasi + API (claude api, lynk.id, dsb)</li>
-            <li>→ debugging pipeline yang datanya kotor</li>
-        </ul>
-        <p>kampus ngasih fondasi. produksi diajarin magang + proyek sendiri.</p>
-    </section>
-
-    <section id="skripsi">
-        <strong>[skripsi]</strong>
-        <p>judul: implementasi automatic speech recognition (ASR) menggunakan model faster-whisper untuk pembuatan subtitle otomatis.</p>
-        <p>masalahnya nyata: transkripsi manual 1 jam audio bisa makan 4-6 jam. jasa profesional 50-150rb per jam audio. capek + mahal + gak konsisten.</p>
-        <pre>model   → large-v3-turbo (faster-whisper)
-compute → google colab, Tesla T4 gratis, float16
-input   → .mp3 .m4a .wav .flac .aac
-output  → .srt + timestamp
-hasil   → RTF ~0.23 (3 menit audio, kelar < 1 menit)
-uji     → pidato bahasa indonesia (nadiem makarim)</pre>
-        <p>kenapa faster-whisper, bukan whisper biasa: 4x lebih cepat, hemat memori ~50%, hasil setara. beam_size=5 buat akurasi.</p>
-        <p>skripsi ini yang jadi <a href="/gcolab-whisper.html">gcolab-whisper</a> + <a href="/srtplayer.html">srtplayer</a>. transcribe di colab, playback lokal. tanpa bayar GPU, tanpa upload ke server orang.</p>
-    </section>
-
-    <section id="angka">
-        <strong>[angka]</strong>
-        <ul>
-            <li>→ 8 semester, gunadarma depok</li>
-            <li>→ ipk 3.7</li>
-            <li>→ 1 skripsi, 1 model (large-v3-turbo)</li>
-            <li>→ RTF 0.23 di GPU gratisan</li>
-            <li>→ $0 biaya compute</li>
-        </ul>
-    </section>
-
-    <section id="buat-maba">
-        <strong>[buat yang mau masuk SI gunadarma]</strong>
-        <ul>
-            <li>1. jangan cuma kejar nilai. simpan semua tugas basis data + PBO di github dari semester 3.</li>
-            <li>2. ambil konsep data mining + basis data lanjut kalau ada pilihan. itu jembatan ke kerjaan data/AI.</li>
-            <li>3. kerjain 1 proyek end-to-end sebelum skripsi. misal: transcribe → simpan DB → tampilkan di web. skripsi lo jadi gampang.</li>
-        </ul>
-    </section>
-
-    <section class="dim">
-        <small>Last updated: september 2026</small>
-    </section>
+<section class="essay notes">
+<p class="dim">Matkul lain yang kepake: statistika dan data mining buat evaluasi model, PBO dan pemrograman web buat React, struktur data dan graf pas optimasi, keamanan dan jaringan komputer buat <a href="/tailscale-rustdesk.html">setup Tailscale + RustDesk</a>.</p>
+<p class="dim">Skripsinya, buat yang nyari detail:</p>
+<pre>judul   implementasi automatic speech
+        recognition (ASR) menggunakan
+        model faster-whisper untuk
+        pembuatan subtitle otomatis
+model   large-v3-turbo, beam_size=5
+compute google colab, tesla T4, float16
+input   .mp3 .m4a .wav .flac .aac
+output  .srt + timestamp
+hasil   RTF ~0.23
+uji     pidato bahasa indonesia
+        (nadiem makarim)</pre>
+<p class="dim">Kenapa Faster-Whisper, bukan Whisper biasa: 4x lebih cepat, memori hemat sekitar 50%, hasil setara. <a href="https://github.com/arthiccc/gcolab-whisper">Repo-nya di sini</a>.</p>
+</section>
 
 </body>
 </html>
