@@ -52,7 +52,7 @@
 
     <section>
         <strong>Where Is Orin's Dagger?</strong>
-        <p class="dim">December 2026</p>
+        <p class="dim">December 2026, updated December 25</p>
     </section>
 
     <section class="essay">
@@ -68,14 +68,16 @@
         <p class="dim">An item page. "Where to get it" is the part that took the work.</p>
         <p>Conversations were the clearest case. I'd asked for the best outcome of every conversation, and the first version had it all: every line, every choice, every result. I looked at it and typed "convo like that doesnt seems understandable."</p>
         <p>Nothing was missing from it. That was the problem. The game stores a conversation as a web of pieces pointing at each other, and the app was showing me the web. So it was redone to read like a script. Who's talking, where they are, what you can answer, who likes it, and what happens if you fail the roll.</p>
-        <img src="https://raw.githubusercontent.com/arthiccc/bg3/main/docs/quest.png" alt="a quest page" loading="lazy">
-        <p class="dim">A quest page now, with spoilers turned on. They start hidden, because knowing isn't always what you want either.</p>
+        <img src="https://raw.githubusercontent.com/arthiccc/bg3/main/docs/quest-page.png" alt="a quest page with its steps, endings, conversations and people on one screen" loading="lazy">
+        <p class="dim">A quest page now. The best outcome and the endings stay shut until you click, because knowing isn't always what you want either.</p>
         <p>Once it read like a script, I wanted to hear it. The recordings are in the folder too, so each line got a play button. Then came the game's own maps, which are stored cut up into little squares and had to be put back together.</p>
-        <p>There are places where the files don't have the answer at all. Some things in the game run on a timer, and if you wait too long, you lose them. I couldn't get those from the files, so they come from the <a href="https://bg3.wiki/wiki/Time-sensitive_activities">wiki</a>, and the readme says so. Somebody played the game and wrote it down. For some questions that's still the best source.</p>
-        <p>The readme also has a list of what the app doesn't know. Some items have no source. Some endings don't show what causes them. Acts 2 and 3 don't have recommended endings yet. I'd rather have a list like that than an app that sounds sure.</p>
-        <p>As with the last one, I didn't write the code. Claude did, a bit over 9,000 lines of Rust. I sent it the files it asked for, used the result, and said what was wrong with it. By 7:31 that evening it had maps, quests, voices, a build for each companion, and a shopping list for each act.</p>
+        <p>The next day was more of the same. Names in a quest became links, so a place opens the map and a person shows who they're related to. Then I told it "less scrolling the better." Every page had been one narrow strip with empty space beside it. Now a quest mostly fits on one screen. No new information, just less work to get to it.</p>
+        <p>Some things in the game run on a timer, and if you wait too long, you lose them. I thought the files didn't have those, so the first version took them from the <a href="https://bg3.wiki/wiki/Time-sensitive_activities">wiki</a> and said so. Then I asked Claude if it had checked them against the game. Only some, it turned out. So it went through the scripts, and 32 of the 42 were in there. Several of the warnings had been wrong or incomplete.</p>
+        <p>The other 10 it couldn't find, so the app says next to each one that it's only from the wiki. Somebody played the game and wrote it down. For some questions that's still the best source.</p>
+        <p>The readme has a list of what the app doesn't know. Some items have no source. Some endings don't show what causes them. Acts 2 and 3 don't have recommended endings yet. I'd rather have a list like that than an app that sounds sure.</p>
+        <p>As with the last one, I didn't write the code. Claude did, about 13,400 lines of Rust by now. I sent it the files it asked for, used the result, and said what was wrong with it. By 7:31 on the first evening it had maps, quests, voices, a build for each companion, and a shopping list for each act.</p>
         <p>That sounds like the impressive part, but I think it's the less interesting one. Getting the data out is becoming easy. What stayed hard was noticing that a correct page was no use to anyone. A program can't see that from the inside. By its own standards the dagger page was perfect.</p>
-        <p>The last thing I asked for was a logo. The first was a neat red and gold die. I wanted one that looked like a person drew it fast with a marker, so I got two to pick from, another die and a dagger. Claude recommended the die, and its reason was good: it's easier to recognize when it's tiny.</p>
+        <p>Somewhere in there I asked for a logo. The first was a neat red and gold die. I wanted one that looked like a person drew it fast with a marker, so I got two to pick from, another die and a dagger. Claude recommended the die, and its reason was good: it's easier to recognize when it's tiny.</p>
         <p>I picked the dagger.</p>
     </section>
 
