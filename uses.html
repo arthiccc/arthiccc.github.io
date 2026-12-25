@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>uses // arthiccc</title>
-<meta name="description" content="the hardware and software i use. mostly old, mostly free.">
+<title>What I Use // arthiccc</title>
+<meta name="description" content="My computer is from 2012, so most of what I use isn't on it.">
 <link rel="stylesheet" href="/style.css">
 <script src="/theme.js"></script>
 </head>
@@ -12,48 +12,30 @@
 
 <div class="top"><span><a href="/">← arthiccc</a></span><button id="theme" type="button">gray</button></div>
 
-<section>
-<h1>uses</h1>
-<p class="dim">december 2026 // mostly old, mostly free</p>
-</section>
+<h1>What I Use</h1>
+<p class="dim">December 2026</p>
 
-<section>
-<h2>who are you, and what do you do?</h2>
-<p>basil, from bekasi. i build automation, data pipelines and subtitle tools. lately also an app about tanks.</p>
-</section>
+<p>My computer is from 2012. It has an i5-3570, a graphics card with 2GB of memory, and 8GB of RAM. It had 16GB until one of the sticks died.</p>
 
-<section>
-<h2>what hardware do you use?</h2>
-<ul>
-            <li><strong>pc</strong>: i5-3570 from 2012, 8gb ddr3, r7 260x with 2gb. it had 16gb until one stick died.</li>
-            <li><strong>external hdd</strong>: my games, saves and portable apps. it comes with me to the warnet.</li>
-            <li><strong>warnet pc</strong>: i5-12400f, 32gb, rtx 5060. not mine, rented by the hour.</li>
-            <li><strong>phone</strong>: itel s23.</li>
-</ul>
-</section>
+<p>You'd expect that to limit what I can make. Mostly it has changed where I make it. When your machine is too weak for a job, you have to ask whether the job needs to happen on your machine, and usually it doesn't.</p>
 
-<section>
-<h2>and what software?</h2>
-<ul>
-            <li><strong>windows</strong>, with <strong>everything</strong> to find files</li>
-            <li><strong>claude</strong> for most of the code i ship</li>
-            <li><strong>github actions</strong> to build things, so my pc doesn't have to</li>
-            <li><strong>google colab</strong> + <strong>faster-whisper</strong> for <a href="/gcolab-whisper.html">subtitles</a> on a free t4</li>
-            <li><strong>tailscale</strong> + <strong>rustdesk</strong> for <a href="/tailscale-rustdesk.html">remote desktop</a></li>
-            <li><strong>mpv</strong> for video, <strong>brave</strong> for the web</li>
-            <li><strong>n8n</strong> for workflows, <strong>postgres</strong> for data</li>
-</ul>
-</section>
+<p>Whisper wants a real GPU, so my <a href="/gcolab-whisper.html">subtitles</a> get made on Google Colab, which lends you one for free. My apps are written in Rust, which is heavy to compile, so GitHub Actions builds them and I download the result. If the computer I need is in another place, I get to it with <a href="/tailscale-rustdesk.html">Tailscale and RustDesk</a>.</p>
 
-<section>
-<h2>what would be your dream setup?</h2>
-<p>the warnet pc, at home. i5-12400, 32gb ddr4, something like an rtx 4060, all second hand.</p>
-<p>before that, a second ssd.</p>
-</section>
+<p>Games work the same way. On weekends I go to a <a href="/warnet-diaries.html">warnet</a> and rent an i5-12400F and an RTX 5060 by the hour. My games and saves are on an external hard drive that comes with me.</p>
 
-<section class="dim">
-<small>questions borrowed from <a href="https://usesthis.com/">uses this</a>. what i'm doing with it is on <a href="/now.html">now</a>.</small>
-</section>
+<p>So the list of things I own is short, and the list of things I use isn't.</p>
+
+<p>Claude looks like one more item on that list, since it writes most of the code I ship. But it's different from the others. A borrowed GPU does exactly what you tell it to. Claude can be wrong, and sound sure about it. So there's a part I can't hand over, which is deciding what to build and noticing when it's wrong.</p>
+
+<p>What stays on the PC is small. It runs Windows, with Everything to find files, mpv for video and Brave for the web. On a computer this old you learn quickly which programs are heavy. For work I use n8n for workflows and Postgres for data. My phone is an itel S23.</p>
+
+<p>I don't want to make this sound like a virtue. A better computer would be better. The one I want is more or less the one at the warnet, bought second hand: an i5-12400, 32GB of RAM, something like an RTX 4060. Before that I need a second SSD, which is less exciting and more useful.</p>
+
+<p>But if this one had been fast enough, I'd have run everything on it, and I doubt I'd have learned how much of it could run somewhere else.</p>
+
+<hr>
+
+<p class="dim">The idea of a page like this comes from <a href="https://usesthis.com/">Uses This</a>. What I'm doing with all of it is on <a href="/now.html">now</a>.</p>
 
 </body>
 </html>
