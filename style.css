@@ -10,6 +10,7 @@
 body { max-width: 38rem; margin: 0 auto; padding: 3rem 1.5rem 5rem; font: 1.0625rem/1.7 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--fg); overflow-wrap: break-word; word-spacing: 0.05em; }
 a { color: inherit; text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
+a, #theme { transition: text-decoration-thickness 0.2s, text-underline-offset 0.2s, color 0.2s; }
 h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 0.25rem; }
 h2 { font-size: 1.0625rem; margin: 2.5rem 0 0.5rem; }
 p { margin: 0 0 1.1rem; }
@@ -78,4 +79,49 @@ del { position: relative; text-decoration: none; }
   .note { display: block; margin: 0.3rem 0 0 0.6rem; }
   .cols { grid-template-columns: 1fr; }
   .low { padding: 0.6rem 0 0 0.8rem; }
+}
+
+/* motion: see motion.js */
+.lifted { position: fixed; z-index: 1; margin: 0; white-space: nowrap; animation: lift 0.32s cubic-bezier(0.3, 0, 0.1, 1) both; }
+.lifted svg { fill: currentColor; overflow: visible; }
+@keyframes lift { to { transform: translateY(-0.3em) scale(1.18); } }
+body { transition: opacity 0.2s; }
+.left body { opacity: 0; }
+.fades body { animation: vt-in 0.3s ease; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @view-transition { navigation: auto; }
+  h1 { width: fit-content; }
+  #theme { view-transition-name: theme; }
+  ::view-transition { background: var(--bg); }
+  ::view-transition-image-pair(*) { isolation: auto; }
+  ::view-transition-old(*), ::view-transition-new(*) { mix-blend-mode: normal; }
+  ::view-transition-group(*) { animation-duration: 0.5s; animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
+  ::view-transition-old(root) { animation: vt-out 0.16s ease both; }
+  ::view-transition-new(root) { animation: vt-in 0.35s 0.15s ease both; }
+  ::view-transition-old(arriving), ::view-transition-new(arriving), ::view-transition-old(leaving), ::view-transition-new(leaving) { width: 100%; height: auto; }
+  ::view-transition-old(arriving), ::view-transition-old(leaving) { animation: vt-out 0.25s ease both; }
+  ::view-transition-new(arriving), ::view-transition-new(leaving) { animation: vt-in 0.3s 0.1s ease both; }
+  ::view-transition-group(arriving) { z-index: 1; }
+
+  /* paper / gray */
+  .spreading #theme { view-transition-name: none; }
+  .spreading::view-transition-old(root) { animation: none; }
+  .spreading::view-transition-new(root) { animation: none; }
+
+  /* to and from srtplayer, which is white and has its own copy of these names */
+  .app .vt-title { display: inline-block; view-transition-name: title; }
+  .app .vt-tag { width: fit-content; view-transition-name: tag; }
+  .app .vt-player { view-transition-name: player; }
+  .app::view-transition { animation: vt-paper 0.75s ease both; }
+  @keyframes vt-paper { from { background: #fff; } }
+  .app::view-transition-old(root) { animation-duration: 0.22s; }
+  .app::view-transition-new(root) { animation: vt-in 0.45s 0.3s ease both; }
+  .app::view-transition-group(*) { animation-duration: 0.65s; }
+  ::view-transition-old(title), ::view-transition-new(title), ::view-transition-old(tag), ::view-transition-new(tag) { width: auto; height: 100%; }
+  ::view-transition-old(title), ::view-transition-old(tag), ::view-transition-old(player) { animation: vt-out 0.35s ease both; }
+  ::view-transition-new(title), ::view-transition-new(tag), ::view-transition-new(player) { animation: vt-in 0.35s 0.08s ease both; }
 }
