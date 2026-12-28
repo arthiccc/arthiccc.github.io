@@ -11,12 +11,12 @@
       label();
     }
     b.onclick = function () { window.spread ? spread(b, change) : change(); };
-    // a page kept by the back button may still have the old color
-    addEventListener('pageshow', function (e) {
-      if (!e.persisted) return;
+    // a page kept by the back button may have the old color
+    function sync() {
       try { root.classList.toggle('gray', localStorage.theme === 'gray'); } catch (x) {}
       label();
-    });
+    }
+    addEventListener('pageshow', function (e) { if (e.persisted) sync(); });
     label();
   });
 })();

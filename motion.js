@@ -111,11 +111,43 @@
     t.finished.then(done, done);
   };
 
-  /* fetch the next page as soon as it's pointed at, so there's no pause before it moves */
-  if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
-    var s = document.createElement('script');
-    s.type = 'speculationrules';
-    s.textContent = JSON.stringify({ prefetch: [{ where: { or: [{ href_matches: '/' }, { href_matches: '/*.html' }, { href_matches: '/srtplayer/' }] }, eagerness: 'moderate' }] });
-    document.head.appendChild(s);
-  }
+  /* have every click ready before it happens */
+  addEventListener('load', function () {
+    var pages = [], files = [], sites = [];
+    function add(list, x) { if (list.indexOf(x) < 0) list.push(x); }
+    [].forEach.call(document.links, function (a) {
+      if (!/^https?:$/.test(a.protocol)) return;
+      var url = a.href.split('#')[0];
+      if (a.origin !== location.origin) add(sites, a.origin);
+      else if (path(url) === path(location.href)) return;
+      else if (/\.html$|\/$/.test(a.pathname)) add(pages, url);
+      else add(files, url);
+    });
+    function hint(rel, href) {
+      var l = document.createElement('link');
+      l.rel = rel; l.href = href;
+      document.head.appendChild(l);
+    }
+    var saving = navigator.connection && navigator.connection.saveData;
+    function get(url) { fetch(url, { priority: 'low' }).catch(function () {}); }
+    if (!saving) {
+      if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+        var s = document.createElement('script');
+        s.type = 'speculationrules';
+        s.textContent = JSON.stringify({ prefetch: [{ urls: pages, eagerness: 'immediate' }] });
+        document.head.appendChild(s);
+      } else pages.forEach(get);
+      files.forEach(get);   // the resume
+    }
+    // other sites: look up the address now, connect when the link is pointed at or touched
+    sites.forEach(function (o) { hint('dns-prefetch', o); });
+    var warm = [];
+    function connect(e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || sites.indexOf(a.origin) < 0 || warm.indexOf(a.origin) >= 0) return;
+      warm.push(a.origin); hint('preconnect', a.origin);
+    }
+    document.addEventListener('pointerover', connect);
+    document.addEventListener('pointerdown', connect);
+  });
 })();
