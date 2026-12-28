@@ -82,9 +82,6 @@ del { position: relative; text-decoration: none; }
 }
 
 /* motion: see motion.js */
-.lifted { position: fixed; z-index: 1; margin: 0; white-space: nowrap; animation: lift 0.32s cubic-bezier(0.3, 0, 0.1, 1) both; }
-.lifted svg { fill: currentColor; overflow: visible; }
-@keyframes lift { to { transform: translateY(-0.3em) scale(1.18); } }
 body { transition: opacity 0.2s; }
 .left body { opacity: 0; }
 .fades body { animation: vt-in 0.3s ease; }

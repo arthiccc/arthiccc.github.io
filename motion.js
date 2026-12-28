@@ -2,7 +2,7 @@
 //   blog page to blog page: the link you clicked turns into the next page's title,
 //     and this page's title turns into the link back
 //   blog to srtplayer: the drawn player turns into the real one
-//   other sites, the resume, email: the link lifts off the page, then opens
+//   other sites, the resume, email: the link hops, and opens in a new tab so the blog stays
 //   paper / gray: the new color spreads out from the button
 // browsers that can't blend pages, or have motion turned off, get a short fade
 (function () {
@@ -57,44 +57,28 @@
     e.viewTransition.finished.then(clear, clear);
   });
 
-  /* everything that leaves the blog */
-  var lifted = null, timer;
-  function putBack() {
-    clearTimeout(timer);
-    root.classList.remove('left');
-    if (lifted) { lifted.remove(); lifted = null; }
-  }
-  function lift(a) {
-    putBack();
-    var r = a.getBoundingClientRect(), s = getComputedStyle(a), c = a.cloneNode(true);
-    if (still || a.getClientRects().length !== 1) return;
-    c.className += ' lifted';
-    c.removeAttribute('href');
-    c.setAttribute('aria-hidden', 'true');
-    c.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;font:' + s.font + ';word-spacing:' + s.wordSpacing + ';color:' + s.color + ';text-decoration:' + s.textDecoration;
-    root.appendChild(lifted = c);
-  }
+  /* clicks */
+  function isPage(a) { return a.origin === location.origin && (/\.html$|^\/$/.test(a.pathname) || isApp(a.href)); }
+  addEventListener('DOMContentLoaded', function () {
+    [].forEach.call(document.links, function (a) {
+      if (/^https?:$/.test(a.protocol) && !isPage(a)) { a.target = '_blank'; a.rel = 'noopener'; }
+    });
+  });
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     last = a;
-    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download')) return;
-    if (a.protocol === 'mailto:') {   // the page stays, so the link only hops
+    if (!isPage(a)) {   // this page stays open, so the link only hops
       if (!still && a.animate) a.animate([{ translate: '0 0' }, { translate: '0 -0.35em', rotate: '-3deg' }, { translate: '0 0' }], { duration: 380, easing: 'ease-out' });
       return;
     }
-    if (!/^https?:$/.test(a.protocol)) return;
-    var here = a.origin === location.origin;
-    if (here && a.hash && path(a.href) === path(location.href)) return;
-    var page = here && (/\.html$|^\/$/.test(a.pathname) || isApp(a.href));
-    if (page && blends) return;
+    if (blends || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (a.hash && path(a.href) === path(location.href)) return;
     e.preventDefault();
-    if (!page) lift(a);
     root.classList.add('left');
-    setTimeout(function () { location.href = a.href; }, page ? 200 : 280);
-    timer = setTimeout(putBack, /\.pdf$/.test(a.pathname) ? 1500 : 5000);   // a phone may download it and stay here
+    setTimeout(function () { location.href = a.href; }, 200);
   });
-  addEventListener('pageshow', putBack);   // back button
+  addEventListener('pageshow', function () { root.classList.remove('left'); });   // back button
 
   /* paper / gray. theme.js calls this */
   window.spread = function (button, change) {
