@@ -69,14 +69,14 @@
     if (!a) return;
     last = a;
     if (!isPage(a)) {   // this page stays open, so the link only hops
-      if (!still && a.animate) a.animate([{ translate: '0 0' }, { translate: '0 -0.35em', rotate: '-3deg' }, { translate: '0 0' }], { duration: 240, easing: 'ease-out' });
+      if (!still && a.animate) a.animate([{ translate: '0 0' }, { translate: '0 -0.35em', rotate: '-3deg' }, { translate: '0 0' }], { duration: 380, easing: 'ease-out' });
       return;
     }
     if (blends || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     if (a.hash && path(a.href) === path(location.href)) return;
     e.preventDefault();
     root.classList.add('left');
-    setTimeout(function () { location.href = a.href; }, 120);
+    setTimeout(function () { location.href = a.href; }, 200);
   });
   addEventListener('pageshow', function () { root.classList.remove('left'); });   // back button
 
@@ -89,7 +89,7 @@
     var t = document.startViewTransition(change);
     t.ready.then(function () {
       root.animate({ clipPath: ['circle(0 at ' + x + 'px ' + y + 'px)', 'circle(' + far + 'px at ' + x + 'px ' + y + 'px)'] },
-        { duration: 360, easing: 'cubic-bezier(0.3, 0, 0.1, 1)', fill: 'both', pseudoElement: '::view-transition-new(root)' });
+        { duration: 600, easing: 'cubic-bezier(0.3, 0, 0.1, 1)', fill: 'both', pseudoElement: '::view-transition-new(root)' });
     }).catch(function () {});
     function done() { root.classList.remove('spreading'); }
     t.finished.then(done, done);
