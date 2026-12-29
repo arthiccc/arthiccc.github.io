@@ -16,7 +16,7 @@
   function isApp(u) { return path(u) === '/srtplayer/'; }
   function onScreen(el) {
     var r = el.getBoundingClientRect();
-    return r.width > 0 && r.bottom > 0 && r.top < innerHeight;
+    return r.width > 0 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(el).visibility !== 'hidden';
   }
 
   /* page to page */
@@ -79,6 +79,48 @@
     setTimeout(function () { location.href = a.href; }, 200);
   });
   addEventListener('pageshow', function () { root.classList.remove('left'); });   // back button
+
+  /* "posts" at the top of a page drops down every post. the list is read from posts.html, so that's the only place to add one */
+  addEventListener('DOMContentLoaded', function () {
+    var box = document.querySelector('.posts');
+    if (!box) return;
+    var link = box.querySelector('a'), warmed = false;
+    fetch(link.href).then(function (r) { if (!r.ok) throw r; return r.text(); }).then(function (html) {
+      var from = new DOMParser().parseFromString(html, 'text/html'), list = document.createElement('div');
+      list.className = 'list';
+      [].forEach.call(from.querySelectorAll('h2'), function (h) {
+        var group = document.createElement('div');
+        group.append(document.importNode(h, true), document.importNode(h.nextElementSibling, true));
+        list.append(group);
+      });
+      [].forEach.call(list.querySelectorAll('a'), function (a) {
+        if (path(a.href) === path(location.href)) { a.removeAttribute('href'); a.setAttribute('aria-current', 'page'); }
+      });
+      box.append(list);
+      function warm() {   // get the posts ready once the list is opened
+        if (warmed || (navigator.connection && navigator.connection.saveData)) return;
+        warmed = true;
+        [].forEach.call(list.querySelectorAll('a[href]'), function (a) {
+          var l = document.createElement('link');
+          l.rel = 'prefetch'; l.href = a.href;
+          document.head.append(l);
+        });
+      }
+      function open(yes) { box.classList.toggle('open', yes); link.setAttribute('aria-expanded', yes); if (yes) warm(); }
+      open(false);
+      box.addEventListener('pointerenter', warm);
+      box.addEventListener('focusin', warm);
+      link.addEventListener('click', function (e) {   // no hover on a phone, so a tap opens it
+        if (!matchMedia('(hover: none)').matches) return;
+        e.preventDefault(); open(!box.classList.contains('open'));
+      });
+      document.addEventListener('click', function (e) { if (!box.contains(e.target)) open(false); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { open(false); if (box.contains(document.activeElement)) document.activeElement.blur(); }
+      });
+      addEventListener('pageshow', function (e) { if (e.persisted) open(false); });
+    }).catch(function () {});   // still a plain link to the posts page
+  });
 
   /* paper / gray. theme.js calls this */
   window.spread = function (button, change) {
